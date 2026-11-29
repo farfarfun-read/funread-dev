@@ -21,7 +21,7 @@
       "path": "apps/funread-web",
       "profiles": ["node"],
       "owner": "engineering",
-      "purpose": "前端服务（service 类）：/admin 采集源管理端与 /web 阅读端，运行时反代 /api 到 funread-api"
+      "purpose": "B 端采集与管理台（service 类）：/admin 采集源、候选源池与人员管理，运行时反代 /api 到 funread-api"
     }
   ],
   "additional_zones": [

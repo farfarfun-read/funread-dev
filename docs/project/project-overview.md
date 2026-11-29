@@ -18,20 +18,20 @@
 | --- | --- | --- | --- | --- |
 | funread | `apps/funread` | python | engineering | 核心领域库（package 类）：规则引擎、阅读服务层、采集源数据模型与采集管线 |
 | funread-api | `apps/funread-api` | python | engineering | 后端服务（service 类）：依赖 funread，对外暴露采集源管理与阅读 HTTP API |
-| funread-web | `apps/funread-web` | node | engineering | 前端服务（service 类）：/admin 采集源管理端与 /web 阅读端，运行时反代 /api 到 funread-api |
+| funread-web | `apps/funread-web` | node | engineering | B 端采集与管理台（service 类）：/admin 采集源、候选源池与人员管理，运行时反代 /api 到 funread-api |
 <!-- project-structure:applications:end -->
 
 `apps/funread-dat` 是数据仓库而非应用，不登记在上表里，原因与影响见
 [`project-governance/001-overview.md`](./project-governance/001-overview.md) 的「已知治理偏差」。
 
-`apps/funread-app` 是独立维护的多端原生阅读客户端（Kotlin Multiplatform + Compose Multiplatform，覆盖 Android / Desktop / iOS，应用名 `FunRead`，包名 `io.farfarfun.funread`），采用多模块 Gradle 工程并通过其自有 GitHub Actions 构建发布，不参与本仓库的 `scripts/setup.sh` 服务端生命周期与 `funbuild` 共享发版链；结构治理说明见 [`project-governance/001-overview.md`](./project-governance/001-overview.md)。
+`apps/funread-app` 是独立维护的单机离线 Android 原生阅读客户端（Kotlin，应用名 `FunRead` / `趣读`，包名 `com.farfarfun.funread`，兼容 Legado 书源与 WebDAV，无需自建后端），采用独立 Gradle 工程并通过自有 GitHub Actions 构建发布，不参与本仓库的 `scripts/setup.sh` 服务端生命周期与 `funbuild` 共享发版链；结构治理说明见 [`project-governance/001-overview.md`](./project-governance/001-overview.md)。
 
-`apps/funread-client` 是基于 Flutter 的全端薄前端阅读客户端（覆盖 Android / iOS / Windows / macOS / Linux / Web），以 `funread-app` 为 UI 与产品基准 1:1 还原界面；所有书源解析、搜索聚合与业务规则由 `funread-api`（`+ funread`）提供，客户端仅保留单本小说本地离线缓存，通过其自有 Flutter GitHub Actions 流水线完成静态检查、测试与跨端构建，不参与 `scripts/setup.sh` 与 `funbuild`。
+`apps/funread-client` 是基于 Flutter 的 C 端统一全平台阅读客户端（覆盖 **Web 浏览器阅读端**、Android、iOS、Windows、macOS、Linux），承接全部 C 端阅读体验；所有书源解析、搜索聚合与业务规则由 `funread-api`（`+ funread`）提供，客户端支持跨端同步与单本小说本地离线缓存（原生文件 / Web IndexedDB），通过自有 Flutter GitHub Actions 流水线完成静态检查、测试与跨端构建，不参与 `scripts/setup.sh` 与 `funbuild`。
 
 ## 项目目标
 
 - 把 Legado 生态的书源与订阅源采集、校验、归档成可持续使用的语料。
-- 在此基础上提供一套自有的阅读体验：C 端（`/web`）面向手机阅读，B 端（`/admin`）面向采集源运维。
+- 在此基础上实现清晰的 **B/C 分离**自托管阅读架构：B 端（`funread-web` `/admin`）专注采集源、候选源池与人员运维；C 端（`funread-client`）统一覆盖 Web 浏览器与全平台客户端阅读；同时提供独立单机离线 Android 阅读器（`funread-app`）。
 - 规则解析能力自持：书源与订阅源的解析规则由 `funread` 的引擎层实现，不依赖 Legado APP。
 
 ## 项目范围
@@ -122,3 +122,4 @@ openapi 两份由 `apps/funread-api/scripts/export_openapi.py` 按路径前缀�
 | 2026-11-28 | farfarfun | 接入 Flutter 全端薄前端客户端子模块 `apps/funread-client`（M0–M3 全量落地：Bearer 设备 Token、106 枚同源 SVG、1:1 `funread-app` 主题/4-Tab 响应式框架、单本本地离线缓存 IO+IndexedDB、书架/详情/目录/滚动+分页阅读器、首页/发现/RSS/热力图/书签/替换净化/书源管理与调试，以及 `funread-api` 全套扩展接口） |
 | 2026-11-28 | farfarfun | 完成 `apps/funread-client` M4 精修并全绿验收（CI 139/139 通过 + Web/Linux/APK 全过）：阅读器沉浸式双层菜单/逐行精确分页/覆盖翻页/划词菜单/章内搜正文/自动阅读/阅读时长心跳、书架样式 1/2 文件夹与默认封面文字叠层、搜索历史与精准匹配、详情封面信息编辑与可视化多 Tab 书源编辑器、主题 RGB/HEX 取色与命名预设库、阅读记录筛选与三档排序 |
 | 2026-11-28 | farfarfun | 对齐后端小说/目录/正文解析引擎与 `funread-app`（`apps/funread` + `apps/funread-api` + `apps/funread-client`）：`-`/`+` 列表前缀、直跳详情兜底、笔趣阁最新章逆向去重、`isVolume`/`preUpdateJs`/`formatJs`、多页列表 `nextTocUrl`/`nextContentUrl`、`next_chapter_url` 跨章翻页截断、正文 `title` 覆盖与首行重复标题去重、JS `replaceRegex`、`jsLib` 注入、SHA/HMAC/AES/3DES 对称加解密与 `java.post`/`connect`/`get(url,headers)`/`ajaxAll`/`setContent` |
+| 2026-11-29 | farfarfun | 完成全组织架构重构与 B/C 彻底分离：`funread-app` 定位为单机离线 Android 原生阅读器（`com.farfarfun.funread`）；`funread-web` 瘦身为纯 B 端管理台（移除 `/web` 阅读端与 Capacitor/Tauri 套壳工程）；`funread-client` 统一承接含 Web 浏览器在内的全平台 C 端阅读体验 |

@@ -24,10 +24,10 @@
 | --- | --- | --- |
 | `apps/funread` | `farfarfun-read/funread` | package（核心库） |
 | `apps/funread-api` | `farfarfun-read/funread-api` | service（后端） |
-| `apps/funread-web` | `farfarfun-read/funread-web` | service（前端） |
+| `apps/funread-web` | `farfarfun-read/funread-web` | service（B 端采集与管理台） |
 | `apps/funread-dat` | `farfarfun-read/funread-dat` | 数据仓库（见下） |
-| `apps/funread-app` | `farfarfun-read/funread-app` | client（独立 KMP 客户端，见下） |
-| `apps/funread-client` | `farfarfun-read/funread-client` | client（Flutter 全端薄客户端，见下） |
+| `apps/funread-app` | `farfarfun-read/funread-app` | client（单机离线 Android 原生阅读器，见下） |
+| `apps/funread-client` | `farfarfun-read/funread-client` | client（C 端 Flutter 全平台阅读器，含 Web，见下） |
 
 > `funread-cache` **不是** 子模块，也不应该被加回来 —— 它是一个只通过
 > `fundrive.GithubDrive`（HTTP API）读写的远程仓库，承载采集产物的静态发布内容，和本工作区
@@ -55,10 +55,7 @@
 
 ### `apps/funread-app` 未登记进 `.project-structure.json`
 
-`apps/funread-app` 是独立维护的 Gradle + Kotlin Multiplatform 多端客户端（覆盖 Android / Desktop / iOS），
-按多模块布局组织源码（`foundation/`、`data/`、`core/`、`ui/`、`app/`、`desktop/`、`iosApp/`、`modules/`），
-根目录下不存在单仓 `src/` 目录，也不受 `python`/`node` 技术 profile 或 `funbuild` 管控（已移除其根目录下遗留的
-`package.json`，避免被 `funbuild build` 误识别为 Node 包）。
+`apps/funread-app` 是独立维护的单机离线 Android 原生阅读器（Kotlin / Gradle，包名 `com.farfarfun.funread`），按 Android Gradle 工程组织源码（`app/`、`modules/`），根目录下不存在单仓 `src/` 目录，也不受 `python`/`node` 技术 profile 或 `funbuild` 管控。
 
 **当前取舍**：暂不强行套用 `src/` profile 登记进 `.project-structure.json`，而是在 `.gitmodules`、
 `README.md`、`docs/project/project-overview.md` 与本文档明确其 `client（独立维护）` 角色；其构建、测试与发版
@@ -66,9 +63,7 @@
 
 ### `apps/funread-client` 未登记进 `.project-structure.json`
 
-`apps/funread-client` 是基于 Flutter（Dart）的全端薄前端客户端（Android / iOS / Windows / macOS / Linux / Web），
-遵循 Flutter 标准目录结构（`lib/`、`test/`、`assets/`、`android/`、`ios/`、`web/`、`windows/`、`macos/`、`linux/`），
-根目录下不存在单仓 `src/` 目录，也不受 `python`/`node` 技术 profile 或 `funbuild` 管控。
+`apps/funread-client` 是基于 Flutter（Dart）的 C 端统一全平台阅读器（**Web 浏览器阅读端** / Android / iOS / Windows / macOS / Linux），遵循 Flutter 标准目录结构（`lib/`、`test/`、`assets/`、`android/`、`ios/`、`web/`、`windows/`、`macos/`、`linux/`），根目录下不存在单仓 `src/` 目录，也不受 `python`/`node` 技术 profile 或 `funbuild` 管控。
 
 **当前取舍**：与 `apps/funread-app` 保持一致，不登记进 `.project-structure.json`，而是在 `.gitmodules`、
 `README.md`、`docs/project/project-overview.md` 与本文档登记其 `client（独立维护）` 角色；构建、静态分析与测试

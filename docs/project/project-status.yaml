@@ -1,7 +1,7 @@
 project: funread
 owner: farfarfun
 stage: development
-updated_at: 2026-10-17
+updated_at: 2026-11-29
 milestones:
   - name: M1 规则引擎
     owner: farfarfun
@@ -192,6 +192,6 @@ risks:
   - risk: Android APK 的签名密钥是明文提交在 funread-web 仓库里的
     impact: 任何人都能用同一把密钥签出能覆盖升级官方包的 APK
     owner: farfarfun
-    action: 有意为之，不是疏忽。funread 自托管、APK 走 Release 侧载、不上应用商店，这把密钥只用来保证「同一个 app 能覆盖升级」，不承担「证明这个包来自官方」——后者在侧载分发里本来就不成立。换成 repo secret 的代价是 fork 出去的人得先配 secret 才能出可升级的包。**代偿**：README 与 .github/workflows/keystore.yml 都写明了「不要从不信任的来源安装 funread 的 APK」。真要上应用商店时换成私有密钥并删掉 keystore.yml。另一面的风险是不签固定密钥：CI 每跑一次 debug.keystore 重新生成，用户装了上一版再装下一版直接 INSTALL_FAILED_UPDATE_INCOMPATIBLE，只能卸载，而卸载会带走设备 token 和本机离线缓存
-    due: 2026-10-17
-    status: accepted
+    action: 2026-11-29 已消除 —— funread-web 瘦身为纯 B 端管理台，已整体移除 Capacitor/Tauri 套壳工程与仓库内的明文 release.keystore；单机版 funread-app 改用固定私有签名密钥（存储于 GitHub Secrets）
+    due: 2026-11-29
+    status: mitigated
