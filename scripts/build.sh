@@ -43,12 +43,12 @@ run_checks() {
   #  funread-api：本地联调装的是隔壁目录的 funread 源码（PYTHONPATH），和 CI
   #  装 PyPI 版那条路不同 —— 这里验的是「要发的核心库 + 要发的 API」这个组合。
   step "funread-api: ruff"
-  (cd apps/funread-api && uv run ruff check . && uv run ruff format --check .)
+  (cd apps/funread-api && uv run --no-sync ruff check . && uv run --no-sync ruff format --check .)
   step "funread-api: pytest"
-  (cd apps/funread-api && PYTHONPATH=src:../funread/src uv run pytest -q --fail-on-skip)
+  (cd apps/funread-api && PYTHONPATH="${ROOT}/apps/funread-api/src:${ROOT}/apps/funread/src" uv run --no-sync pytest -q --fail-on-skip)
 
-  step "funread-web: vue-tsc + 单元测试"
-  (cd apps/funread-web && npx vue-tsc --noEmit && npm test --silent)
+  step "funread-web: build + 契约校验 + 单元测试"
+  (cd apps/funread-web && pnpm run build && pnpm run check:contract && pnpm test)
 }
 
 if [[ "${skip_checks}" -eq 0 ]]; then
