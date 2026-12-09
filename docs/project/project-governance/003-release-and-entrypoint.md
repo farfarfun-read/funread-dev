@@ -5,6 +5,8 @@
 `service-release-governance` 与 `bash-service-guide` 三个 skill，这里只写落到
 funread 上的具体结论。
 
+FunRead 生产域名为 `funread.farfarfun.com`。发版后在该域名检查 `/healthz`、`/readyz` 和本次变更对应的接口。[生产管理台](https://funread.farfarfun.com/admin)
+
 ## 应用分类
 
 每个 `apps/<name>` 恰好属于一类，**由它实际做什么决定，不从仓库名后缀推断**。
