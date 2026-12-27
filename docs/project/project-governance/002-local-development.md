@@ -36,7 +36,9 @@ git clone --recurse-submodules https://github.com/farfarfun-read/funread-dev.git
 git submodule update --init --recursive
 ```
 
-四个 submodule(`apps/funread`、`apps/funread-api`、`apps/funread-web`、`apps/funread-dat`)各自是独立 git 仓库,分别 `cd` 进去 `git status`/`git push`,不要在 `funread-dev` 根目录直接改子模块里的文件后指望根目录的 `git commit` 能提交内容 —— 根目录只记录子模块的 commit 指针(`git diff` 会显示 `Subproject commit xxx` 这种一行 diff)。改完子模块内容后,提交顺序应该是:**先在子模块仓库里 commit + push,再回到 `funread-dev` 根目录 `git add apps/xxx && git commit` 把指针提交上去**。
+每个子模块都是独立的 Git 仓库。先在子仓库提交并推送代码，再到 `funread-dev` 根目录提交对应的子模块指针。父仓库只记录各仓的提交号。
+
+离线阅读器使用三个同级目录 `apps/funread-app-flutter`、`apps/funread-app-api` 和 `apps/funread-app-core`。检查版本与更新顺序见[离线阅读器](../../../README.md#离线阅读器)。这三个仓库独立运行 GitHub Actions。
 
 ## 2. `funread`(核心库 + CLI 管线)与 `funread-api`(后端服务)
 

@@ -11,9 +11,12 @@ funread 联合开发仓库，通过 Git 子模块固定各子项目的版本。
 | `apps/funread-web` | `web` | service | [funread-web](https://github.com/farfarfun-read/funread-web) | B 端采集与管理台（Vue 3，`/admin`：采集源、候选源池、人员管理），运行时反代 `/api` 到 `funread-api` |
 | `apps/funread-dat` | `dat` | package（退化） | [funread-dat](https://github.com/farfarfun-read/funread-dat) | 数据仓库：初始化、登记采集源、备份与上传脚本 + 数据快照 |
 | `apps/funread-app` | `app` | client（独立维护） | [funread-app](https://github.com/farfarfun-read/funread-app) | 单机离线 Android 原生阅读器（Kotlin / `com.farfarfun.funread`，兼容 Legado 书源与 WebDAV，无需后端），走独立 Gradle 与 GitHub Actions 构建发布，不进入 `scripts/setup.sh` 与 `funbuild` |
+| `apps/funread-app-flutter` | — | client（独立维护） | [funread-app-flutter](https://github.com/farfarfun-read/funread-app-flutter) | 离线阅读器的 Flutter 界面、系统适配与 Android 打包 |
+| `apps/funread-app-api` | — | Rust 库（独立维护） | [funread-app-api](https://github.com/farfarfun-read/funread-app-api) | 嵌入式业务 API，负责书架、书源、事务、授权和 FFI |
+| `apps/funread-app-core` | — | Rust 库（独立维护） | [funread-app-core](https://github.com/farfarfun-read/funread-app-core) | 电子书解析、编码、文字处理、排版和图像算法 |
 | `apps/funread-client` | `client` | client（独立维护） | [funread-client](https://github.com/farfarfun-read/funread-client) | C 端统一全平台阅读客户端（Flutter：Web 浏览器阅读端 + Android / iOS / Windows / macOS / Linux），对接 `funread-api`，支持跨端同步与单本离线缓存，走独立 Flutter GitHub Actions 构建 |
 
-「类别」决定哪些 action 对它有效，见下文「服务生命周期」与「安装 / 升级」。这一列必须与
+标为独立维护的项目通过各自的 GitHub Actions 构建，不参与 `scripts/setup.sh` 和 `funbuild`。其余项目的「类别」决定哪些 action 对它有效，见下文「服务生命周期」与「安装 / 升级」。这一列必须与
 `scripts/setup.sh` 里的 `resolve_service_app()` / `resolve_package_app()` 一致 ——
 两处不一致是缺陷。分类依据与 `funread-dat` 为什么是「退化」见
 [发布与进程入口约定](docs/project/project-governance/003-release-and-entrypoint.md)。
@@ -36,10 +39,20 @@ cd funread-dev
 bash scripts/init.sh
 ```
 
+## 离线阅读器
+
+只获取阅读器时，在当前分支的仓库根目录运行
+
+```bash
+git submodule update --init -- apps/funread-app-core apps/funread-app-api apps/funread-app-flutter
+```
+
+三个子模块位于同一级。Flutter 的 `api.rev` 固定 API，API 的 `core.rev` 固定 Core。更新时按照 Core、API、Flutter 的顺序先推送发生变更的仓库，并在上层更新对应的完整提交号。等各仓检查和 Flutter 集成验证通过后，在这里一并提交三条子模块指针。阅读器的离线功能无需启动 `funread-api`。
+
 ## 更新子模块
 
 ```bash
-git submodule update --remote
+git submodule update --remote -- apps/funread apps/funread-dat apps/funread-api apps/funread-web apps/funread-app apps/funread-client
 git add apps/funread apps/funread-dat apps/funread-api apps/funread-web apps/funread-app apps/funread-client
 ```
 

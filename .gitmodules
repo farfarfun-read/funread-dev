@@ -16,3 +16,12 @@
 [submodule "apps/funread-client"]
 	path = apps/funread-client
 	url = https://github.com/farfarfun-read/funread-client.git
+[submodule "apps/funread-app-core"]
+	path = apps/funread-app-core
+	url = https://github.com/farfarfun-read/funread-app-core.git
+[submodule "apps/funread-app-api"]
+	path = apps/funread-app-api
+	url = https://github.com/farfarfun-read/funread-app-api.git
+[submodule "apps/funread-app-flutter"]
+	path = apps/funread-app-flutter
+	url = https://github.com/farfarfun-read/funread-app-flutter.git
