@@ -1,6 +1,6 @@
 # 趣读 Android 简体中文界面对照
 
-[GitHub Actions 设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52346113714) 在同一台 Android 15 模拟器上安装原版 v1.3.1 和 Flutter 开发版 [09e9f078](https://github.com/farfarfun-read/funread-app-flutter/commit/09e9f078)。系统语言为简体中文，屏幕为 320 × 640，密度为 mdpi。下图为两版首次安装后的日间界面，保留原始截图，系统时间和网络图标随拍摄时刻变化。
+[GitHub Actions 设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52352950324) 在同一台 Android 15 模拟器上安装原版 v1.3.1 和 Flutter 开发版 [4078c668](https://github.com/farfarfun-read/funread-app-flutter/commit/4078c668)。系统语言为简体中文，屏幕为 320 × 640，密度为 mdpi。下图为两版首次安装后的日间界面，保留原始截图，系统时间和网络图标随拍摄时刻变化。
 
 ## 首次启动
 
@@ -19,7 +19,38 @@
 | ![原版订阅](original-rss.png) | ![开发版订阅](flutter-rss.png) |
 | ![原版我的](original-my.png) | ![开发版我的](flutter-my.png) |
 
-设备脚本比较了四个底栏按钮的中文标签、顺序、边界和选中状态。四个按钮均宽 80、高 50，顶部位于 y=566。其余视觉细节由人工对照。订阅名称换行、图标边缘、主题选项、Web 服务开关和设置分隔线仍有差异。这里没有覆盖夜间、电子墨水屏、大字体、不同屏宽以及所有二级页面。
+设备脚本比较了四个底栏按钮的中文标签、顺序、边界和选中状态。四个按钮均宽 80、高 50，顶部位于 y=566。其余视觉细节由人工对照。订阅名称换行、图标边缘、主题选项、Web 服务开关和设置分隔线仍有差异。下方补充了夜间、大字体和宽屏的四个首页。电子墨水屏和其它组合仍待核查。
+
+## 夜间、系统大字体与宽屏
+
+[简体中文显示回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52354811376) 在同一台模拟器上分别设置系统夜间模式、字体缩放和屏幕宽度，重启两版应用后逐一打开四个首页。开发版 APK 来自 [b12848b6](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52352049162)。各组分别改变一个条件，未组合测试。宽屏下两版都能完整显示「FunRead 源中心」，小屏下截断位置有差异。大字体下「我的」行距仍有偏差，夜间模式的图标和开关也有差异。
+
+### 夜间 · 320 × 640
+
+| 原版 v1.3.1 | Flutter 开发版 |
+| --- | --- |
+| ![原版书架](original-night-home.png) | ![开发版书架](flutter-night-home.png) |
+| ![原版发现](original-night-discovery.png) | ![开发版发现](flutter-night-discovery.png) |
+| ![原版订阅](original-night-rss.png) | ![开发版订阅](flutter-night-rss.png) |
+| ![原版我的](original-night-my.png) | ![开发版我的](flutter-night-my.png) |
+
+### 系统字体 1.3 倍 · 320 × 640
+
+| 原版 v1.3.1 | Flutter 开发版 |
+| --- | --- |
+| ![原版书架](original-large-home.png) | ![开发版书架](flutter-large-home.png) |
+| ![原版发现](original-large-discovery.png) | ![开发版发现](flutter-large-discovery.png) |
+| ![原版订阅](original-large-rss.png) | ![开发版订阅](flutter-large-rss.png) |
+| ![原版我的](original-large-my.png) | ![开发版我的](flutter-large-my.png) |
+
+### 宽屏 · 412 × 892
+
+| 原版 v1.3.1 | Flutter 开发版 |
+| --- | --- |
+| ![原版书架](original-wide-home.png) | ![开发版书架](flutter-wide-home.png) |
+| ![原版发现](original-wide-discovery.png) | ![开发版发现](flutter-wide-discovery.png) |
+| ![原版订阅](original-wide-rss.png) | ![开发版订阅](flutter-wide-rss.png) |
+| ![原版我的](original-wide-my.png) | ![开发版我的](flutter-wide-my.png) |
 
 ## 书架和搜索
 
@@ -70,7 +101,7 @@
 | ![原版字典规则菜单](original-dict_rule-menu.png) | ![开发版字典规则菜单](flutter-dict_rule-menu.png) |
 | ![原版字典规则帮助](original-dict_rule-help.png) | ![开发版字典规则帮助](flutter-dict_rule-help.png) |
 
-替换净化支持按分组、未分组和名称筛选。长按拖动只调整可见规则，保留被筛掉的规则位置。三类规则均可勾选后在底部菜单中「导出所选」。开发版通过系统分享面板发送 JSON，原版可选择导出文件。要复制全部规则，先全选再使用底部菜单中的「复制全部」。
+替换净化支持按分组、未分组和名称筛选。长按拖动只调整可见规则，保留被筛掉的规则位置。三类规则均可勾选后在底部菜单中「导出所选」。「导出所选」使用系统保存窗口写入 JSON，「分享所选」使用分享面板。要复制全部规则，先全选再使用底部菜单中的「复制全部」。
 
 ## 主题设置与书源管理
 
@@ -87,7 +118,7 @@
 
 ## 同一本中文 TXT 的阅读对照
 
-[设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52347093590) 使用 Flutter [09e9f078](https://github.com/farfarfun-read/funread-app-flutter/commit/09e9f078) 和原版 v1.3.1。模拟器将同一个「书籍.txt」文件交给两版应用。旧版选择 Documents 保存副本，Flutter 确认导入。对照范围为首次点击区域引导、正文、菜单帮助、阅读菜单、设置编码、TXT 目录规则和目录。
+[设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52352049162) 使用 Flutter [b12848b6](https://github.com/farfarfun-read/funread-app-flutter/commit/b12848b6) 和原版 v1.3.1。模拟器将同一个「书籍.txt」文件交给两版应用。旧版选择 Documents 保存副本，Flutter 确认导入。对照范围为首次点击区域引导、正文、菜单帮助、阅读菜单、设置编码、TXT 目录规则、目录和目录菜单。
 
 | 原版 v1.3.1 | Flutter 开发版 |
 | --- | --- |
@@ -98,10 +129,15 @@
 | ![原版设置编码](original-reader-charset.png) | ![开发版设置编码](flutter-reader-charset.png) |
 | ![原版选择目录规则](original-reader-rules.png) | ![开发版选择目录规则](flutter-reader-rules.png) |
 | ![原版目录](original-toc.png) | ![开发版目录](flutter-toc.png) |
+| ![原版目录菜单](original-toc-menu.png) | ![开发版目录菜单](flutter-toc-menu.png) |
 
 两版目录均显示「前言」「第二章 渡口」「第三章 归来」，字数为 709、18、16。第一章标题仍在前言正文内。截图中两版首页均为 1/5、6.7%，纸张、字号与页脚内容可直接对照。段首均缩进两格。首页末行均止于「信」，段落基线和控件样式仍有差异。这里只核查一个 TXT 样本，未覆盖所有书籍和字体。
 
-Flutter 回放还在阅读菜单的 TXT 目录规则中[选择「目录」](chosen-toc-rule.png)，确认后[再次查看目录](reindexed-toc.png)，首章显示「第一章 山中来信」，字数仍为 709。该操作只更新本书的章节划分。更改编码会重新解码原文件，已有正文编辑、记录越界或解码失败时会保留原目录。旧开发版导入时丢失的原始字节无法恢复。
+Flutter 回放还从目录菜单进入 TXT 目录规则，[选择「目录」](chosen-toc-rule.png)，确认后[再次查看目录](reindexed-toc.png)，首章显示「第一章 山中来信」，字数仍为 709。该操作只更新本书的章节划分。更改编码会重新解码原文件，已有正文编辑、记录越界或解码失败时会保留原目录。旧开发版导入时丢失的原始字节无法恢复。
+
+目录菜单参考原版 [book_toc.xml](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/res/menu/book_toc.xml) 和 [TocActivity.kt](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/java/com/farfarfun/funread/ui/book/toc/TocActivity.kt)。文字阅读页可切换「使用替换」「加载字数」，详情页与阅读页共享这两项设置。单书和全部书签均可保存或分享 JSON 与 Markdown。反转目录目前只改变当前列表显示顺序，原版还会更新章节索引。
+
+原版 [TextFile.kt](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/java/com/farfarfun/funread/model/localBook/TextFile.kt) 使用原文件字节判断是否拆分长章节。开发版按 UTF-8 副本的字节数判断，非 UTF-8 文件分段可能不同。超过 100 KiB 的章节会保留标题，将正文按换行分为带序号的章节。切换需有已选目录规则。已有正文编辑时会保留原目录。[API 往返测试](https://github.com/farfarfun-read/funread-app-api/actions/runs/52350869019) 覆盖拆分、合并、表情、阅读进度和书签。
 
 ## 本次对照发现的差异
 
@@ -109,7 +145,7 @@ Flutter 回放还在阅读菜单的 TXT 目录规则中[选择「目录」](chos
 - 文件管理沿用原版的系统查看操作。开发版通过 FileProvider 对选中的文件授予临时只读权限。回放检查了 TXT 文件的 Intent，未覆盖所有格式和第三方查看器。
 - 主题设置与其它设置已拆分。已提供日夜配色、图标、启动图、封面与本地密码。密码用于恢复旧版账号数据，导出的 ZIP 未加密。
 - 备份与恢复按原版 [pref_config_backup.xml](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/res/xml/pref_config_backup.xml) 和 [BackupConfigFragment.kt](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/java/com/farfarfun/funread/ui/config/BackupConfigFragment.kt) 排列，点按编辑，长按「恢复」选择本地 ZIP。新账号默认子文件夹为 `funread`，已有 Flutter 账号仍指向原目录。新账号默认勾选同步阅读进度和检查新备份，确认保存后生效。旧账号保留原同步设置。同步增强支持文字阅读页返回前台时检查进度，也会在网络恢复时检查进度。服务器备份修改时间比本地记录晚一分钟以上时提示查看，恢复仍需确认。
-- 本地副本保存在应用专属目录 `files/FunReadBackups`，卸载会一并删除。选择同时备份时先写本地，再上传 WebDAV。上传失败保留本地文件。默认替换 `backup.zip`，关闭「仅保留最新备份」后按时间另存，重新开启不会删除已保存的历史文件。尚不支持像原版那样自由选择备份路径。
+- 本地副本保存在应用专属目录 `files/FunReadBackups`，卸载会一并删除。选择同时备份时先写本地，再上传 WebDAV。上传失败保留本地文件。默认替换 `backup.zip`，关闭「仅保留最新备份」后按时间另存，重新开启不会删除已保存的历史文件。在「备份」中选择「本地另存 ZIP」可将副本保存在系统文件夹中，应用卸载后仍可使用。尚不支持将所选文件夹设为长期默认备份路径。
 - 关于页按原版 [activity_about.xml](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/res/layout/activity_about.xml) 和 [about.xml](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/res/xml/about.xml) 恢复卡片与分组。项目链接和版本对应 Flutter，保留更清晰的蓝色按钮，简介换行与原版不同，未提供原版的堆转储。
 
 上述调整在 v.0.0.3 发布代码之后提交。可查看 [v.0.0.3 发布前的中文对照](https://github.com/farfarfun-read/funread-dev/blob/e747656/docs/testing/funread-flutter/zh-CN/README.md)。
