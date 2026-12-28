@@ -49,6 +49,18 @@ git submodule update --init -- apps/funread-app-core apps/funread-app-api apps/f
 
 三个子模块位于同一级。Flutter 的 `api.rev` 固定 API，API 的 `core.rev` 固定 Core。更新时按照 Core、API、Flutter 的顺序先推送发生变更的仓库，并在上层更新对应的完整提交号。等各仓检查和 Flutter 集成验证通过后，在这里一并提交三条子模块指针。阅读器的离线功能无需启动 `funread-api`。
 
+### v1.3.1 迁移进度（2026-12-28）
+
+Flutter `ddf7c0b7`、API `eae3af4`、Core `d823fe39` 对应原版 `2c7cffd`。[45 个原版入口](https://github.com/farfarfun-read/funread-app-flutter/blob/ddf7c0b78b98e05ddac2cff65d80366c2cbab194/docs/pages.md)均有独立实现路径，包含启动别名与系统授权。下表记录该版本通过的 GitHub Actions 验证。
+
+| 检查 | 结果 |
+| --- | --- |
+| [常规验证](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52222672316) | 静态分析、299 项测试、浏览器对照、ARM64 构建及 46 项 Android 设备检查通过。传书超时后 HTTP 和 WebSocket 端口均拒绝新连接。 |
+| [三架构和原地升级](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52222671687) | ARMv7、ARM64、x86_64 构建验包通过。ARM64 模拟器使用临时签名从 v1.3.1 升级，重启后仍可见原分组。 |
+| [反向恢复](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52222674833) | 47 项设备检查通过，包含用原版恢复新版导出的备份。 |
+
+入口覆盖率与自动检查通过率各有统计范围。原版逐页视觉对照、复杂书源登录和不同厂商真机的后台行为仍待验收。TXT 导出暂不支持严格 GB2312。上述验证未发布正式版本。
+
 ## 更新子模块
 
 ```bash
