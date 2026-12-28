@@ -1,6 +1,14 @@
 # 趣读 Android 简体中文界面对照
 
-[GitHub Actions 设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52285422426) 在同一台 Android 15 模拟器上安装原版 v1.3.1 和 Flutter 开发版 [6f22c3eb](https://github.com/farfarfun-read/funread-app-flutter/commit/6f22c3eb0aee9fc95f4b8b5d20ed65886e431df3)。系统语言为简体中文，屏幕为 320 × 640，密度为 mdpi。下图为两版首次安装后的日间界面，保留原始截图，系统时间和网络图标随拍摄时刻变化。
+[GitHub Actions 设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52321549933) 在同一台 Android 15 模拟器上安装原版 v1.3.1 和 Flutter 开发版 [5c4b42f9](https://github.com/farfarfun-read/funread-app-flutter/commit/5c4b42f9)。系统语言为简体中文，屏幕为 320 × 640，密度为 mdpi。下图为两版首次安装后的日间界面，保留原始截图，系统时间和网络图标随拍摄时刻变化。
+
+## 首次启动
+
+| 原版 v1.3.1 | Flutter 开发版 |
+| --- | --- |
+| ![原版隐私政策](original-privacy.png) | ![开发版隐私政策](flutter-privacy.png) |
+| ![原版帮助](original-help.png) | ![开发版帮助](flutter-help.png) |
+| ![原版本地密码](original-local-password.png) | ![开发版本地密码](flutter-local-password.png) |
 
 ## 四个首页
 
@@ -13,6 +21,15 @@
 
 设备脚本比较了四个底栏按钮的中文标签、顺序、边界和选中状态。四个按钮均宽 80、高 50，顶部位于 y=566。其余视觉细节由人工对照。订阅名称换行、图标边缘、主题选项、Web 服务开关和设置分隔线仍有差异。这里没有覆盖夜间、电子墨水屏、大字体、不同屏宽以及所有二级页面。
 
+## 书架和搜索
+
+| 原版 v1.3.1 | Flutter 开发版 |
+| --- | --- |
+| ![原版书架菜单](original-shelf-menu.png) | ![开发版书架菜单](flutter-shelf-menu.png) |
+| ![原版书架布局](original-shelf-layout.png) | ![开发版书架布局](flutter-shelf-layout.png) |
+| ![原版搜索](original-search.png) | ![开发版搜索](flutter-search.png) |
+| ![原版搜索菜单](original-search-menu.png) | ![开发版搜索菜单](flutter-search-menu.png) |
+
 ## 精选书源导入
 
 从「订阅 → FunRead 源中心 → 精选书源 → 汇总导入页」进入第 1 批，点击「FunRead 导入」，确认下载后选择「仅新增」。
@@ -21,7 +38,7 @@
 | --- | --- | --- |
 | ![网页导入按钮](center-batch.png) | ![导入前选中 265 条](center-review.png) | ![重启后有 265 条，当前未勾选任何条目](center-managed.png) |
 
-本次预览为 265 条，覆盖 0 条。强制停止应用后，脚本读取 SQLite 及其预写日志，核对书源表中有 265 条。重新启动后，两次反选使底栏计数从 0/265 变为 265/265，再回到 0/265。输入不存在的书源名后列表为空，清除筛选恢复 265 条。线上清单会更新，回放以当次预览数量为准。此检查未逐一验证各站的搜索、登录、目录和正文解析。
+本次预览为 265 条，覆盖 0 条。强制停止应用后，脚本读取 SQLite 及其预写日志，核对书源表中有 265 条。重新启动后，两次反选使底栏计数从 0/265 变为 265/265，再回到 0/265。输入不存在的书源名后列表为空，清除筛选恢复 265 条。脚本随后为所有书源[添加临时分组](center-group.png)并移除，再次强制停止应用，按网址逐条核对所有分组与操作前相同。线上清单会更新，回放以当次预览数量为准。此检查未逐一验证各站的搜索、登录、目录和正文解析。
 
 ## 「我的」中的 11 个二级页面
 
@@ -41,12 +58,39 @@
 | ![原版文件管理](original-file_manage.png) | ![开发版文件管理](flutter-file_manage.png) |
 | ![原版关于](original-about.png) | ![开发版关于](flutter-about.png) |
 
-### 本次对照发现的差异
+## 主题设置与书源管理
+
+| 原版 v1.3.1 | Flutter 开发版 |
+| --- | --- |
+| ![原版切换图标](original-launcher.png) | ![开发版切换图标](flutter-launcher.png) |
+| ![原版启动界面](original-welcome_style.png) | ![开发版启动界面](flutter-welcome_style.png) |
+| ![原版封面设置](original-cover_config.png) | ![开发版封面设置](flutter-cover_config.png) |
+| ![原版书源排序](original-source-sort.png) | ![开发版书源排序](flutter-source-sort.png) |
+| ![原版书源分组](original-source-group.png) | ![开发版书源分组](flutter-source-group.png) |
+| ![原版书源菜单](original-source-more_options.png) | ![开发版书源菜单](flutter-source-more_options.png) |
+
+在 Flutter 开发版中查看 [TXT 目录规则导入预览](preview-txt_toc_rule.png) 和 [字典规则导入预览](preview-dict_rule.png)。
+
+## 同一本中文 TXT 的阅读对照
+
+[设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52319697230) 使用 Flutter [5c4b42f9](https://github.com/farfarfun-read/funread-app-flutter/commit/5c4b42f9) 和原版 v1.3.1。模拟器将同一个「书籍.txt」文件交给两版应用。旧版选择 Documents 保存副本，Flutter 确认导入。对照范围为首次点击区域引导、正文、菜单帮助、阅读菜单和目录。
+
+| 原版 v1.3.1 | Flutter 开发版 |
+| --- | --- |
+| ![原版点击区域](original-reader-grid.png) | ![开发版点击区域](flutter-reader-grid.png) |
+| ![原版正文](original-reader.png) | ![开发版正文](flutter-reader.png) |
+| ![原版阅读帮助](original-reader-help.png) | ![开发版阅读帮助](flutter-reader-help.png) |
+| ![原版阅读菜单](original-reader-menu.png) | ![开发版阅读菜单](flutter-reader-menu.png) |
+| ![原版目录](original-toc.png) | ![开发版目录](flutter-toc.png) |
+
+两版目录均显示「前言」「第二章 渡口」「第三章 归来」，字数为 709、18、16。第一章标题仍在前言正文内。截图中两版首页均为 1/5、6.7%，纸张、字号与页脚内容可直接对照。段落开头的缩进、行高、分页位置、菜单顶部操作、目录标签宽度还有差异。这里只核查一个 TXT 样本，未覆盖所有书籍和字体。
+
+## 本次对照发现的差异
 
 - 两版的 TXT 目录规则均有 26 条，默认启用 12 条。开发版仍有部分规则名称提前截断，列表开关、工具栏和批量操作区的样式有差异。
-- 开发版空书源列表、空书签列表增加了提示。文件管理使用应用专属目录，文件通过系统分享面板打开，原版使用打开文件的系统操作。
-- 主题设置与其它设置已拆分。图标切换、字体选择和开关样式仍有差异，原版的部分颜色设置与本地密码入口仍缺失。
-- 备份与恢复按原版 [pref_config_backup.xml](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/res/xml/pref_config_backup.xml) 和 [BackupConfigFragment.kt](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/java/com/farfarfun/funread/ui/config/BackupConfigFragment.kt) 排列，点按编辑，长按「恢复」选择本地 ZIP。新账号默认子文件夹为 `funread`，已有 Flutter 账号仍指向原目录。自动同步需主动开启并保存账号。同步增强支持文字阅读页返回前台时检查进度，尚未监听网络恢复。备份路径、同时备份到本地与远端、自动检查和清理旧备份仍有差异。
+- 文件管理使用应用专属目录，文件通过系统分享面板打开，原版使用打开文件的系统操作。
+- 主题设置与其它设置已拆分。已提供日夜配色、图标、启动图、封面与本地密码。密码用于恢复旧版账号数据，导出的 ZIP 未加密。
+- 备份与恢复按原版 [pref_config_backup.xml](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/res/xml/pref_config_backup.xml) 和 [BackupConfigFragment.kt](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/java/com/farfarfun/funread/ui/config/BackupConfigFragment.kt) 排列，点按编辑，长按「恢复」选择本地 ZIP。新账号默认子文件夹为 `funread`，已有 Flutter 账号仍指向原目录。自动同步需主动开启并保存账号。同步增强支持文字阅读页返回前台时检查进度，也会在网络恢复时检查进度。备份路径、同时备份到本地与远端、自动检查和清理旧备份仍有差异。
 - 关于页按原版 [activity_about.xml](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/res/layout/activity_about.xml) 和 [about.xml](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/res/xml/about.xml) 恢复卡片与分组。项目链接和版本对应 Flutter，保留更清晰的蓝色按钮，简介换行与原版不同，未提供原版的堆转储。
 
-这两页的调整在 v.0.0.3 发布代码之后提交。可查看 [v.0.0.3 发布前的中文对照](https://github.com/farfarfun-read/funread-dev/blob/e747656/docs/testing/funread-flutter/zh-CN/README.md)。
+上述调整在 v.0.0.3 发布代码之后提交。可查看 [v.0.0.3 发布前的中文对照](https://github.com/farfarfun-read/funread-dev/blob/e747656/docs/testing/funread-flutter/zh-CN/README.md)。

@@ -57,7 +57,11 @@ git submodule update --init -- apps/funread-app-core apps/funread-app-api apps/f
 
 **开发分支新增，未包含在 v.0.0.3 中**
 
-Flutter `6496a5f3` 按原版 XML 和 Kotlin 迁移「备份与恢复」及「关于」。发布版点「本地恢复」，开发版长按「恢复」选择本地 ZIP。[简体中文截图](docs/testing/funread-flutter/zh-CN/README.md) 覆盖 4 个首页和 11 个二级页面。[静态分析、304 项 Flutter 测试、浏览器及线上导入回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52285422426) 通过。[开发分支常规验证](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52286845204) 通过 50 项设备检查。[双向恢复回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52286843749) 通过 51 项检查，包括原版恢复 Flutter 导出 ZIP，重启后分组仍在。
+开发版按旧版 XML、Kotlin 和资源调整了书架布局、搜索、书源管理、主题、备份与恢复、关于和阅读器。长按「恢复」可选择本地 ZIP，导出 ZIP 未加密。开发版保留用户已有的纸张和字号，未配置时加载「温润米纸」。
+
+[简体中文截图](docs/testing/funread-flutter/zh-CN/README.md) 包含首次启动、首页、书架和搜索、书源管理、主题与个人设置。[源中心设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52321549933) 验证 265 条书源持久化、重启、筛选、反选和批量增删分组。书源与订阅源支持按显示顺序选中区间和分享 JSON。此轮按主机名分组，尚未逐站验证解析。[常规回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52318891522)和[反向恢复](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52319701887)分别通过 50 和 51 项检查，涵盖开发版读取原版数据和原版恢复开发版备份。Flutter 通过 318 项测试。[阅读回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52319697230) 核对了同一本中文 TXT 的阅读引导、正文、菜单和目录。
+
+[API `4b4c115`](https://github.com/farfarfun-read/funread-app-api/actions/runs/52316827020) 通过 292 项测试。新导入 TXT 时按 UTF-16 计算章节间距和字数，优先采用间隔超过 1000 个 UTF-16 单元的匹配次数最多的目录规则。同分时按原版顺序选择。旧书不会自动重新分章。
 
 ### v.0.0.2 历史验证
 
