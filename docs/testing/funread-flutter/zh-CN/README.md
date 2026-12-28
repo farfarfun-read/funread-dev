@@ -1,6 +1,6 @@
 # 趣读 Android 简体中文界面对照
 
-[GitHub Actions 设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52352950324) 在同一台 Android 15 模拟器上安装原版 v1.3.1 和 Flutter 开发版 [4078c668](https://github.com/farfarfun-read/funread-app-flutter/commit/4078c668)。系统语言为简体中文，屏幕为 320 × 640，密度为 mdpi。下图为两版首次安装后的日间界面，保留原始截图，系统时间和网络图标随拍摄时刻变化。
+[GitHub Actions 设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52363220917) 在同一台 Android 15 模拟器上安装原版 v1.3.1 和 Flutter 开发版 [30b55aef](https://github.com/farfarfun-read/funread-app-flutter/commit/30b55aef)。系统语言为简体中文，屏幕为 320 × 640，密度为 mdpi。下图为两版首次安装后的日间界面，保留原始截图，系统时间和网络图标随拍摄时刻变化。
 
 ## 首次启动
 
@@ -23,7 +23,7 @@
 
 ## 夜间、系统大字体与宽屏
 
-[简体中文显示回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52354811376) 在同一台模拟器上分别设置系统夜间模式、字体缩放和屏幕宽度，重启两版应用后逐一打开四个首页。开发版 APK 来自 [b12848b6](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52352049162)。各组分别改变一个条件，未组合测试。宽屏下两版都能完整显示「FunRead 源中心」，小屏下截断位置有差异。大字体下「我的」行距仍有偏差，夜间模式的图标和开关也有差异。
+[简体中文显示回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52363850918) 在同一台模拟器上分别设置系统夜间模式、字体缩放和屏幕宽度，重启两版应用后逐一打开四个首页。各组分别改变一个条件，未组合测试。宽屏下两版都能完整显示「FunRead 源中心」，小屏下截断位置有差异。大字体下「我的」行距仍有偏差，夜间模式的图标和开关也有差异。
 
 ### 夜间 · 320 × 640
 
@@ -51,6 +51,24 @@
 | ![原版发现](original-wide-discovery.png) | ![开发版发现](flutter-wide-discovery.png) |
 | ![原版订阅](original-wide-rss.png) | ![开发版订阅](flutter-wide-rss.png) |
 | ![原版我的](original-wide-my.png) | ![开发版我的](flutter-wide-my.png) |
+
+### 设置项间距复核
+
+参照原版 [view_preference.xml](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/res/layout/view_preference.xml)，设置项上下留白 10 dp，标题与说明间隔 3 dp。下表对照[上一次截图](https://github.com/farfarfun-read/funread-dev/tree/4db5412/docs/testing/funread-flutter/zh-CN)和本次截图。两次均取同一轮中原版与开发版的 PNG，裁掉顶部和底部各 24 像素后，统计 RGB 任一通道相差超过 32 的像素数。该数字只用于查找视觉差异，不能衡量功能完成度。
+
+| 页面 | 调整前 | 调整后 |
+| --- | ---: | ---: |
+| 我的，日间 | 9,843 | 3,899 |
+| 我的，夜间 | 10,864 | 6,783 |
+| 我的，系统字体 1.3 倍 | 18,129 | 12,477 |
+| 我的，宽屏 | 15,469 | 5,601 |
+| 阅读菜单帮助 | 31,306 | 24,954 |
+| 设置编码 | 21,638 | 16,148 |
+| 备份与恢复 | 12,391 | 11,018 |
+
+调整英文说明行高后，备份页同步设置的偏移缩小。开关样式和多行说明换行位置仍有差异。
+
+[逐页差异表](differences.md)列出了全部 55 组对照。明显差异减少的有 13 组，持平的有 41 组。隐私政策增加了 44 个像素，复核发现两次 Flutter 画面在取样区内相同，原版画面有变化。55 组中尚无整幅取样区逐像素相同的页面。
 
 ## 书架和搜索
 
@@ -118,7 +136,7 @@
 
 ## 同一本中文 TXT 的阅读对照
 
-[设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52352049162) 使用 Flutter [b12848b6](https://github.com/farfarfun-read/funread-app-flutter/commit/b12848b6) 和原版 v1.3.1。模拟器将同一个「书籍.txt」文件交给两版应用。旧版选择 Documents 保存副本，Flutter 确认导入。对照范围为首次点击区域引导、正文、菜单帮助、阅读菜单、设置编码、TXT 目录规则、目录和目录菜单。
+[设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52363844787) 使用 Flutter [30b55aef](https://github.com/farfarfun-read/funread-app-flutter/commit/30b55aef) 和原版 v1.3.1。模拟器将同一个「书籍.txt」文件交给两版应用。旧版选择 Documents 保存副本，Flutter 确认导入。对照范围为首次点击区域引导、正文、菜单帮助、阅读菜单、设置编码、TXT 目录规则、目录和目录菜单。
 
 | 原版 v1.3.1 | Flutter 开发版 |
 | --- | --- |
