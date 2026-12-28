@@ -51,11 +51,13 @@ git submodule update --init -- apps/funread-app-core apps/funread-app-api apps/f
 
 ### v1.3.1 迁移进度（2026-12-28）
 
+开发分支已修复「订阅 → FunRead 源中心 → 精选书源 → FunRead 导入」。[简体中文设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52261333913) 确认 265 条书源写入数据库，重启后可反选、筛选和清除筛选。见[原版和开发版四个首页的并排截图](docs/testing/funread-flutter/zh-CN/README.md)。这些改动尚未发布。
+
 [FunRead Flutter v.0.0.2](https://github.com/farfarfun-read/funread-app-flutter/releases/tag/v.0.0.2) 对应 Flutter `1d7f97da`、API `b89b8b0`、Core `d823fe39`，原版基线为 `2c7cffd`。趣读 Flutter 使用独立包名 `com.farfarfun.funread.flutter`，可以与原版共存。原版书架可用本地 ZIP 备份恢复，本地书籍文件需另行导入。[v.0.0.1](https://github.com/farfarfun-read/funread-app-flutter/releases/tag/v.0.0.1) 与原版包名相同、签名不同，不能与原版共存。
 
 | 检查 | 结果 |
 | --- | --- |
-| [入口对照](https://github.com/farfarfun-read/funread-app-flutter/blob/1d7f97da920a9f73fd7dc9f75519fd7d0f7831bd/docs/pages.md) | 45/45 个原版 Activity 和启动别名有独立实现路径。 |
+| [入口对照](https://github.com/farfarfun-read/funread-app-flutter/blob/1d7f97da920a9f73fd7dc9f75519fd7d0f7831bd/docs/pages.md) | 45/45 个原版 Activity 和启动别名有对应代码路径。此项不计入页面视觉和交互验收。 |
 | [API 验证](https://github.com/farfarfun-read/funread-app-api/actions/runs/52233844986) | 290 项测试通过，包括严格 GB2312 编码和 EPUB 分卷范围解析。 |
 | [生产发布](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52242540079) | 静态分析、300 项测试、浏览器对照和 48 项 ARM64 模拟器检查通过。ARMv7、ARM64、x86_64 验包、签名并发布。 |
 | [两版共存](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52242540079/job/161558270296) | 在原版 v1.3.1 保持原签名的情况下安装 Flutter 测试签名副本。两个应用分别启动，Android UID 不同，重启原版后原有分组仍在。 |
