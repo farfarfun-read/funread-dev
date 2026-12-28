@@ -51,15 +51,17 @@ git submodule update --init -- apps/funread-app-core apps/funread-app-api apps/f
 
 ### v1.3.1 迁移进度（2026-12-28）
 
-Flutter `ddf7c0b7`、API `eae3af4`、Core `d823fe39` 对应原版 `2c7cffd`。[45 个原版入口](https://github.com/farfarfun-read/funread-app-flutter/blob/ddf7c0b78b98e05ddac2cff65d80366c2cbab194/docs/pages.md)均有独立实现路径，包含启动别名与系统授权。下表记录该版本通过的 GitHub Actions 验证。
+[FunRead Flutter v.0.0.2](https://github.com/farfarfun-read/funread-app-flutter/releases/tag/v.0.0.2) 对应 Flutter `1d7f97da`、API `b89b8b0`、Core `d823fe39`，原版基线为 `2c7cffd`。趣读 Flutter 使用独立包名 `com.farfarfun.funread.flutter`，可以与原版共存。原版书架可用本地 ZIP 备份恢复，本地书籍文件需另行导入。[v.0.0.1](https://github.com/farfarfun-read/funread-app-flutter/releases/tag/v.0.0.1) 与原版包名相同、签名不同，不能与原版共存。
 
 | 检查 | 结果 |
 | --- | --- |
-| [常规验证](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52222672316) | 静态分析、299 项测试、浏览器对照、ARM64 构建及 46 项 Android 设备检查通过。传书超时后 HTTP 和 WebSocket 端口均拒绝新连接。 |
-| [三架构和原地升级](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52222671687) | ARMv7、ARM64、x86_64 构建验包通过。ARM64 模拟器使用临时签名从 v1.3.1 升级，重启后仍可见原分组。 |
-| [反向恢复](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52222674833) | 47 项设备检查通过，包含用原版恢复新版导出的备份。 |
+| [入口对照](https://github.com/farfarfun-read/funread-app-flutter/blob/1d7f97da920a9f73fd7dc9f75519fd7d0f7831bd/docs/pages.md) | 45/45 个原版 Activity 和启动别名有独立实现路径。 |
+| [API 验证](https://github.com/farfarfun-read/funread-app-api/actions/runs/52233844986) | 290 项测试通过，包括严格 GB2312 编码和 EPUB 分卷范围解析。 |
+| [生产发布](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52242540079) | 静态分析、300 项测试、浏览器对照和 48 项 ARM64 模拟器检查通过。ARMv7、ARM64、x86_64 验包、签名并发布。 |
+| [两版共存](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52242540079/job/161558270296) | 在原版 v1.3.1 保持原签名的情况下安装 Flutter 测试签名副本。两个应用分别启动，Android UID 不同，重启原版后原有分组仍在。 |
+| [反向恢复](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52242543595) | 49 项调试设备检查通过，原版恢复 Flutter v.0.0.2 导出的 ZIP 并在重启后保留分组。 |
 
-入口覆盖率与自动检查通过率各有统计范围。原版逐页视觉对照、复杂书源登录和不同厂商真机的后台行为仍待验收。TXT 导出暂不支持严格 GB2312。上述验证未发布正式版本。
+入口覆盖和自动化验收各有统计范围。新版最低 Android 7.0，原版最低 Android 5.0。TXT 导出附带缓存插图、逐页视觉对照、复杂书源登录与不同厂商真机的后台行为仍未全部对齐或验收。
 
 ## 更新子模块
 
