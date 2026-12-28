@@ -51,9 +51,15 @@ git submodule update --init -- apps/funread-app-core apps/funread-app-api apps/f
 
 ### v1.3.1 迁移进度（2026-12-28）
 
-开发分支已修复「订阅 → FunRead 源中心 → 精选书源 → FunRead 导入」。[简体中文设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52275760303) 确认 265 条书源写入数据库，重启后可反选、筛选和清除筛选。见[原版与开发版 4 个首页及 11 个二级页面的中文截图](docs/testing/funread-flutter/zh-CN/README.md)。这些改动尚未发布。
+[FunRead Flutter v.0.0.3](https://github.com/farfarfun-read/funread-app-flutter/releases/tag/v.0.0.3) 已发布，可覆盖安装 v.0.0.2，与原版共存。[多数 Android 手机下载 ARM64](https://github.com/farfarfun-read/funread-app-flutter/releases/download/v.0.0.3/funread-arm64-v8a.apk)。发布提交 `ea566251` 通过 [GitHub Actions 验证与生产签名](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52285189713)，包括 303 项 Flutter 测试、浏览器对照、中文设备回放与双包共存。原版与 Flutter 书库各自独立。
 
-开发版 Flutter `7322fa3e` 已将主题设置、其它设置、TXT 目录规则、替换净化和字典规则拆回独立入口。[Rust API `242e2af`](https://github.com/farfarfun-read/funread-app-api/actions/runs/52271901325) 的 291 项测试通过。仅当首次初始化时规则表为空，才会写入原版 26 条 TXT 目录规则，保留 12 条默认启用状态。[常规验证](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52275761035) 通过静态分析、303 项 Flutter 测试、浏览器回放和 50 项 Android 检查。[反向恢复回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52276430997) 共 51 项检查通过，原版恢复开发版导出的 ZIP 后能在重启时读回测试分组。
+本版修复「订阅 → FunRead 源中心 → 精选书源 → 汇总导入页 → FunRead 导入」，确认预览后可选「仅新增」。[中文回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52275760303) 验证 265 条书源入库和重启后筛选。主题设置、其它设置、TXT 目录规则、替换净化和字典规则已有独立入口。[Rust API `242e2af`](https://github.com/farfarfun-read/funread-app-api/actions/runs/52271901325) 通过 291 项测试，首次初始化规则空表时写入原版 26 条 TXT 目录规则，默认启用 12 条。
+
+**开发分支新增，未包含在 v.0.0.3 中**
+
+Flutter `6496a5f3` 按原版 XML 和 Kotlin 迁移「备份与恢复」及「关于」。发布版点「本地恢复」，开发版长按「恢复」选择本地 ZIP。[简体中文截图](docs/testing/funread-flutter/zh-CN/README.md) 覆盖 4 个首页和 11 个二级页面。[静态分析、304 项 Flutter 测试、浏览器及线上导入回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52285422426) 通过。[开发分支常规验证](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52286845204) 通过 50 项设备检查。[双向恢复回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52286843749) 通过 51 项检查，包括原版恢复 Flutter 导出 ZIP，重启后分组仍在。
+
+### v.0.0.2 历史验证
 
 [FunRead Flutter v.0.0.2](https://github.com/farfarfun-read/funread-app-flutter/releases/tag/v.0.0.2) 对应 Flutter `1d7f97da`、API `b89b8b0`、Core `d823fe39`，原版基线为 `2c7cffd`。趣读 Flutter 使用独立包名 `com.farfarfun.funread.flutter`，可以与原版共存。原版书架可用本地 ZIP 备份恢复，本地书籍文件需另行导入。[v.0.0.1](https://github.com/farfarfun-read/funread-app-flutter/releases/tag/v.0.0.1) 与原版包名相同、签名不同，不能与原版共存。
 

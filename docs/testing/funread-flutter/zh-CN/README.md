@@ -1,6 +1,6 @@
 # 趣读 Android 简体中文界面对照
 
-[GitHub Actions 设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52275760303) 在同一台 Android 15 模拟器上安装原版 v1.3.1 和 Flutter 开发版 [7322fa3e](https://github.com/farfarfun-read/funread-app-flutter/commit/7322fa3e2c25099d620732c29f114bf8127e6113)。系统语言为简体中文，屏幕为 320 × 640，密度为 mdpi。下图为两版首次安装后的日间界面，保留原始截图，系统时间和网络图标随拍摄时刻变化。
+[GitHub Actions 设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52285422426) 在同一台 Android 15 模拟器上安装原版 v1.3.1 和 Flutter 开发版 [6f22c3eb](https://github.com/farfarfun-read/funread-app-flutter/commit/6f22c3eb0aee9fc95f4b8b5d20ed65886e431df3)。系统语言为简体中文，屏幕为 320 × 640，密度为 mdpi。下图为两版首次安装后的日间界面，保留原始截图，系统时间和网络图标随拍摄时刻变化。
 
 ## 四个首页
 
@@ -46,4 +46,7 @@
 - 两版的 TXT 目录规则均有 26 条，默认启用 12 条。开发版仍有部分规则名称提前截断，列表开关、工具栏和批量操作区的样式有差异。
 - 开发版空书源列表、空书签列表增加了提示。文件管理使用应用专属目录，文件通过系统分享面板打开，原版使用打开文件的系统操作。
 - 主题设置与其它设置已拆分。图标切换、字体选择和开关样式仍有差异，原版的部分颜色设置与本地密码入口仍缺失。
-- 备份与恢复的操作顺序和 WebDAV 设置布局仍不同。关于页的产品标识、按钮换行和项目链接列表仍不同。
+- 备份与恢复按原版 [pref_config_backup.xml](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/res/xml/pref_config_backup.xml) 和 [BackupConfigFragment.kt](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/java/com/farfarfun/funread/ui/config/BackupConfigFragment.kt) 排列，点按编辑，长按「恢复」选择本地 ZIP。新账号默认子文件夹为 `funread`，已有 Flutter 账号仍指向原目录。自动同步需主动开启并保存账号。同步增强支持文字阅读页返回前台时检查进度，尚未监听网络恢复。备份路径、同时备份到本地与远端、自动检查和清理旧备份仍有差异。
+- 关于页按原版 [activity_about.xml](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/res/layout/activity_about.xml) 和 [about.xml](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/res/xml/about.xml) 恢复卡片与分组。项目链接和版本对应 Flutter，保留更清晰的蓝色按钮，简介换行与原版不同，未提供原版的堆转储。
+
+这两页的调整在 v.0.0.3 发布代码之后提交。可查看 [v.0.0.3 发布前的中文对照](https://github.com/farfarfun-read/funread-dev/blob/e747656/docs/testing/funread-flutter/zh-CN/README.md)。
