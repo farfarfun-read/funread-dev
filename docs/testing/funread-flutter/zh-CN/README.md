@@ -1,6 +1,6 @@
 # 趣读 Android 简体中文界面对照
 
-[GitHub Actions 设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52345722194) 在同一台 Android 15 模拟器上安装原版 v1.3.1 和 Flutter 开发版 [8784a419](https://github.com/farfarfun-read/funread-app-flutter/commit/8784a419)。系统语言为简体中文，屏幕为 320 × 640，密度为 mdpi。下图为两版首次安装后的日间界面，保留原始截图，系统时间和网络图标随拍摄时刻变化。
+[GitHub Actions 设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52346113714) 在同一台 Android 15 模拟器上安装原版 v1.3.1 和 Flutter 开发版 [09e9f078](https://github.com/farfarfun-read/funread-app-flutter/commit/09e9f078)。系统语言为简体中文，屏幕为 320 × 640，密度为 mdpi。下图为两版首次安装后的日间界面，保留原始截图，系统时间和网络图标随拍摄时刻变化。
 
 ## 首次启动
 
@@ -38,7 +38,7 @@
 | --- | --- | --- |
 | ![网页导入按钮](center-batch.png) | ![导入前选中 265 条](center-review.png) | ![重启后有 265 条，当前未勾选任何条目](center-managed.png) |
 
-本次预览为 265 条，覆盖 0 条。强制停止应用后，脚本读取 SQLite 及其预写日志，逐文件比对设备端 SHA-256 并运行 SQLite 快速完整性检查，核对书源表中有 265 条。重新启动后，先全选再反选使底栏计数从 0/265 变为 265/265，再回到 0/265。输入不存在的书源名后列表为空，清除筛选恢复 265 条。脚本随后为所有书源[添加临时分组](center-group.png)并移除，再次强制停止应用，按网址逐条核对所有分组与操作前相同。线上清单会更新，回放以当次预览数量为准。此检查未逐一验证各站的搜索、登录、目录和正文解析。
+导入预览会等书源入库成功后才关闭。写入时不能重复提交，失败后可保留编辑和勾选重试。本次预览为 265 条，覆盖 0 条。强制停止应用后，脚本读取 SQLite 及其预写日志，逐文件比对设备端 SHA-256 并运行 SQLite 快速完整性检查，核对书源表中有 265 条。重新启动后，先全选再反选使底栏计数从 0/265 变为 265/265，再回到 0/265。输入不存在的书源名后列表为空，清除筛选恢复 265 条。脚本随后为所有书源[添加临时分组](center-group.png)并移除，再次强制停止应用，按网址逐条核对所有分组与操作前相同。线上清单会更新，回放以当次预览数量为准。此检查未逐一验证各站的搜索、登录、目录和正文解析。
 
 ## 「我的」中的 11 个二级页面
 
@@ -87,7 +87,7 @@
 
 ## 同一本中文 TXT 的阅读对照
 
-[设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52345368491) 使用 Flutter [8784a419](https://github.com/farfarfun-read/funread-app-flutter/commit/8784a419) 和原版 v1.3.1。模拟器将同一个「书籍.txt」文件交给两版应用。旧版选择 Documents 保存副本，Flutter 确认导入。对照范围为首次点击区域引导、正文、菜单帮助、阅读菜单、设置编码、TXT 目录规则和目录。
+[设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52347093590) 使用 Flutter [09e9f078](https://github.com/farfarfun-read/funread-app-flutter/commit/09e9f078) 和原版 v1.3.1。模拟器将同一个「书籍.txt」文件交给两版应用。旧版选择 Documents 保存副本，Flutter 确认导入。对照范围为首次点击区域引导、正文、菜单帮助、阅读菜单、设置编码、TXT 目录规则和目录。
 
 | 原版 v1.3.1 | Flutter 开发版 |
 | --- | --- |
