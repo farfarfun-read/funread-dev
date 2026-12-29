@@ -36,9 +36,14 @@
 | --- | --- | --- |
 | ![选择单章](flutter-single-chapter-list.png) | ![替换后](flutter-single-chapter-saved.png) | ![编辑](flutter-single-chapter-editor.png) |
 
+## 网络书阅读菜单
 
-[网络书阅读菜单回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52477099884)使用 Flutter `74b47a27`。点按离线缓存，确认弹窗显示第一章至第二章。取消后长按换源，选择单章换源并检查替换的正文和书架进度。这两张图仅记录新版。
+[同一台中文设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52481144923)使用 Flutter `e4f6d8a1`。对照旧版 `book_read_refresh.xml`、`book_read_change_source.xml` 和 `ReadBookViewModel.kt`。两版均长按刷新，查看离线缓存区间，再长按换源。旧版有来源按钮、网址和菜单图标，Flutter 的弹出位置与图标仍需调整。
 
-| 离线缓存 | 长按换源 |
-| --- | --- |
-| ![章节范围](flutter-reader-cache-range.png) | ![换源操作](flutter-reader-change-source.png) |
+| 操作 | v1.3.1 | Flutter |
+| --- | --- | --- |
+| 长按刷新 | ![原版刷新](original-reader-refresh.png) | ![新版刷新](flutter-reader-refresh.png) |
+| 离线缓存 | ![原版缓存](original-reader-cache-range.png) | ![新版缓存](flutter-reader-cache-range.png) |
+| 长按换源 | ![原版换源](original-reader-change-source.png) | ![新版换源](flutter-reader-change-source.png) |
+
+Flutter 额外检查了「刷新之后章节」包含当前章。测试服务将第一章改成「雨停后，渡船又捎来一封信。」后，[刷新后的页面](flutter-reader-refreshed.png)显示新正文。替换单章后再查看 SQLite，缓存中仍是刷新后的文字，手动替换在独立的编辑记录中。书源和进度没有改变。[API 验证](https://github.com/farfarfun-read/funread-app-api/actions/runs/52480461737)覆盖了来源已变更时事务回滚和保留编辑记录。

@@ -173,11 +173,12 @@ Flutter 回放还从目录菜单进入 TXT 目录规则，[选择「目录」](c
 
 ### 阅读操作和正文编辑
 
-[原版与 Flutter 开发版回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52478766847)使用 `36cc6658`。在同一份 TXT 上核对本书翻页动画的六个选项、模拟追读开关、日期和两项章节输入，再进入编辑内容，检查「重置」和「拷贝所有」并返回。两版在 320dp 宽度下都把起始章节和日更章数放在一行，日期和控件位置仍有偏差。编辑器应用了原版的工具栏颜色和保存图标。正文缩进、换行和默认重置状态仍有差异，下表的章节操作选项和顺序也需要继续对齐。
+[原版与 Flutter 开发版回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52478766847)使用 `36cc6658`。在同一份 TXT 上核对本书翻页动画的六个选项、模拟追读开关、日期和两项章节输入，再进入编辑内容，检查「重置」和「拷贝所有」并返回。两版在 320dp 宽度下都把起始章节和日更章数放在一行，日期和控件位置仍有偏差。编辑器应用了原版的工具栏颜色和保存图标。正文缩进、换行和默认重置状态仍有差异，[新版菜单回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52480146144)使用 `2ba8e412`。两版 TXT 菜单 12 项顺序一致，图片样式选择器显示 DEFAULT、FULL、TEXT、SINGLE。菜单的上边距、右边距与阴影仍不同。
 
 | 动作 | 原版 v1.3.1 | Flutter |
 | --- | --- | --- |
 | 阅读操作 | ![原版](reading/original-reader-actions.png) | ![Flutter](reading/flutter-reader-actions.png) |
+| 图片样式 | ![原版](reading/original-reader-image-style.png) | ![Flutter](reading/flutter-reader-image-style.png) |
 | 翻页动画 | ![原版](reading/original-reader-animation.png) | ![Flutter](reading/flutter-reader-animation.png) |
 | 模拟追读 | ![原版](reading/original-reader-simulation.png) | ![Flutter](reading/flutter-reader-simulation.png) |
 | 编辑正文 | ![原版](reading/original-reader-editor.png) | ![Flutter](reading/flutter-reader-editor.png) |
