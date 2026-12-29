@@ -159,7 +159,15 @@
 
 Flutter 回放还从目录菜单进入 TXT 目录规则，[选择「目录」](chosen-toc-rule.png)，确认后[再次查看目录](reindexed-toc.png)，首章显示「第一章 山中来信」，字数仍为 709。该操作只更新本书的章节划分。更改编码会重新解码原文件，已有正文编辑、记录越界或解码失败时会保留原目录。旧开发版导入时丢失的原始字节无法恢复。
 
-目录菜单参考原版 [book_toc.xml](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/res/menu/book_toc.xml) 和 [TocActivity.kt](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/java/com/farfarfun/funread/ui/book/toc/TocActivity.kt)。文字阅读页可切换「使用替换」「加载字数」，详情页与阅读页共享这两项设置。单书和全部书签均可保存或分享 JSON 与 Markdown。反转目录目前只改变当前列表显示顺序，原版还会更新章节索引。
+目录菜单参考原版 [book_toc.xml](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/res/menu/book_toc.xml) 和 [TocActivity.kt](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/java/com/farfarfun/funread/ui/book/toc/TocActivity.kt)。文字阅读页可切换「使用替换」「加载字数」，详情页与阅读页共享这两项设置。单书和全部书签均可保存或分享 JSON 与 Markdown。
+
+[反转目录回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52470021754)使用 Flutter `8eecc1c6`。在同一个 TXT 中先反转再恢复，选择目录规则并重新分章，再反转目录、退出、重开，点第一行。检查 SQLite 中的章节顺序、书籍配置及进度，确认首章变为「第三章 归来」。
+
+| 原版反转目录 | Flutter 反转目录 | Flutter 重开后点第一行 |
+| --- | --- | --- |
+| ![原版反转](reading/original-toc-reversed.png) | ![新版反转](reading/flutter-toc-reversed.png) | ![新版首章](reading/reversed-first.png) |
+
+两版反转后的章节顺序相同，当前章节标记不同。原版保持原序号，勾选了第一行「第三章 归来」，下方仍显示「前言(1/3)」。新版把进度和书签跟随原章节移动，勾选和下方提示都指向「前言(3/3)」。PDF、未入架详情中的临时目录、只显示部分章节的模拟追读页仅改变列表显示顺序。[API 验证](https://github.com/farfarfun-read/funread-app-api/actions/runs/52468758359)覆盖反转后新增连载章节时按网址重定位，找不到书签所指章节时保留原目录。
 
 原版 [TextFile.kt](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/java/com/farfarfun/funread/model/localBook/TextFile.kt) 使用原文件字节判断是否拆分长章节。开发版按 UTF-8 副本的字节数判断，非 UTF-8 文件分段可能不同。超过 100 KiB 的章节会保留标题，将正文按换行分为带序号的章节。切换需有已选目录规则。已有正文编辑时会保留原目录。[API 往返测试](https://github.com/farfarfun-read/funread-app-api/actions/runs/52427236573) 覆盖拆分、合并、表情、阅读进度和书签。
 
