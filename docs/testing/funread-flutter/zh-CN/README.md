@@ -173,11 +173,12 @@ Flutter 回放还从目录菜单进入 TXT 目录规则，[选择「目录」](c
 
 ### 阅读操作和正文编辑
 
-[原版与 Flutter 开发版回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52471966392)使用 `080ba91d`。用相同的本地文件，打开阅读工具栏更多操作，选择编辑内容，检查「重置」和「拷贝所有」并返回。编辑器应用了原版的工具栏颜色和保存图标。正文缩进、换行和默认重置状态仍有差异，下表的章节操作选项和顺序也需要继续对齐。
+[原版与 Flutter 开发版回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52475900524)使用 `74b47a27`。在同一份 TXT 上核对模拟追读开关、日期和两项章节输入，再进入编辑内容，检查「重置」和「拷贝所有」并返回。320dp 宽度下原版两项章节输入并排，Flutter 仍为上下排列。编辑器应用了原版的工具栏颜色和保存图标。正文缩进、换行和默认重置状态仍有差异，下表的章节操作选项和顺序也需要继续对齐。
 
 | 动作 | 原版 v1.3.1 | Flutter |
 | --- | --- | --- |
 | 阅读操作 | ![原版](reading/original-reader-actions.png) | ![Flutter](reading/flutter-reader-actions.png) |
+| 模拟追读 | ![原版](reading/original-reader-simulation.png) | ![Flutter](reading/flutter-reader-simulation.png) |
 | 编辑正文 | ![原版](reading/original-reader-editor.png) | ![Flutter](reading/flutter-reader-editor.png) |
 | 编辑菜单 | ![原版](reading/original-reader-editor-menu.png) | ![Flutter](reading/flutter-reader-editor-menu.png) |
 

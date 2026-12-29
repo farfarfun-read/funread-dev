@@ -35,3 +35,10 @@
 | 选择单章 | 直接替换后 | 进入编辑器 |
 | --- | --- | --- |
 | ![选择单章](flutter-single-chapter-list.png) | ![替换后](flutter-single-chapter-saved.png) | ![编辑](flutter-single-chapter-editor.png) |
+
+
+[网络书阅读菜单回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52477099884)使用 Flutter `74b47a27`。点按离线缓存，确认弹窗显示第一章至第二章。取消后长按换源，选择单章换源并检查替换的正文和书架进度。这两张图仅记录新版。
+
+| 离线缓存 | 长按换源 |
+| --- | --- |
+| ![章节范围](flutter-reader-cache-range.png) | ![换源操作](flutter-reader-change-source.png) |
