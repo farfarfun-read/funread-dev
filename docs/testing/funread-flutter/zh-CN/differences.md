@@ -25,7 +25,7 @@
 | 书架布局 | [原版](original-shelf-layout.png) · [开发版](flutter-shelf-layout.png) | 13,940 | 7,424 | 41,541 |
 | 书源排序 | [原版](original-source-sort.png) · [开发版](flutter-source-sort.png) | 8,793 | 7,071 | 34,274 |
 | 替换净化帮助 | [原版](original-replace_purify-help.png) · [开发版](flutter-replace_purify-help.png) | 8,230 | 6,977 | 50,900 |
-| 选择目录规则 | [原版](original-reader-rules.png) · [开发版](flutter-reader-rules.png) | 6,957 | 6,485 | 94,271 |
+| 选择目录规则 | [原版](original-reader-rules.png) · [开发版](flutter-reader-rules.png) | 6,957 | 6,486 | 94,271 |
 | 书架菜单 | [原版](original-shelf-menu.png) · [开发版](flutter-shelf-menu.png) | 11,511 | 6,094 | 32,857 |
 | 目录菜单 | [原版](original-toc-menu.png) · [开发版](flutter-toc-menu.png) | 6,909 | 5,999 | 30,096 |
 | 夜间 · 我的 | [原版](original-night-my.png) · [开发版](flutter-night-my.png) | 10,864 | 5,979 | 19,479 |
