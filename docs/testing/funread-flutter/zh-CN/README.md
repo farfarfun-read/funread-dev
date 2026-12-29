@@ -171,6 +171,16 @@ Flutter 回放还从目录菜单进入 TXT 目录规则，[选择「目录」](c
 
 原版 [TextFile.kt](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/java/com/farfarfun/funread/model/localBook/TextFile.kt) 使用原文件字节判断是否拆分长章节。开发版按 UTF-8 副本的字节数判断，非 UTF-8 文件分段可能不同。超过 100 KiB 的章节会保留标题，将正文按换行分为带序号的章节。切换需有已选目录规则。已有正文编辑时会保留原目录。[API 往返测试](https://github.com/farfarfun-read/funread-app-api/actions/runs/52427236573) 覆盖拆分、合并、表情、阅读进度和书签。
 
+### 阅读操作和正文编辑
+
+[原版与 Flutter 开发版回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52471966392)使用 `080ba91d`。用相同的本地文件，打开阅读工具栏更多操作，选择编辑内容，检查「重置」和「拷贝所有」并返回。编辑器应用了原版的工具栏颜色和保存图标。正文缩进、换行和默认重置状态仍有差异，下表的章节操作选项和顺序也需要继续对齐。
+
+| 动作 | 原版 v1.3.1 | Flutter |
+| --- | --- | --- |
+| 阅读操作 | ![原版](reading/original-reader-actions.png) | ![Flutter](reading/flutter-reader-actions.png) |
+| 编辑正文 | ![原版](reading/original-reader-editor.png) | ![Flutter](reading/flutter-reader-editor.png) |
+| 编辑菜单 | ![原版](reading/original-reader-editor-menu.png) | ![Flutter](reading/flutter-reader-editor-menu.png) |
+
 ## 本次对照发现的差异
 
 - 在 320 像素宽的设备上，导入 264 条书源时底部操作已能在一行显示。书源管理的全选数量仍会换行。新版[书籍信息](books/README.md)已改为独立页面，封面文字排列、正文行距与提示框间距仍有差异。

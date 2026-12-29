@@ -1,6 +1,6 @@
 # 从内网书源搜索到试读、入架和换源
 
-[中文图册](../README.md) · [中文设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52471086625) · [Flutter 版本](https://github.com/farfarfun-read/funread-app-flutter/commit/d1b5f648)
+[中文图册](../README.md) · [中文设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52474017358) · [Flutter 版本](https://github.com/farfarfun-read/funread-app-flutter/commit/95d98593)
 
 在同一台 320 × 640 的 Android 15 模拟器上分别安装旧版 v1.3.1 和 Flutter。两个应用共用一个临时 HTTP 服务，书源指向运行器的内网地址。测试服务仅接受指定的查询词和路径，避免命中线上不断变化的内容。
 
@@ -30,8 +30,8 @@
 
 ## 单章换源
 
-本轮仅在 Flutter 执行这一段。整书换源后，从第一章打开单章换源，查看另一个书源的目录，返回后选取「内网书库」第二章的正文，预览并保存。测试从模拟器复制 SQLite 和日志文件，核对文件摘要，并检查书架保留「备用书库」和第一章进度。正文编辑记录只有一条，指向目标第一章 `/mirror/1`，内容为「小船在渡口停靠。」。
+本轮仅在 Flutter 执行这一段。整书换源后，从第一章打开单章换源，查看另一个书源的目录，返回后选取「内网书库」第二章的正文，直接阅读替换后的第一章，再进入编辑器，返回时正文保持不变。已有本地修改时另行确认是否覆盖。测试从模拟器复制 SQLite 和日志文件，核对文件摘要，并检查书架保留「备用书库」和第一章进度。正文编辑记录只有一条，指向目标第一章 `/mirror/1`，内容为「小船在渡口停靠。」。
 
-| 选择单章 | 预览 | 保存后 |
+| 选择单章 | 直接替换后 | 进入编辑器 |
 | --- | --- | --- |
-| ![选择单章](flutter-single-chapter-list.png) | ![预览](flutter-single-chapter-preview.png) | ![保存](flutter-single-chapter-saved.png) |
+| ![选择单章](flutter-single-chapter-list.png) | ![替换后](flutter-single-chapter-saved.png) | ![编辑](flutter-single-chapter-editor.png) |
