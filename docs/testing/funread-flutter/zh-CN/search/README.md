@@ -1,6 +1,6 @@
 # 简体中文书源搜索回放
 
-[返回两版界面对照](../README.md) · [GitHub Actions 设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52453024827)
+[返回两版界面对照](../README.md) · [GitHub Actions 设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52485108608)
 
 ## 内网 HTTP 订阅
 
