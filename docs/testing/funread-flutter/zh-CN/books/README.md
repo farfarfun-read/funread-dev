@@ -1,6 +1,8 @@
 # 从内网书源搜索到试读、入架和换源
 
-[中文图册](../README.md) · [中文设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52507832985) · [Flutter 版本](https://github.com/farfarfun-read/funread-app-flutter/commit/f39e80fb)
+[中文图册](../README.md) · [中文设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52511927430/job/162461537632) · [综合验证](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52512766729) · [Flutter 版本](https://github.com/farfarfun-read/funread-app-flutter/commit/7a9cb7ad)
+
+本轮设备截图取自通过的 Android 任务。该轮静态检查指出一处条件语句未加大括号，[补齐后](https://github.com/farfarfun-read/funread-app-flutter/commit/8e403ad2)通过了综合验证。组件测试还覆盖取消编辑、保存后只重搜修改的书源、删除当前源后尝试同类型候选和失败后继续手选。
 
 在同一台 320 × 640 的 Android 15 模拟器上分别安装旧版 v1.3.1 和 Flutter。两个应用共用一个临时 HTTP 服务，书源指向运行器的内网地址。测试服务仅接受指定的查询词和路径，避免命中线上不断变化的内容。
 
@@ -30,7 +32,7 @@
 | 筛选候选 | ![原版筛选](original-book-filter.png) | ![Flutter 筛选](flutter-book-filter.png) |
 | 换源后 | ![原版换源后](original-book-switched.png) | ![Flutter 换源后](flutter-book-switched.png) |
 
-两版均能从「内网书库」手动搜到「备用书库」，给当前来源点赞，查看换源菜单，用 `888` 筛掉候选，再清空查询、切换来源。Flutter 只在切换会丢失本地章节编辑或原书籍变量时额外确认。同名书籍可以有不同作者。开启「校验作者」才根据原书作者筛选。两版展开筛选时搜索框占满工具栏，右侧清除查询，键盘上方保留进度栏。长按「备用书库」可置顶、置底、编辑源、禁用源、删除源。两版均打开删除确认框，点「否」后候选仍在。通过「分组」切至「中文小说」再回到「全部书源」。两版均加载了最后一章的字数。此轮截图中，Flutter 长按菜单偏窄，分组标题和顺序、作者前缀、字数、提醒高度有差异。书籍菜单在 Flutter 中多出离线操作，封面排列也有差异。
+两版均能从「内网书库」手动搜到「备用书库」，给当前来源点赞，查看换源菜单，用 `888` 筛掉候选，再清空查询、切换来源。Flutter 只在切换会丢失本地章节编辑或原书籍变量时额外确认。同名书籍可以有不同作者。开启「校验作者」才根据原书作者筛选。两版展开筛选时搜索框占满工具栏，右侧清除查询，键盘上方保留进度栏。长按「备用书库」可置顶、置底、编辑源、禁用源、删除源。两版均打开删除确认框，点「否」后候选仍在。通过「分组」切至「中文小说」再回到「全部书源」。两版均加载了最后一章的字数。在这组截图中，长按菜单宽度均为 196 dp，分组菜单先列「备用小说」再列「中文小说」，作者显示为「林舟」，最后一章显示 10 字。菜单阴影和部分行高仍有差异。响应时间和进度栏最后完成的书源会随请求的完成顺序变化。书籍菜单在 Flutter 中多出离线操作，封面排列也有差异。
 
 ## 单章换源
 
@@ -42,11 +44,11 @@
 | 展开目录 | ![原版目录](original-single-chapter-list.png) | ![新版目录](flutter-single-chapter-list.png) |
 | 替换后 | ![原版替换后](original-single-chapter-saved.png) | ![新版替换后](flutter-single-chapter-saved.png) |
 
-Flutter 额外模拟[请求正文失败](flutter-single-chapter-error.png)，候选保留。服务恢复后重新选择，打开[正文编辑器](flutter-single-chapter-editor.png)，返回时正文保持不变。已有本地修改时另行确认是否覆盖。脚本从模拟器复制 SQLite 和日志文件，核对文件摘要并检查书架保留「备用书库」和第一章进度。正文编辑记录只有一条，指向目标第一章 `/mirror/1`，内容为「小船在渡口停靠。」。
+Flutter 额外模拟[请求正文失败](flutter-single-chapter-error.png)，提示「书源请求失败（HTTP 404）」并保留候选。服务恢复后重新选择，打开[正文编辑器](flutter-single-chapter-editor.png)，返回时正文保持不变。已有本地修改时另行确认是否覆盖。脚本从模拟器复制 SQLite 和日志文件，核对文件摘要并检查书架保留「备用书库」和第一章进度。正文编辑记录只有一条，指向目标第一章 `/mirror/1`，内容为「小船在渡口停靠。」。
 
 ## 网络书阅读菜单
 
-[同一台中文设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52507832985)使用 Flutter `f39e80fb`。对照旧版 `book_read_refresh.xml`、`book_read_change_source.xml` 和 `ReadBookViewModel.kt`。两版均长按刷新，查看离线缓存区间，再长按换源。两版的长按菜单均靠右，使用原版图标，阴影仍有差异。两版均有章节名、网址和来源按钮，新版网址隐藏请求选项、查询参数和片段。两版来源菜单均在工具栏下方展开。新版还检查了单章换源后点书名，进入详情再点「阅读」，仍然打开第一章的替换正文。
+[同一台中文设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52511927430/job/162461537632)使用 Flutter `7a9cb7ad`。对照旧版 `book_read_refresh.xml`、`book_read_change_source.xml` 和 `ReadBookViewModel.kt`。两版均长按刷新，查看离线缓存区间，再长按换源。两版的长按菜单均靠右，使用原版图标，阴影仍有差异。两版均有章节名、网址和来源按钮，新版网址隐藏请求选项、查询参数和片段。两版来源菜单均在工具栏下方展开。新版还检查了单章换源后点书名，进入详情再点「阅读」，仍然打开第一章的替换正文。
 
 | 操作 | v1.3.1 | Flutter |
 | --- | --- | --- |
