@@ -1,6 +1,6 @@
 # 从内网书源搜索到试读、入架和换源
 
-[中文图册](../README.md) · [中文设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52467752058) · [Flutter 版本](https://github.com/farfarfun-read/funread-app-flutter/commit/1cd4e72d)
+[中文图册](../README.md) · [中文设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52471086625) · [Flutter 版本](https://github.com/farfarfun-read/funread-app-flutter/commit/d1b5f648)
 
 在同一台 320 × 640 的 Android 15 模拟器上分别安装旧版 v1.3.1 和 Flutter。两个应用共用一个临时 HTTP 服务，书源指向运行器的内网地址。测试服务仅接受指定的查询词和路径，避免命中线上不断变化的内容。
 
@@ -26,7 +26,7 @@
 | 筛选候选 | ![原版筛选](original-book-filter.png) | ![Flutter 筛选](flutter-book-filter.png) |
 | 换源后 | ![原版换源后](original-book-switched.png) | ![Flutter 换源后](flutter-book-switched.png) |
 
-两版均能从「内网书库」手动搜到「备用书库」，给当前来源点赞，查看换源菜单，用 `888` 筛掉候选，再清空查询、切换来源。Flutter 另有清除本书缓存和编辑内容的确认。展开筛选时，原版搜索框占满工具栏，Flutter 仍显示刷新及更多操作。结果计数、底栏箭头、书籍菜单的右边距以及封面字形仍有差异。
+两版均能从「内网书库」手动搜到「备用书库」，给当前来源点赞，查看换源菜单，用 `888` 筛掉候选，再清空查询、切换来源。Flutter 另有清除本书缓存和编辑内容的确认。两版展开筛选时搜索框占满工具栏，右侧清除查询，键盘上方保留进度栏。截图里两版均列出两个来源，原版进度栏仍显示结果 0，Flutter 显示结果 2。书籍菜单的右边距、部分图标以及封面字形仍有差异。
 
 ## 单章换源
 
