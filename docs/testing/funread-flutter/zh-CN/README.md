@@ -1,6 +1,6 @@
 # 趣读 Android 简体中文界面对照
 
-[GitHub Actions 设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52363220917) 在同一台 Android 15 模拟器上安装原版 v1.3.1 和 Flutter 开发版 [30b55aef](https://github.com/farfarfun-read/funread-app-flutter/commit/30b55aef)。系统语言为简体中文，屏幕为 320 × 640，密度为 mdpi。下图为两版首次安装后的日间界面，保留原始截图，系统时间和网络图标随拍摄时刻变化。
+[GitHub Actions 设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52437944682) 在同一台 Android 15 模拟器上安装原版 v1.3.1 和 Flutter 开发版 [e8c57d5e](https://github.com/farfarfun-read/funread-app-flutter/commit/e8c57d5e)。系统语言为简体中文，屏幕为 320 × 640，密度为 mdpi。下图为两版首次安装后的日间界面，保留原始截图，系统时间和网络图标随拍摄时刻变化。
 
 ## 首次启动
 
@@ -23,7 +23,7 @@
 
 ## 夜间、系统大字体与宽屏
 
-[简体中文显示回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52363850918) 在同一台模拟器上分别设置系统夜间模式、字体缩放和屏幕宽度，重启两版应用后逐一打开四个首页。各组分别改变一个条件，未组合测试。宽屏下两版都能完整显示「FunRead 源中心」，小屏下截断位置有差异。大字体下「我的」行距仍有偏差，夜间模式的图标和开关也有差异。
+[简体中文显示回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52437338291) 在同一台模拟器上分别设置系统夜间模式、字体缩放和屏幕宽度，重启两版应用后逐一打开四个首页。各组分别改变一个条件，未组合测试。宽屏下两版都能完整显示「FunRead 源中心」，小屏下截断位置有差异。大字体下「我的」行距仍有偏差，夜间模式的图标和开关也有差异。
 
 ### 夜间 · 320 × 640
 
@@ -62,15 +62,17 @@
 | 我的，夜间 | 10,864 | 6,783 |
 | 我的，系统字体 1.3 倍 | 18,129 | 12,477 |
 | 我的，宽屏 | 15,469 | 5,601 |
-| 阅读菜单帮助 | 31,306 | 24,954 |
-| 设置编码 | 21,638 | 16,148 |
+| 阅读菜单帮助 | 31,306 | 13,845 |
+| 设置编码 | 21,638 | 15,855 |
 | 备份与恢复 | 12,391 | 11,018 |
 
 调整英文说明行高后，备份页同步设置的偏移缩小。开关样式和多行说明换行位置仍有差异。
 
-[逐页差异表](differences.md)列出了全部 55 组对照。明显差异减少的有 13 组，持平的有 41 组。隐私政策增加了 44 个像素，复核发现两次 Flutter 画面在取样区内相同，原版画面有变化。55 组中尚无整幅取样区逐像素相同的页面。
+[逐页差异表](differences.md)列出了全部 55 组对照。与 `4db5412` 相比，明显差异减少的有 16 组，持平的有 37 组，隐私政策和搜索菜单分别增加 44 和 1 个像素。55 组中尚无整幅取样区逐像素相同的页面。
 
 ## 书架和搜索
+
+[查看书源搜索回放](search/README.md)，包括中文书名、搜索范围、点击搜索和打开详情。
 
 | 原版 v1.3.1 | Flutter 开发版 |
 | --- | --- |
@@ -81,7 +83,7 @@
 
 ## 精选书源导入
 
-从「订阅 → FunRead 源中心 → 精选书源 → 汇总导入页」进入第 1 批，点击「FunRead 导入」，确认下载后选择「仅新增」。
+从「订阅 → FunRead 源中心 → 精选书源 → 汇总导入页」进入第 1 批，点击「FunRead 导入」，确认下载后，预览默认勾选新增项目。核对数量后点「确认」。[同一份书源的导入窗口和自定义分组对照](import/README.md)另外记录两组弹窗。
 
 | 源中心网页 | 导入预览 | 重启后进入「我的 → 书源管理」 |
 | --- | --- | --- |
@@ -136,7 +138,7 @@
 
 ## 同一本中文 TXT 的阅读对照
 
-[设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52363844787) 使用 Flutter [30b55aef](https://github.com/farfarfun-read/funread-app-flutter/commit/30b55aef) 和原版 v1.3.1。模拟器将同一个「书籍.txt」文件交给两版应用。旧版选择 Documents 保存副本，Flutter 确认导入。对照范围为首次点击区域引导、正文、菜单帮助、阅读菜单、设置编码、TXT 目录规则、目录和目录菜单。
+[设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52437948231) 使用 Flutter [e8c57d5e](https://github.com/farfarfun-read/funread-app-flutter/commit/e8c57d5e) 和原版 v1.3.1。模拟器将同一个「书籍.txt」文件交给两版应用。旧版选择 Documents 保存副本，Flutter 确认导入。对照范围为首次点击区域引导、正文、菜单帮助、阅读菜单、设置编码、TXT 目录规则、目录和目录菜单。
 
 | 原版 v1.3.1 | Flutter 开发版 |
 | --- | --- |
@@ -149,15 +151,21 @@
 | ![原版目录](original-toc.png) | ![开发版目录](flutter-toc.png) |
 | ![原版目录菜单](original-toc-menu.png) | ![开发版目录菜单](flutter-toc-menu.png) |
 
+点击区域按旧版 [dialog_click_action_config.xml](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/res/layout/dialog_click_action_config.xml) 恢复背景和卡片透明度，明显差异像素由 23,433 降至 2,378。可在九格间移动菜单，退出时若没有菜单会恢复中间格。
+
+按旧版 TextChapterLayout 保留段距的小数，单行章标题与正文之间扣除首行的半行额外间距。与 [上一轮](https://github.com/farfarfun-read/funread-dev/tree/7431887/docs/testing/funread-flutter/zh-CN)相比，正文明显差异像素由 31,623 降至 27,246，阅读菜单由 26,105 降至 23,096。帮助页按 dialog_text_view.xml 固定 12dp 滚动边距，阅读帮助由 24,954 降至 13,845，TXT 目录规则帮助由 26,530 降至 10,826。
+
 两版目录均显示「前言」「第二章 渡口」「第三章 归来」，字数为 709、18、16。第一章标题仍在前言正文内。截图中两版首页均为 1/5、6.7%，纸张、字号与页脚内容可直接对照。段首均缩进两格。首页末行均止于「信」，段落基线和控件样式仍有差异。这里只核查一个 TXT 样本，未覆盖所有书籍和字体。
 
 Flutter 回放还从目录菜单进入 TXT 目录规则，[选择「目录」](chosen-toc-rule.png)，确认后[再次查看目录](reindexed-toc.png)，首章显示「第一章 山中来信」，字数仍为 709。该操作只更新本书的章节划分。更改编码会重新解码原文件，已有正文编辑、记录越界或解码失败时会保留原目录。旧开发版导入时丢失的原始字节无法恢复。
 
 目录菜单参考原版 [book_toc.xml](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/res/menu/book_toc.xml) 和 [TocActivity.kt](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/java/com/farfarfun/funread/ui/book/toc/TocActivity.kt)。文字阅读页可切换「使用替换」「加载字数」，详情页与阅读页共享这两项设置。单书和全部书签均可保存或分享 JSON 与 Markdown。反转目录目前只改变当前列表显示顺序，原版还会更新章节索引。
 
-原版 [TextFile.kt](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/java/com/farfarfun/funread/model/localBook/TextFile.kt) 使用原文件字节判断是否拆分长章节。开发版按 UTF-8 副本的字节数判断，非 UTF-8 文件分段可能不同。超过 100 KiB 的章节会保留标题，将正文按换行分为带序号的章节。切换需有已选目录规则。已有正文编辑时会保留原目录。[API 往返测试](https://github.com/farfarfun-read/funread-app-api/actions/runs/52350869019) 覆盖拆分、合并、表情、阅读进度和书签。
+原版 [TextFile.kt](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/java/com/farfarfun/funread/model/localBook/TextFile.kt) 使用原文件字节判断是否拆分长章节。开发版按 UTF-8 副本的字节数判断，非 UTF-8 文件分段可能不同。超过 100 KiB 的章节会保留标题，将正文按换行分为带序号的章节。切换需有已选目录规则。已有正文编辑时会保留原目录。[API 往返测试](https://github.com/farfarfun-read/funread-app-api/actions/runs/52427236573) 覆盖拆分、合并、表情、阅读进度和书签。
 
 ## 本次对照发现的差异
+
+- 在 320 像素宽的设备上，导入 265 条书源时底部操作分行显示。书源管理的全选数量也会换行。搜索结果详情在开发版使用底部弹窗，原版为独立页面。
 
 - 两版的 TXT 目录规则均有 26 条，默认启用 12 条。开发版仍有部分规则名称提前截断，列表开关、工具栏和批量操作区的样式有差异。
 - 文件管理沿用原版的系统查看操作。开发版通过 FileProvider 对选中的文件授予临时只读权限。回放检查了 TXT 文件的 Intent，未覆盖所有格式和第三方查看器。
