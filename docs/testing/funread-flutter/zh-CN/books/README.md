@@ -1,6 +1,6 @@
 # 从内网书源搜索到试读、入架和换源
 
-[中文图册](../README.md) · [中文设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52487223746) · [Flutter 版本](https://github.com/farfarfun-read/funread-app-flutter/commit/3e73e560)
+[中文图册](../README.md) · [中文设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52489685611) · [Flutter 版本](https://github.com/farfarfun-read/funread-app-flutter/commit/8c25d21d)
 
 在同一台 320 × 640 的 Android 15 模拟器上分别安装旧版 v1.3.1 和 Flutter。两个应用共用一个临时 HTTP 服务，书源指向运行器的内网地址。测试服务仅接受指定的查询词和路径，避免命中线上不断变化的内容。
 
@@ -38,10 +38,11 @@
 
 ## 网络书阅读菜单
 
-[同一台中文设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52487223746)使用 Flutter `3e73e560`。对照旧版 `book_read_refresh.xml`、`book_read_change_source.xml` 和 `ReadBookViewModel.kt`。两版均长按刷新，查看离线缓存区间，再长按换源。两版的长按菜单均靠右，使用原版图标，阴影仍有差异。两版均有章节名、网址和来源按钮，新版网址隐藏请求选项、查询参数和片段。弹出位置尚有少量偏差。
+[同一台中文设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52489685611)使用 Flutter `8c25d21d`。对照旧版 `book_read_refresh.xml`、`book_read_change_source.xml` 和 `ReadBookViewModel.kt`。两版均长按刷新，查看离线缓存区间，再长按换源。两版的长按菜单均靠右，使用原版图标，阴影仍有差异。两版均有章节名、网址和来源按钮，新版网址隐藏请求选项、查询参数和片段。两版来源菜单均在工具栏下方展开。新版还检查了单章换源后点书名，进入详情再点「阅读」，仍然打开第一章的替换正文。
 
 | 操作 | v1.3.1 | Flutter |
 | --- | --- | --- |
+| 点书名 | ![原版详情](original-reader-info.png) | ![新版详情](flutter-reader-info.png) |
 | 点书源 | ![原版书源](original-reader-source.png) | ![新版书源](flutter-reader-source.png) |
 | 长按章节网址 | ![原版打开方式](original-reader-browser.png) | ![新版打开方式](flutter-reader-browser.png) |
 | 长按刷新 | ![原版刷新](original-reader-refresh.png) | ![新版刷新](flutter-reader-refresh.png) |
