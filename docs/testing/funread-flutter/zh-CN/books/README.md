@@ -1,6 +1,6 @@
 # 从内网书源搜索到试读、入架和换源
 
-[中文图册](../README.md) · [中文设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52530098226/job/162523232432) · [综合验证](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52530098226) · [Flutter 版本](https://github.com/farfarfun-read/funread-app-flutter/commit/b6e7cd2b)
+[中文图册](../README.md) · [中文设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52535910825/job/162543262330) · [综合验证](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52535910825) · [Flutter 版本](https://github.com/farfarfun-read/funread-app-flutter/commit/f9e9d0c2)
 
 本轮换源回放、组件测试、Android 构建及浏览器对照均通过。组件测试还核对整书编辑只重搜已修改的来源、单章编辑返回后重搜全部候选、评分后立即重排、删除当前源时查找同类型候选及失败后继续手选。
 
@@ -37,7 +37,7 @@
 
 ## 单章换源
 
-整书换源后，两版从第一章长按「换源」，选择「单章换源」。打开右上角菜单核对八项文案，开启「校验作者」后再关闭。长按第一行可以看到置顶、置底、编辑源、禁用源和删除源。进入「内网书库」的目录，第一章高亮并带勾。收起目录，长按「内网书库」置顶，再点同一来源。两版都没有再次请求目录。选取第二章的正文，阅读位置仍为第一章。
+整书换源后，两版从第一章长按「换源」，选择「单章换源」。打开右上角菜单核对八项文案，开启「校验作者」后再关闭。长按第一行可以看到置顶、置底、编辑源、禁用源和删除源。进入「内网书库」的目录，第一章高亮并带勾。收起目录，长按「内网书库」置顶，禁用「备用书库」。两版都只剩一行「内网书库」，底栏保留当前书源名。重新展开时，两版都没有再次请求目录。Flutter 还从「书源管理」重新启用「备用书库」，返回后核对两条候选的顺序。选取第二章的正文，阅读位置仍为第一章。
 
 | 操作 | v1.3.1 | Flutter |
 | --- | --- | --- |
@@ -45,6 +45,7 @@
 | 单章菜单 | ![原版单章菜单](original-single-chapter-menu.png) | ![新版单章菜单](flutter-single-chapter-menu.png) |
 | 长按候选 | ![原版长按候选](original-single-chapter-actions.png) | ![新版长按候选](flutter-single-chapter-actions.png) |
 | 展开目录 | ![原版目录](original-single-chapter-list.png) | ![新版目录](flutter-single-chapter-list.png) |
+| 禁用当前来源 | ![原版禁用](original-single-chapter-disabled.png) | ![新版禁用](flutter-single-chapter-disabled.png) |
 | 替换后 | ![原版替换后](original-single-chapter-saved.png) | ![新版替换后](flutter-single-chapter-saved.png) |
 
 Flutter 额外模拟正文返回 HTTP 404，脚本读取到「书源请求失败（HTTP 404）」。[失败后的候选](flutter-single-chapter-error.png)仍可点击。服务恢复后重新选择，打开[正文编辑器](flutter-single-chapter-editor.png)，返回时正文保持不变。已有本地修改时另行确认是否覆盖。脚本从模拟器复制 SQLite 和日志文件，核对文件摘要并检查书架保留「备用书库」和第一章进度。正文编辑记录只有一条，指向目标第一章 `/mirror/1`，内容为「小船在渡口停靠。」。
@@ -53,7 +54,7 @@ Flutter 额外模拟正文返回 HTTP 404，脚本读取到「书源请求失败
 
 ## 网络书阅读菜单
 
-[同一台中文设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52530098226/job/162523232432)使用 Flutter `b6e7cd2b`。对照旧版 `book_read_refresh.xml`、`book_read_change_source.xml` 和 `ReadBookViewModel.kt`。两版均长按刷新，查看离线缓存区间，再长按换源。两版的长按菜单均靠右，使用原版图标，阴影仍有差异。两版均有章节名、网址和来源按钮，新版网址隐藏请求选项、查询参数和片段。两版来源菜单均在工具栏下方展开。新版还检查了单章换源后点书名，进入详情再点「阅读」，仍然打开第一章的替换正文。
+[同一台中文设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52535910825/job/162543262330)使用 Flutter `f9e9d0c2`。对照旧版 `book_read_refresh.xml`、`book_read_change_source.xml` 和 `ReadBookViewModel.kt`。两版均长按刷新，查看离线缓存区间，再长按换源。两版的长按菜单均靠右，使用原版图标，阴影仍有差异。两版均有章节名、网址和来源按钮，新版网址隐藏请求选项、查询参数和片段。两版来源菜单均在工具栏下方展开。新版还检查了单章换源后点书名，进入详情再点「阅读」，仍然打开第一章的替换正文。
 
 | 操作 | v1.3.1 | Flutter |
 | --- | --- | --- |
@@ -68,3 +69,7 @@ Flutter 额外检查了「刷新之后章节」包含当前章。测试服务将
 
 
 [换源数据验证](https://github.com/farfarfun-read/funread-app-api/actions/runs/52501463294)覆盖带序言的新目录、章节序号改写、作者前缀、书签重定位、跨类型提示和临时试读状态。原版参考 [BookHelp.getDurChapter](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/java/com/farfarfun/funread/help/book/BookHelp.kt)。换源后保留阅读位置。若书签在新目录中无法可靠定位，开发版中止换源并保留原书。
+
+## 换源偏好与备份
+
+[Flutter c065bd59 验证](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52536828872)包含 404 项测试和 55 项设备检查。设备上分别做了原版备份导入 Flutter、Flutter 导出原版 ZIP 后恢复到原版。设置测试核对了「校验作者」「加载字数」「加载详情页」「加载目录」、搜索范围和换源分组的往返。搜索选中单个分组会影响换源分组，换源分组不会改写搜索范围。单个书源的地址和按书名、作者记录的赞踩不随这些偏好迁移，恢复时保留本机的评分。
