@@ -19,8 +19,8 @@
 | 备份与恢复 | [原版](original-backup_restore.png) · [开发版](flutter-backup_restore.png) | 12,391 | 11,018 | 25,092 |
 | TXT 目录规则帮助 | [原版](original-txt_toc_rule-help.png) · [开发版](flutter-txt_toc_rule-help.png) | 30,635 | 10,826 | 73,182 |
 | 字典规则帮助 | [原版](original-dict_rule-help.png) · [开发版](flutter-dict_rule-help.png) | 11,467 | 10,373 | 53,342 |
-| 正文 | [原版](original-reader.png) · [开发版](flutter-reader.png) | 31,623 | 8,494 | 26,885 |
-| 设置编码 | [原版](original-reader-charset.png) · [开发版](flutter-reader-charset.png) | 21,638 | 8,070 | 145,915 |
+| 正文 | [原版](original-reader.png) · [开发版](flutter-reader.png) | 31,623 | 8,757 | 26,879 |
+| 设置编码 | [原版](original-reader-charset.png) · [开发版](flutter-reader-charset.png) | 21,638 | 8,069 | 145,915 |
 | TXT 目录规则菜单 | [原版](original-txt_toc_rule-menu.png) · [开发版](flutter-txt_toc_rule-menu.png) | 8,068 | 7,587 | 35,247 |
 | 书架布局 | [原版](original-shelf-layout.png) · [开发版](flutter-shelf-layout.png) | 13,940 | 7,424 | 41,541 |
 | 书源排序 | [原版](original-source-sort.png) · [开发版](flutter-source-sort.png) | 8,793 | 7,071 | 34,274 |
@@ -48,7 +48,7 @@
 | 宽屏 · 订阅 | [原版](original-wide-rss.png) · [开发版](flutter-wide-rss.png) | 2,300 | 2,300 | 12,671 |
 | 启动界面 | [原版](original-welcome_style.png) · [开发版](flutter-welcome_style.png) | 11,746 | 2,245 | 17,252 |
 | 目录 | [原版](original-toc.png) · [开发版](flutter-toc.png) | 2,134 | 2,134 | 8,579 |
-| 点击区域 | [原版](original-reader-grid.png) · [开发版](flutter-reader-grid.png) | 23,433 | 2,060 | 167,912 |
+| 点击区域 | [原版](original-reader-grid.png) · [开发版](flutter-reader-grid.png) | 23,433 | 2,060 | 167,896 |
 | 订阅 | [原版](original-rss.png) · [开发版](flutter-rss.png) | 1,995 | 1,995 | 11,104 |
 | 大字体 · 发现 | [原版](original-large-discovery.png) · [开发版](flutter-large-discovery.png) | 1,731 | 1,731 | 8,162 |
 | 书源管理 | [原版](original-book_source_manage.png) · [开发版](flutter-book_source_manage.png) | 1,601 | 1,601 | 6,750 |
