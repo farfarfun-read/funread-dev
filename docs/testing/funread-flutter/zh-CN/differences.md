@@ -45,8 +45,8 @@
 | 大字体 · 书架 | [原版](original-large-home.png) · [开发版](flutter-large-home.png) | 3,460 | 3,460 | 9,821 |
 | 字典规则 | [原版](original-dict_rule.png) · [开发版](flutter-dict_rule.png) | 2,869 | 2,869 | 11,784 |
 | 大字体 · 订阅 | [原版](original-large-rss.png) · [开发版](flutter-large-rss.png) | 2,844 | 2,844 | 12,131 |
-| 夜间 · 订阅 | [原版](original-night-rss.png) · [开发版](flutter-night-rss.png) | 2,439 | 2,439 | 10,073 |
-| 宽屏 · 订阅 | [原版](original-wide-rss.png) · [开发版](flutter-wide-rss.png) | 2,300 | 2,300 | 12,670 |
+| 夜间 · 订阅 | [原版](original-night-rss.png) · [开发版](flutter-night-rss.png) | 2,439 | 2,439 | 10,074 |
+| 宽屏 · 订阅 | [原版](original-wide-rss.png) · [开发版](flutter-wide-rss.png) | 2,300 | 2,300 | 12,671 |
 | 目录 | [原版](original-toc.png) · [开发版](flutter-toc.png) | 2,134 | 2,134 | 8,579 |
 | 点击区域 | [原版](original-reader-grid.png) · [开发版](flutter-reader-grid.png) | 23,433 | 2,100 | 167,915 |
 | 订阅 | [原版](original-rss.png) · [开发版](flutter-rss.png) | 1,995 | 1,995 | 11,105 |
