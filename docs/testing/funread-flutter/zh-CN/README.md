@@ -184,6 +184,14 @@ Flutter 回放还从目录菜单进入 TXT 目录规则，[选择「目录」](c
 | 编辑正文 | ![原版](reading/original-reader-editor.png) | ![Flutter](reading/flutter-reader-editor.png) |
 | 编辑菜单 | ![原版](reading/original-reader-editor-menu.png) | ![Flutter](reading/flutter-reader-editor-menu.png) |
 
+### EPUB 注音和插图
+
+[Flutter 中文设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52482556670)使用 `21ce2107`。通过系统分享导入同一个 EPUB，逐项去掉注音和标题，再切换行内和单图。核对 SQLite 中本书的 `delTag=6`、`imageStyle=SINGLE`、`pageAnim=0` 和空的正文编辑记录。蓝色方块是测试插图。下列四图均为新版，未对原版 EPUB 作逐像素验收。短行末尾接图片时字距仍偏大。
+
+| 初始正文 | 去掉注音和标题 | 行内插图 | 单图居中 |
+| --- | --- | --- | --- |
+| ![注音](reading/flutter-epub-raw.png) | ![正文](reading/flutter-epub-tags.png) | ![行内](reading/flutter-epub-inline.png) | ![单图](reading/flutter-epub-single.png) |
+
 ## 本次对照发现的差异
 
 - 在 320 像素宽的设备上，导入 264 条书源时底部操作已能在一行显示。书源管理的全选数量仍会换行。新版[书籍信息](books/README.md)已改为独立页面，封面文字排列、正文行距与提示框间距仍有差异。
