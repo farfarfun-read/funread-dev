@@ -1,0 +1,22 @@
+# 从内网书源搜索到试读入架
+
+[中文图册](../README.md) · [中文设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52456997785) · [Flutter 版本](https://github.com/farfarfun-read/funread-app-flutter/commit/d27074a6)
+
+在同一台 320 × 640 的 Android 15 模拟器上分别安装旧版 v1.3.1 和 Flutter。两个应用共用一个临时 HTTP 服务，书源指向运行器的内网地址。测试服务仅接受指定的查询词和路径，避免命中线上不断变化的内容。
+
+在书架点搜索，输入 `314` 后点击提交。结果应包含林舟的《山中来信314》。进入「书籍信息」，打开并取消分组，核对目录中有第二章。进入正文后返回，在「放入书架」提示中选「否」。回到详情再手动入架，确认按钮变成「删除书籍」。分别查看源变量和书籍变量，取消后打开删除提示并选「否」，书籍仍在书架。
+
+| 步骤 | 原版 v1.3.1 | Flutter |
+| --- | --- | --- |
+| 导入书源 | ![原版导入书源](original-book-import.png) | ![Flutter 导入书源](flutter-book-import.png) |
+| 搜索结果 | ![原版搜索结果](original-book-results.png) | ![Flutter 搜索结果](flutter-book-results.png) |
+| 书籍信息 | ![原版书籍信息](original-book-details.png) | ![Flutter 书籍信息](flutter-book-details.png) |
+| 分组选择 | ![原版分组选择](original-book-groups.png) | ![Flutter 分组选择](flutter-book-groups.png) |
+| 目录 | ![原版目录](original-book-toc.png) | ![Flutter 目录](flutter-book-toc.png) |
+| 试读 | ![原版试读](original-book-reading.png) | ![Flutter 试读](flutter-book-reading.png) |
+| 退出试读 | ![原版退出试读](original-book-keep.png) | ![Flutter 退出试读](flutter-book-keep.png) |
+| 已入架 | ![原版已入架](original-book-saved.png) | ![Flutter 已入架](flutter-book-saved.png) |
+| 书籍菜单 | ![原版书籍菜单](original-book-menu.png) | ![Flutter 书籍菜单](flutter-book-menu.png) |
+| 设置源变量 | ![原版设置源变量](original-book-source-variable.png) | ![Flutter 设置源变量](flutter-book-source-variable.png) |
+| 设置书籍变量 | ![原版设置书籍变量](original-book-book-variable.png) | ![Flutter 设置书籍变量](flutter-book-book-variable.png) |
+| 删除提醒 | ![原版删除提醒](original-book-delete.png) | ![Flutter 删除提醒](flutter-book-delete.png) |
