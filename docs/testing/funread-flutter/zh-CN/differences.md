@@ -11,21 +11,21 @@
 | 帮助 | [原版](original-help.png) · [开发版](flutter-help.png) | 25,155 | 15,626 | 67,449 |
 | 关于 | [原版](original-about.png) · [开发版](flutter-about.png) | 15,451 | 15,451 | 35,166 |
 | 隐私政策 | [原版](original-privacy.png) · [开发版](flutter-privacy.png) | 22,032 | 14,664 | 48,249 |
-| 阅读帮助 | [原版](original-reader-help.png) · [开发版](flutter-reader-help.png) | 31,306 | 13,692 | 69,893 |
+| 阅读帮助 | [原版](original-reader-help.png) · [开发版](flutter-reader-help.png) | 31,306 | 13,740 | 69,894 |
 | 大字体 · 我的 | [原版](original-large-my.png) · [开发版](flutter-large-my.png) | 18,129 | 12,541 | 28,595 |
 | 本地密码 | [原版](original-local-password.png) · [开发版](flutter-local-password.png) | 14,030 | 11,970 | 39,733 |
-| 阅读菜单 | [原版](original-reader-menu.png) · [开发版](flutter-reader-menu.png) | 26,105 | 11,580 | 44,633 |
+| 阅读菜单 | [原版](original-reader-menu.png) · [开发版](flutter-reader-menu.png) | 26,105 | 11,591 | 44,631 |
 | 其它设置 | [原版](original-other_setting.png) · [开发版](flutter-other_setting.png) | 14,563 | 11,235 | 25,128 |
 | 备份与恢复 | [原版](original-backup_restore.png) · [开发版](flutter-backup_restore.png) | 12,391 | 11,018 | 25,092 |
 | TXT 目录规则帮助 | [原版](original-txt_toc_rule-help.png) · [开发版](flutter-txt_toc_rule-help.png) | 30,635 | 10,826 | 73,182 |
 | 字典规则帮助 | [原版](original-dict_rule-help.png) · [开发版](flutter-dict_rule-help.png) | 11,467 | 10,373 | 53,342 |
 | 正文 | [原版](original-reader.png) · [开发版](flutter-reader.png) | 31,623 | 8,757 | 26,879 |
-| 设置编码 | [原版](original-reader-charset.png) · [开发版](flutter-reader-charset.png) | 21,638 | 8,069 | 145,915 |
+| 设置编码 | [原版](original-reader-charset.png) · [开发版](flutter-reader-charset.png) | 21,638 | 8,106 | 145,912 |
 | TXT 目录规则菜单 | [原版](original-txt_toc_rule-menu.png) · [开发版](flutter-txt_toc_rule-menu.png) | 8,068 | 7,587 | 35,247 |
 | 书架布局 | [原版](original-shelf-layout.png) · [开发版](flutter-shelf-layout.png) | 13,940 | 7,424 | 41,541 |
 | 书源排序 | [原版](original-source-sort.png) · [开发版](flutter-source-sort.png) | 8,793 | 7,071 | 34,274 |
 | 替换净化帮助 | [原版](original-replace_purify-help.png) · [开发版](flutter-replace_purify-help.png) | 8,230 | 6,977 | 50,900 |
-| 选择目录规则 | [原版](original-reader-rules.png) · [开发版](flutter-reader-rules.png) | 6,957 | 6,486 | 94,271 |
+| 选择目录规则 | [原版](original-reader-rules.png) · [开发版](flutter-reader-rules.png) | 6,957 | 6,514 | 94,268 |
 | 书架菜单 | [原版](original-shelf-menu.png) · [开发版](flutter-shelf-menu.png) | 11,511 | 6,094 | 32,857 |
 | 目录菜单 | [原版](original-toc-menu.png) · [开发版](flutter-toc-menu.png) | 6,909 | 5,999 | 30,096 |
 | 夜间 · 我的 | [原版](original-night-my.png) · [开发版](flutter-night-my.png) | 10,864 | 5,979 | 19,479 |
