@@ -1,10 +1,10 @@
 # 从内网书源搜索到试读、入架和换源
 
-[中文图册](../README.md) · [中文设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52489685611) · [Flutter 版本](https://github.com/farfarfun-read/funread-app-flutter/commit/8c25d21d)
+[中文图册](../README.md) · [中文设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52503475083) · [Flutter 版本](https://github.com/farfarfun-read/funread-app-flutter/commit/2d1c503c)
 
 在同一台 320 × 640 的 Android 15 模拟器上分别安装旧版 v1.3.1 和 Flutter。两个应用共用一个临时 HTTP 服务，书源指向运行器的内网地址。测试服务仅接受指定的查询词和路径，避免命中线上不断变化的内容。
 
-在书架点搜索，输入 `314` 后点击提交。结果应包含林舟的《山中来信314》。进入「书籍信息」，打开并取消分组，核对目录中有第二章。进入正文后返回，在「放入书架」提示中选「否」。回到详情再手动入架，确认按钮变成「删除书籍」。分别查看源变量和书籍变量，取消后打开删除提示并选「否」，书籍仍在书架。
+在书架点搜索，输入 `314` 后点击提交。结果应包含林舟的《山中来信314》。进入「书籍信息」，打开并取消分组，核对目录中有第二章。进入正文后返回，在「放入书架」提示中选「否」。原版回到详情再手动入架。Flutter 在试读期间先短按换源，切至[备用书库](flutter-preview-switch.png)，拒绝入架后核对详情页仍为该来源。再次试读，切回内网书库，确认入架。两版的详情按钮都变成「删除书籍」。分别查看源变量和书籍变量，取消后打开删除提示并选「否」，书籍仍在书架。
 
 | 步骤 | 原版 v1.3.1 | Flutter |
 | --- | --- | --- |
@@ -26,7 +26,7 @@
 | 筛选候选 | ![原版筛选](original-book-filter.png) | ![Flutter 筛选](flutter-book-filter.png) |
 | 换源后 | ![原版换源后](original-book-switched.png) | ![Flutter 换源后](flutter-book-switched.png) |
 
-两版均能从「内网书库」手动搜到「备用书库」，给当前来源点赞，查看换源菜单，用 `888` 筛掉候选，再清空查询、切换来源。Flutter 另有清除本书缓存和编辑内容的确认。两版展开筛选时搜索框占满工具栏，右侧清除查询，键盘上方保留进度栏。截图里两版均列出两个来源，原版进度栏仍显示结果 0，Flutter 显示结果 2。书籍菜单在 Flutter 中多出离线操作，展开位置更高，封面字形仍有差异。
+两版均能从「内网书库」手动搜到「备用书库」，给当前来源点赞，查看换源菜单，用 `888` 筛掉候选，再清空查询、切换来源。Flutter 只在切换会丢失本地章节编辑或原书籍变量时额外确认。同名书籍可以有不同作者。开启「校验作者」才根据原书作者筛选。两版展开筛选时搜索框占满工具栏，右侧清除查询，键盘上方保留进度栏。截图里两版均列出两个来源，原版进度栏仍显示结果 0，Flutter 显示结果 2。书籍菜单在 Flutter 中多出离线操作，展开位置更高，封面字形仍有差异。
 
 ## 单章换源
 
@@ -38,7 +38,7 @@
 
 ## 网络书阅读菜单
 
-[同一台中文设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52489685611)使用 Flutter `8c25d21d`。对照旧版 `book_read_refresh.xml`、`book_read_change_source.xml` 和 `ReadBookViewModel.kt`。两版均长按刷新，查看离线缓存区间，再长按换源。两版的长按菜单均靠右，使用原版图标，阴影仍有差异。两版均有章节名、网址和来源按钮，新版网址隐藏请求选项、查询参数和片段。两版来源菜单均在工具栏下方展开。新版还检查了单章换源后点书名，进入详情再点「阅读」，仍然打开第一章的替换正文。
+[同一台中文设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52503475083)使用 Flutter `2d1c503c`。对照旧版 `book_read_refresh.xml`、`book_read_change_source.xml` 和 `ReadBookViewModel.kt`。两版均长按刷新，查看离线缓存区间，再长按换源。两版的长按菜单均靠右，使用原版图标，阴影仍有差异。两版均有章节名、网址和来源按钮，新版网址隐藏请求选项、查询参数和片段。两版来源菜单均在工具栏下方展开。新版还检查了单章换源后点书名，进入详情再点「阅读」，仍然打开第一章的替换正文。
 
 | 操作 | v1.3.1 | Flutter |
 | --- | --- | --- |
@@ -49,4 +49,7 @@
 | 离线缓存 | ![原版缓存](original-reader-cache-range.png) | ![新版缓存](flutter-reader-cache-range.png) |
 | 长按换源 | ![原版换源](original-reader-change-source.png) | ![新版换源](flutter-reader-change-source.png) |
 
-Flutter 额外检查了「刷新之后章节」包含当前章。测试服务将第一章改成「雨停后，渡船又捎来一封信。」后，[刷新后的页面](flutter-reader-refreshed.png)显示新正文。替换单章后再查看 SQLite，缓存中仍是刷新后的文字，手动替换在独立的编辑记录中。书源和进度没有改变。[API 验证](https://github.com/farfarfun-read/funread-app-api/actions/runs/52480461737)覆盖了来源已变更时事务回滚和保留编辑记录。
+Flutter 额外检查了「刷新之后章节」包含当前章。测试服务将第一章改成「雨停后，渡船又捎来一封信。」后，[刷新后的页面](flutter-reader-refreshed.png)显示新正文。切换图片样式后可查看[网络插图](flutter-reader-network-image.png)。替换单章后再查看 SQLite，缓存中仍是刷新后的文字，手动替换在独立的编辑记录中。书源和进度没有改变。[API 验证](https://github.com/farfarfun-read/funread-app-api/actions/runs/52480461737)覆盖了来源已变更时事务回滚和保留编辑记录。
+
+
+[换源数据验证](https://github.com/farfarfun-read/funread-app-api/actions/runs/52501463294)覆盖带序言的新目录、章节序号改写、作者前缀、书签重定位、跨类型提示和临时试读状态。原版参考 [BookHelp.getDurChapter](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/java/com/farfarfun/funread/help/book/BookHelp.kt)。换源后保留阅读位置。若书签在新目录中无法可靠定位，开发版中止换源并保留原书。

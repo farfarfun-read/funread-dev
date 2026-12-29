@@ -1,6 +1,6 @@
 # 书源导入弹窗
 
-[返回中文图册](../README.md) · [同机回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52492110490)
+[返回中文图册](../README.md) · [同机回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52500794567)
 
 模拟器分别向原版 v1.3.1 和 Flutter 发送含「甲书源」「乙书源」的同一条 `funread://source/bookSource` 链接。两条均为禁用的测试书源，回放确认两条均处于选中状态后进入「自定义源分组」，最后退出并取消导入。
 
@@ -34,7 +34,7 @@
 
 ## 网络导入
 
-[中文回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52484465126)从四个管理页分别打开「网络导入」，核对地址输入和取消操作。它们与从浏览器链接直接进入的预览窗口分开记录。
+[中文回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52500128450)从四个管理页分别打开「网络导入」，核对地址输入和取消操作。它们与从浏览器链接直接进入的预览窗口分开记录。
 
 | 入口 | 原版 v1.3.1 | Flutter |
 | --- | --- | --- |

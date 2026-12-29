@@ -1,6 +1,6 @@
 # 趣读 Android 简体中文界面对照
 
-[GitHub Actions 设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52484465126) 在同一台 Android 15 模拟器上安装原版 v1.3.1 和 Flutter 开发版 [396f3cf1](https://github.com/farfarfun-read/funread-app-flutter/commit/396f3cf1)。系统语言为简体中文，屏幕为 320 × 640，密度为 mdpi。下图为两版首次安装后的日间界面，保留原始截图，系统时间和网络图标随拍摄时刻变化。
+[GitHub Actions 设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52500128450) 在同一台 Android 15 模拟器上安装原版 v1.3.1 和 Flutter 开发版 [351ad34f](https://github.com/farfarfun-read/funread-app-flutter/commit/351ad34f)。系统语言为简体中文，屏幕为 320 × 640，密度为 mdpi。下图为两版首次安装后的日间界面，保留原始截图，系统时间和网络图标随拍摄时刻变化。
 
 ## 首次启动
 
@@ -23,7 +23,7 @@
 
 ## 夜间、系统大字体与宽屏
 
-[简体中文显示回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52492110490) 在同一台模拟器上分别设置系统夜间模式、字体缩放和屏幕宽度，重启两版应用后逐一打开四个首页。各组分别改变一个条件，未组合测试。宽屏下两版都能完整显示「FunRead 源中心」，小屏下截断位置有差异。大字体下「我的」行距仍有偏差，夜间模式的图标和开关也有差异。
+[简体中文显示回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52500794567) 在同一台模拟器上分别设置系统夜间模式、字体缩放和屏幕宽度，重启两版应用后逐一打开四个首页。各组分别改变一个条件，未组合测试。宽屏下两版都能完整显示「FunRead 源中心」，小屏下截断位置有差异。大字体下「我的」行距仍有偏差，夜间模式的图标和开关也有差异。
 
 ### 夜间 · 320 × 640
 
@@ -58,17 +58,17 @@
 
 | 页面 | 调整前 | 调整后 |
 | --- | ---: | ---: |
-| 我的，日间 | 9,843 | 3,899 |
-| 我的，夜间 | 10,864 | 6,783 |
-| 我的，系统字体 1.3 倍 | 18,129 | 12,477 |
-| 我的，宽屏 | 15,469 | 5,601 |
+| 我的，日间 | 9,843 | 2,994 |
+| 我的，夜间 | 10,864 | 5,979 |
+| 我的，系统字体 1.3 倍 | 18,129 | 12,541 |
+| 我的，宽屏 | 15,469 | 4,247 |
 | 阅读菜单帮助 | 31,306 | 13,692 |
 | 设置编码 | 21,638 | 8,070 |
 | 备份与恢复 | 12,391 | 11,018 |
 
-调整英文说明行高后，备份页同步设置的偏移缩小。开关样式和多行说明换行位置仍有差异。
+按旧版图标尺寸和分组间距排列后，封面设置页的明显差异像素从 13,060 降至 2,336，主题设置页从 17,858 降至 4,567。相较上一轮，大字体下「我的」从 12,477 略增至 12,541。调整英文说明行高后，备份页同步设置的偏移缩小。开关样式和多行说明换行位置仍有差异。
 
-[逐页差异表](differences.md)列出了全部 55 组对照。与 `4db5412` 相比，明显差异减少的有 28 组，持平的有 27 组。书架菜单由 11,511 降至 6,094，搜索菜单由 4,711 降至 3,964。55 组中尚无整幅取样区逐像素相同的页面。
+[逐页差异表](differences.md)列出了全部 55 组对照。与 `4db5412` 相比，明显差异减少的有 33 组，持平的有 22 组。书架菜单由 11,511 降至 6,094，搜索菜单由 4,711 降至 3,910。55 组中尚无整幅取样区逐像素相同的页面。
 
 ## 书架和搜索
 
@@ -138,7 +138,7 @@
 
 ## 同一本中文 TXT 的阅读对照
 
-[设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52490606404) 使用 Flutter [0f6fafd5](https://github.com/farfarfun-read/funread-app-flutter/commit/0f6fafd5) 和原版 v1.3.1。模拟器将同一个「书籍.txt」文件交给两版应用。旧版选择 Documents 保存副本，Flutter 确认导入。对照范围为首次点击区域引导、正文、菜单帮助、阅读菜单、设置编码、TXT 目录规则、目录和目录菜单。
+[设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52496484187) 使用 Flutter [73bae8ff](https://github.com/farfarfun-read/funread-app-flutter/commit/73bae8ff) 和原版 v1.3.1。模拟器将同一个「书籍.txt」文件交给两版应用。旧版选择 Documents 保存副本，Flutter 确认导入。对照范围为首次点击区域引导、正文、菜单帮助、阅读菜单、设置编码、TXT 目录规则、目录和目录菜单。
 
 | 原版 v1.3.1 | Flutter 开发版 |
 | --- | --- |
@@ -161,7 +161,7 @@ Flutter 回放还从目录菜单进入 TXT 目录规则，[选择「目录」](c
 
 目录菜单参考原版 [book_toc.xml](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/res/menu/book_toc.xml) 和 [TocActivity.kt](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/java/com/farfarfun/funread/ui/book/toc/TocActivity.kt)。文字阅读页可切换「使用替换」「加载字数」，详情页与阅读页共享这两项设置。单书和全部书签均可保存或分享 JSON 与 Markdown。
 
-[反转目录回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52490606404)使用 Flutter `0f6fafd5`。在同一个 TXT 中先反转再恢复，选择目录规则并重新分章，再反转目录、退出、重开，点第一行。检查 SQLite 中的章节顺序、书籍配置及进度，确认首章变为「第三章 归来」。
+[反转目录回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52496484187)使用 Flutter `73bae8ff`。在同一个 TXT 中先反转再恢复，选择目录规则并重新分章，再反转目录、退出、重开，点第一行。检查 SQLite 中的章节顺序、书籍配置及进度，确认首章变为「第三章 归来」。
 
 | 原版反转目录 | Flutter 反转目录 | Flutter 重开后点第一行 |
 | --- | --- | --- |
@@ -173,7 +173,7 @@ Flutter 回放还从目录菜单进入 TXT 目录规则，[选择「目录」](c
 
 ### 阅读操作和正文编辑
 
-[原版与 Flutter 开发版回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52490606404)使用 `0f6fafd5`。在同一份 TXT 上核对本书翻页动画的六个选项、模拟追读开关、日期和两项章节输入，再进入编辑内容，检查「重置」和「拷贝所有」并返回。两版在 320dp 宽度下都把起始章节和日更章数放在一行，日期和控件位置仍有偏差。编辑器应用了原版的工具栏颜色和保存图标。正文缩进、换行和默认重置状态仍有差异，[新版菜单回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52480146144)使用 `2ba8e412`。两版 TXT 菜单 12 项顺序一致，图片样式选择器显示 DEFAULT、FULL、TEXT、SINGLE。两版长菜单均贴右对齐并可上下滑动，勾选框和阴影仍有差异。
+[原版与 Flutter 开发版回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52496484187)使用 `73bae8ff`。在同一份 TXT 上核对本书翻页动画的六个选项、模拟追读开关、日期和两项章节输入，再进入编辑内容，检查「重置」和「拷贝所有」并返回。两版在 320dp 宽度下都把起始章节和日更章数放在一行，日期和控件位置仍有偏差。编辑器应用了原版的工具栏颜色和保存图标。两版都可从编辑菜单重置为原文。开发版重置后保留编辑页面，返回后仍能操作阅读菜单。正文缩进和换行仍有差异。[新版菜单回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52480146144)使用 `2ba8e412`。两版 TXT 菜单 12 项顺序一致，图片样式选择器显示 DEFAULT、FULL、TEXT、SINGLE。两版长菜单均贴右对齐并可上下滑动，勾选框和阴影仍有差异。
 
 | 动作 | 原版 v1.3.1 | Flutter |
 | --- | --- | --- |
@@ -183,10 +183,11 @@ Flutter 回放还从目录菜单进入 TXT 目录规则，[选择「目录」](c
 | 模拟追读 | ![原版](reading/original-reader-simulation.png) | ![Flutter](reading/flutter-reader-simulation.png) |
 | 编辑正文 | ![原版](reading/original-reader-editor.png) | ![Flutter](reading/flutter-reader-editor.png) |
 | 编辑菜单 | ![原版](reading/original-reader-editor-menu.png) | ![Flutter](reading/flutter-reader-editor-menu.png) |
+| 重置正文 | ![原版](reading/original-reader-editor-reset.png) | ![Flutter](reading/flutter-reader-editor-reset.png) |
 
 ### EPUB 注音和插图
 
-[Flutter 中文设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52490606404)使用 `0f6fafd5`。通过系统分享导入同一个 EPUB，逐项去掉注音和标题，再切换行内和单图。核对 SQLite 中本书的 `delTag=6`、`imageStyle=SINGLE`、`pageAnim=0` 和空的正文编辑记录。蓝色方块是测试插图。下列四图均为新版，未对原版 EPUB 作逐像素验收。图片前的末行保留自然字距，去掉注音后仍完整显示「山路」。
+[Flutter 中文设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52496484187)使用 `73bae8ff`。通过系统分享导入同一个 EPUB，逐项去掉注音和标题，再切换行内和单图。核对 SQLite 中本书的 `delTag=6`、`imageStyle=SINGLE`、`pageAnim=0` 和空的正文编辑记录。蓝色方块是测试插图。下列四图均为新版，未对原版 EPUB 作逐像素验收。图片前的末行保留自然字距，去掉注音后仍完整显示「山路」。
 
 | 初始正文 | 去掉注音和标题 | 行内插图 | 单图居中 |
 | --- | --- | --- | --- |
