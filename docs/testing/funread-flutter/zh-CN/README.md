@@ -72,7 +72,7 @@
 
 ## 书架和搜索
 
-[查看书源搜索回放](search/README.md)，包括中文书名、搜索范围、点击搜索和打开详情。另有[同一内网书源的十二组界面对照](books/README.md)，覆盖导入、搜索、详情、分组、目录、试读和退出提示。
+[查看书源搜索回放](search/README.md)，包括中文书名、搜索范围、点击搜索和打开详情。另有[内网书源的十七组界面对照](books/README.md)，覆盖导入、搜索、详情、分组、目录、试读、退出提示和整书换源，附 Flutter 单章换源的三张截图。
 
 | 原版 v1.3.1 | Flutter 开发版 |
 | --- | --- |
@@ -138,7 +138,7 @@
 
 ## 同一本中文 TXT 的阅读对照
 
-[设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52454195602) 使用 Flutter [c22e6288](https://github.com/farfarfun-read/funread-app-flutter/commit/c22e6288) 和原版 v1.3.1。模拟器将同一个「书籍.txt」文件交给两版应用。旧版选择 Documents 保存副本，Flutter 确认导入。对照范围为首次点击区域引导、正文、菜单帮助、阅读菜单、设置编码、TXT 目录规则、目录和目录菜单。
+[设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52463297203) 使用 Flutter [5d8aaae0](https://github.com/farfarfun-read/funread-app-flutter/commit/5d8aaae0) 和原版 v1.3.1。模拟器将同一个「书籍.txt」文件交给两版应用。旧版选择 Documents 保存副本，Flutter 确认导入。对照范围为首次点击区域引导、正文、菜单帮助、阅读菜单、设置编码、TXT 目录规则、目录和目录菜单。
 
 | 原版 v1.3.1 | Flutter 开发版 |
 | --- | --- |
@@ -153,7 +153,7 @@
 
 点击区域按旧版 [dialog_click_action_config.xml](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/res/layout/dialog_click_action_config.xml) 恢复背景和卡片透明度，明显差异像素由 23,433 降至 2,394。可在九格间移动菜单，退出时若没有菜单会恢复中间格。
 
-按旧版 TextChapterLayout 保留段距的小数，单行章标题与正文之间扣除首行的半行额外间距。与 [基准](https://github.com/farfarfun-read/funread-dev/tree/4db5412/docs/testing/funread-flutter/zh-CN)相比，正文明显差异像素由 31,623 降至 27,413，阅读菜单由 26,105 降至 23,126。帮助页按 dialog_text_view.xml 固定 12dp 滚动边距，阅读帮助由 31,306 降至 13,845，TXT 目录规则帮助由 30,635 降至 10,826。
+按旧版 TextChapterLayout 逐行定位正文并保留段距的小数。按 TextPage.upLinesPosition 保持首行位置，标题参与底部对齐。与 [基准](https://github.com/farfarfun-read/funread-dev/tree/4db5412/docs/testing/funread-flutter/zh-CN)相比，正文明显差异像素由 31,623 降至 19,416，阅读菜单由 26,105 降至 18,627。帮助页按 dialog_text_view.xml 固定 12dp 滚动边距，阅读帮助由 31,306 降至 13,845，TXT 目录规则帮助由 30,635 降至 10,826。
 
 两版目录均显示「前言」「第二章 渡口」「第三章 归来」，字数为 709、18、16。第一章标题仍在前言正文内。截图中两版首页均为 1/5、6.7%，纸张、字号与页脚内容可直接对照。段首均缩进两格。首页末行均止于「信」，段落基线和控件样式仍有差异。这里只核查一个 TXT 样本，未覆盖所有书籍和字体。
 
