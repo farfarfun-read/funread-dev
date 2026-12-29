@@ -173,7 +173,7 @@ Flutter 回放还从目录菜单进入 TXT 目录规则，[选择「目录」](c
 
 ### 阅读界面与设置
 
-两版均点「界面」，查看字号、字距、行距、段距和五个翻页选项，依次打开缩进、信息、边距。再次从阅读菜单点「设置」并打开屏幕超时。对照原版 [ReadStyleDialog.kt](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/java/com/farfarfun/funread/ui/book/read/config/ReadStyleDialog.kt) 和 [pref_config_read.xml](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/res/xml/pref_config_read.xml)。本次回放未改变这一组设置。组件测试另外核对字号预览、退出保存和取消单书动画。截图中「无动画」在 Flutter 窄屏上被截断，设置值位置、信息与边距的底色和复选框仍有差异。
+两版均点「界面」，查看字号、字距、行距、段距和五个翻页选项，依次打开缩进、信息、边距。再次从阅读菜单点「设置」并打开屏幕超时。对照原版 [ReadStyleDialog.kt](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/java/com/farfarfun/funread/ui/book/read/config/ReadStyleDialog.kt) 和 [pref_config_read.xml](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/res/xml/pref_config_read.xml)。本次回放未改变这一组设置。组件测试另外核对字号预览、退出保存和翻页动画切换。截图中「无动画」在 Flutter 窄屏上被截断，设置值位置、信息与边距的底色和复选框仍有差异。
 
 | 操作 | 原版 v1.3.1 | Flutter |
 | --- | --- | --- |
