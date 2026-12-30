@@ -1,4 +1,4 @@
-# 长按查词与系统朗读
+# 长按查词、系统朗读与 WebDAV 进度
 
 [中文图册](../README.md) · [Flutter e3ba9cb7](https://github.com/farfarfun-read/funread-app-flutter/commit/e3ba9cb7) · [设备脚本](https://github.com/farfarfun-read/funread-app-flutter/blob/e3ba9cb7/.github/scripts/device.py)
 
@@ -23,3 +23,11 @@
 | 跟随朗读到第 4 页 | 打开朗读面板 |
 | --- | --- |
 | ![跨页高亮](tts-range.png) | ![朗读控制与定时入口](tts-controls.png) |
+
+## WebDAV 进度与重开
+
+[Flutter 023110e5 Release 回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52772213054/job/163339623115)使用隔离的 HTTPS 测试服务和临时凭据。模拟云端时间快约一分钟，先取消进度提示，再接受第 3 页的位置。手动翻到第 4 页，检查带 ETag 的条件上传，强制停止并重开后仍在第 4 页。漫画移动到第二张后，上传的图片索引为 1。没有连接个人 WebDAV 服务器。
+
+| 云端进度确认 | 重开后第 4 页 | 漫画第二张 |
+| --- | --- | --- |
+| ![本地第 2 页收到更新提示](dav-accept.png) | ![重开后为第 4 页](dav-text-reopened.png) | ![漫画停在第二张](dav-manga-resumed.png) |

@@ -72,7 +72,7 @@
 
 ## 书架和搜索
 
-[查看书源搜索回放](search/README.md)，包括中文书名、搜索范围、点击搜索和打开详情。另有[内网书源的界面对照](books/README.md)，覆盖导入、搜索、详情、分组、目录、试读、退出提示和整书换源、长按来源和单章替换。
+[查看书源搜索回放](search/README.md)，包括中文书名、搜索范围、点击搜索和打开详情。另有[内网书源的界面对照](books/README.md)，覆盖导入、搜索、详情、分组、目录、试读、退出提示和整书换源、长按来源、单章替换和夜间旧缓存缩进。
 
 | 原版 v1.3.1 | Flutter 开发版 |
 | --- | --- |
@@ -138,7 +138,7 @@
 
 ## 同一本中文 TXT 的阅读对照
 
-另见[双版长按查词与 Flutter 系统朗读回放](reading/README.md)，包括词典覆盖导入、自动查询、切换标签和跨页朗读。
+另见[双版长按查词、Flutter 系统朗读和 WebDAV 回放](reading/README.md)，包括词典覆盖导入、自动查询、切换标签、跨页朗读和接受云端进度后的续读。
 
 [设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52545019707) 使用 Flutter [3128c707](https://github.com/farfarfun-read/funread-app-flutter/commit/3128c707) 和原版 v1.3.1。模拟器将同一个「书籍.txt」文件交给两版应用。旧版选择 Documents 保存副本，Flutter 确认导入。对照范围为首次点击区域引导、正文、菜单帮助、阅读菜单、设置编码、TXT 目录规则、目录和目录菜单。
 

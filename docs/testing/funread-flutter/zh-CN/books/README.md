@@ -81,3 +81,11 @@ Flutter 额外检查了「刷新之后章节」包含当前章。测试服务将
 | 刷新在线正文 | 离线重开旧缓存 |
 | --- | --- |
 | ![在线刷新后的三段正文](flutter-online-spaces.png) | ![断网重开旧缓存后的三段正文](flutter-legacy-spaces.png) |
+
+### 夜间第 2 页
+
+[Flutter 6b4a952d 回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52778024637/job/163366601542)分别用 `&amp;nbsp;`、`&amp;amp;amp;nbsp;`、`&amp;amp;#xA0;` 连续八次作为段首。在线刷新后读到三段文字，每段缩进两个全角空格。停用章节地址后重启，旧缓存读出的文字和画面与刷新时一致，原文仍保存在数据库中。
+
+夜间用同样三段测试文字重复组成 36 段旧缓存。离线打开，按 Page Down 到第 2 页，三种写法都恢复为正常缩进，未重新请求章节。样本来自本机测试服务，未使用读者的书源响应或私人书库。
+
+![夜间离线翻至第二页](flutter-night-legacy-spaces.png)
