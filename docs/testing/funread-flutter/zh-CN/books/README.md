@@ -89,3 +89,9 @@ Flutter 额外检查了「刷新之后章节」包含当前章。测试服务将
 夜间用同样三段测试文字重复组成 36 段旧缓存。离线打开，按 Page Down 到第 2 页，三种写法都恢复为正常缩进，未重新请求章节。样本来自本机测试服务，未使用读者的书源响应或私人书库。
 
 ![夜间离线翻至第二页](flutter-night-legacy-spaces.png)
+
+### Android 7.0 最低版本
+
+[同一提交 beab920d 的 x86_64 Release 检查](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52856731512/job/163634944924)在 API 24 模拟器上导入测试书源，搜索「314」并试读。第一章开头含八个 `&amp;nbsp;`。入架后强停应用，清空测试站点的所有页面，再从书架打开。请求记录中第一章只出现一次，首次试读和重开的两张 320 × 640 截图像素相同。测试忽略无障碍文本中的自动换行，仍逐字核对两个全角空格和整句话。
+
+![Android 7 离线重开正文](flutter-api24-offline.png)
