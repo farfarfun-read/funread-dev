@@ -31,3 +31,13 @@
 | 云端进度确认 | 重开后第 4 页 | 漫画第二张 |
 | --- | --- | --- |
 | ![本地第 2 页收到更新提示](dav-accept.png) | ![重开后为第 4 页](dav-text-reopened.png) | ![漫画停在第二张](dav-manga-resumed.png) |
+
+## v.0.0.5 朗读引擎
+
+[Android 15 双版回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52866474466/job/163660919579)使用 Flutter `2766008f` 的调试包。后续提交 `9f0b297e` 只改动回放脚本，分别识别原版自动补全输入框和 Flutter 编辑框。两端均打开阿里云语音登录表单，检查三个字段并取消，没有输入或提交凭据。工具栏图标、单选按钮和阴影仍有差异。
+
+| 原版 v1.3.1 | Flutter v.0.0.5 |
+| --- | --- |
+| ![原版朗读引擎](original-reader-aloud-engines.png) | ![Flutter 朗读引擎](flutter-reader-aloud-engines.png) |
+
+[组件测试](https://github.com/farfarfun-read/funread-app-flutter/blob/2766008f/test/speech_export_test.dart)使用模拟系统语音服务，检查长按「系统默认」后取消和重新选择临时音色。仅在选定时调用系统切换音色接口，本书和全局引擎设置保持不变。没有验证第三方语音服务实际音质。

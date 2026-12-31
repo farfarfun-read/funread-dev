@@ -51,9 +51,15 @@ git submodule update --init -- apps/funread-app-core apps/funread-app-api apps/f
 
 ### v1.3.1 迁移进度（2026-12-31）
 
-[FunRead Flutter v.0.0.4](https://github.com/farfarfun-read/funread-app-flutter/releases/tag/v.0.0.4) 已发布。[多数 Android 手机下载 ARM64](https://github.com/farfarfun-read/funread-app-flutter/releases/download/v.0.0.4/funread-arm64-v8a.apk)。安装前建议备份书库。可覆盖安装 Flutter v.0.0.2、v.0.0.3 和此前的小时版。与原版趣读共存，书库各自独立。
+[FunRead Flutter v.0.0.5](https://github.com/farfarfun-read/funread-app-flutter/releases/tag/v.0.0.5) 已发布。[多数 Android 手机下载 ARM64](https://github.com/farfarfun-read/funread-app-flutter/releases/download/v.0.0.5/funread-arm64-v8a.apk)。建议先备份书库。可直接覆盖安装 Flutter v.0.0.4，与原版趣读共存，书库各自独立。
 
-本版修复了在线正文和旧缓存中连续显示 `&nbsp;` 的问题。退出阅读页再打开即可，无需清空缓存。[在线正文回放](docs/testing/funread-flutter/zh-CN/books/README.md#在线正文和旧缓存中的空格)覆盖多层转义、夜间第 2 页及 Android 7.0 离线重开。另修复接受时间稍快的 WebDAV 云端进度后继续翻页的保存问题，见[进度回放](docs/testing/funread-flutter/zh-CN/reading/README.md#webdav-进度与重开)。部分界面和书源行为与原版仍有差异。
+本版调整了书架、底部导航和设置列表的大字号显示，见[原版与 Flutter 对照](docs/testing/funread-flutter/zh-CN/README.md#v005-大字号回放)。在书内打开「朗读设置 → 朗读引擎」，若设备提供音色，可长按「系统默认」选择本次阅读使用的音色。[朗读引擎回放](docs/testing/funread-flutter/zh-CN/reading/README.md#v005-朗读引擎)与组件测试覆盖表单取消和临时音色选择。
+
+[发布提交 `2766008f`](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52862340872) 通过静态分析、920 项 Flutter 测试、浏览器和 Android 15 中文设备检查。[显示回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52862413049)另对照夜间、1.3 倍字号和宽屏。三份 APK 的签名与 v.0.0.4 相同，版本号均已递增，下载后的 SHA-256 与发布页一致。
+
+### v.0.0.4 验证记录
+
+[v.0.0.4](https://github.com/farfarfun-read/funread-app-flutter/releases/tag/v.0.0.4) 修复了在线正文和旧缓存中连续显示 `&nbsp;` 的问题。退出阅读页再打开即可，无需清空缓存。[在线正文回放](docs/testing/funread-flutter/zh-CN/books/README.md#在线正文和旧缓存中的空格)覆盖多层转义、夜间第 2 页及 Android 7.0 离线重开。另修复接受时间稍快的 WebDAV 云端进度后继续翻页的保存问题，见[进度回放](docs/testing/funread-flutter/zh-CN/reading/README.md#webdav-进度与重开)。部分界面和书源行为与原版仍有差异。
 
 [发布提交 `beab920d`](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52856727310) 通过静态分析、920 项 Flutter 测试、浏览器对照和 Android 15 中文设备回放。另有 [Android 7.0 x86_64 复验](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52856731512)和 [Rust API `453c1d8` 验证](https://github.com/farfarfun-read/funread-app-api/actions/runs/52776912886)。三份 APK 均使用原 Flutter 生产签名，已下载核对 SHA-256 和对应架构的版本号。
 
