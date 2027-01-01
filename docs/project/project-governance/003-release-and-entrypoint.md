@@ -72,7 +72,7 @@ action 显式报错，而不是假装成功。`funbuild build` 也会跳过它�
 | 声明处 | `pyproject.toml` 的 `[project.scripts]` | `package.json` 的 `bin` |
 | 默认端口 | `18811` | `8811` |
 | 默认 config | `~/.farfarfun/funread/api/config.toml` | `~/.farfarfun/funread/web/config.toml` |
-| PID 文件 | `funread-server.pid` | `funread-admin.pid` |
+| PID 文件 | `funread-api.pid` | `funread-web.pid` |
 
 - **没有 `<cli> install` 子命令。** CLI 没装上之前自己装不了自己；首装走
   `pip install` / `npm install -g` / `funbuild install`，由各 app 的
