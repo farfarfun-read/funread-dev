@@ -2,7 +2,7 @@
 
 ## 全栈端到端（已执行）
 
-起真的 `funread-api`（18898）与 `funread-web server start`（18899，反代到前者），
+起真的 `funread-server`（18898）与 `funread-admin server start`（18899，反代到前者），
 对真实的 1,344 个源归档，按顺序走通：
 
 | 步骤 | 结果 |
@@ -38,9 +38,9 @@
 
 | 项 | 结果 |
 | --- | --- |
-| `funread-api server start/status/stop` | ✓，PID 文件在 config 旁边 |
+| `funread-server server start/status/stop` | ✓，PID 文件在 config 旁边 |
 | **换目录 stop** | ✓ —— 这是本轮修掉的回归（原来 PID 跟着 `cwd` 走，换目录就停不掉） |
-| `funread-web server start/status/stop` | ✓ |
+| `funread-admin server start/status/stop` | ✓ |
 | 反代 `/api` 与 `/healthz` | ✓，路径含 query 原样转发、Host 改写、POST body 透传 |
 | 后端挂掉时 | 502 带原因，不是白屏 ✓ |
 | 目录穿越 | `/../../etc/passwd`、`/%2e%2e/...` 全被拒 ✓ |
@@ -48,7 +48,7 @@
 
 ## 手机尺寸视口走查（已执行，2026-10-10）
 
-起生产构建的 `funread-web`（18899，反代到 18898 的真 `funread-api`），用真账号
+起生产构建的 `funread-admin`（18899，反代到 18898 的真 `funread-server`），用真账号
 登录后逐页扫。**不是 DevTools 手点**，是脚本化的量测 —— 每一页都读
 `getBoundingClientRect` 和 `getComputedStyle`，所以每条结论背后都有具体数字，
 而不是「看着还行」。

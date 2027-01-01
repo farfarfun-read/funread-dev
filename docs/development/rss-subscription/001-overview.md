@@ -13,7 +13,7 @@
 ## 数据流
 
 ```
-浏览器 → funread-web 反代 → funread-api v1/rss.py
+浏览器 → funread-admin 反代 → funread-server v1/rss.py
                                   │  require_user（整组）
                                   ▼
                         funread.legado.reader.RssService

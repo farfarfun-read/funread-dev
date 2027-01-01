@@ -77,7 +77,7 @@ M3d 那版自建的哈希是 `scrypt$n$r$p$salt$key`，bcrypt 验不了。`POST 
 注册码变量相反）：默认关会让人签发了码却注册不了，还查不出为什么。要彻底封死
 （比如公网暴露期间）在 config.toml 里写 `register_open = false`。
 
-签发与吊销走 CLI：`funread-api accounts invite ...`。
+签发与吊销走 CLI：`funread-server accounts invite ...`。
 
 ## 登录失败不区分原因
 

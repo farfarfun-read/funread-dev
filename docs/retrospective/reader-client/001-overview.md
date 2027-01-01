@@ -12,9 +12,9 @@
 | 目标 | 结果 |
 | --- | --- |
 | C 端前后端接口与界面都做出来，功能罗列清楚 | 达成。功能清单落在 `docs/product/reader-client/002-feature-list.md`，33 项带交付级别 |
-| 符合两套 skill 规范 | 基本达成。结构 checker 剩一条 `revise`（`apps/funread-dat`），原因与消除前提已留档 |
+| 符合两套 skill 规范 | 基本达成。结构 checker 剩一条 `revise`（`apps/funread-pipeline`），原因与消除前提已留档 |
 | 加登录注册模块 | 达成。真多用户、数据按人隔离、邀请码控制注册 |
-| 测试覆盖 | funread 652 / funread-api 187 / funread-web 38，全过 |
+| 测试覆盖 | funread 652 / funread-server 187 / funread-admin 38，全过 |
 
 ## 3. 时间线
 
@@ -82,7 +82,7 @@ checker 的 `PLACEHOLDERS` 包含 `todo`，报错说「缺少 name、owner、due
 | --- | --- | --- | --- |
 | 给「任务入口必须走 `resolve_database_url()`」加一条测试，不只靠注释 | farfarfun | 2026-10-16 | 待做 |
 | 加功能时同时测 greenfield 与 upgrade 两条路径（已在账号体系上补齐，形成习惯） | farfarfun | 2026-10-16 | 进行中 |
-| `funread-dat` 的归属定下来，消掉那条 `revise` | farfarfun | 2026-10-31 | 待做 |
+| `funread-pipeline` 的归属定下来，消掉那条 `revise` | farfarfun | 2026-10-31 | 待做 |
 | 手机尺寸视口走查（横向溢出、固定条、点击目标、输入框字号） | farfarfun | 2026-10-10 | 已做 |
 | 上手机过一遍真实安全区数值与 `100dvh`（视口模拟量不到） | farfarfun | 2026-10-16 | 待做 |
 | `builder.py` 的 49 个 star-import 独立清理一次（带测试） | farfarfun | 2026-11-15 | 待做 |
@@ -100,6 +100,6 @@ checker 的 `PLACEHOLDERS` 包含 `todo`，报错说「缺少 name、owner、due
    了「搜不到」会是常态。接 quickjs 能把这两个数字推到 ~95% 和 ~38%，是下一轮最
    有价值的单项投入。
 
-发布顺序上还有一个硬约束：`funread-api` 依赖 `funread[reader]`，而索引上的
+发布顺序上还有一个硬约束：`funread-server` 依赖 `funread[reader]`，而索引上的
 funread 1.1.103 没有这个 extra。必须从仓库根跑一次 `funbuild build` 让两者以同一个
-共享版本号一起发布，单独发 funread-api 会装出一个 import 就崩的 CLI。
+共享版本号一起发布，单独发 funread-server 会装出一个 import 就崩的 CLI。

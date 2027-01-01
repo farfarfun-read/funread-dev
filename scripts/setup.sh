@@ -50,19 +50,19 @@ choose() {
 # 分类是在这里显式登记的，不从仓库名后缀推断。
 resolve_service_app() {
   case "$1" in
-    api) printf '%s\n' "apps/funread-api" ;;
-    web) printf '%s\n' "apps/funread-web" ;;
+    api) printf '%s\n' "apps/funread-server" ;;
+    web) printf '%s\n' "apps/funread-admin" ;;
     *) return 1 ;;
   esac
 }
 
 # Package app：只会被安装成依赖，没有任何东西把它当进程启动。
-# core = funread 核心库；dat = funread-dat 数据仓库（只支持 install-dev，
+# core = funread 核心库；dat = funread-pipeline 数据仓库（只支持 install-dev，
 # 其余 release action 由它自己的 scripts/setup.sh 明确报错，见该脚本注释）。
 resolve_package_app() {
   case "$1" in
-    core) printf '%s\n' "apps/funread" ;;
-    dat) printf '%s\n' "apps/funread-dat" ;;
+    core) printf '%s\n' "apps/funread-core" ;;
+    dat) printf '%s\n' "apps/funread-pipeline" ;;
     *) return 1 ;;
   esac
 }

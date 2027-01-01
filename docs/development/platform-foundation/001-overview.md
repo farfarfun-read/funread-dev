@@ -19,9 +19,9 @@
 | [005-database-design.md](./005-database-design.md) | 三张采集表的设计与 schema 迁移历史 |
 | [006-database-url-resolution.md](./006-database-url-resolution.md) | 配置解析：显式传参 > config.toml > funsecret > 兜底（全家唯一一条链）、键表、SQLite PRAGMA 调优 |
 | [007-source-type-registry.md](./007-source-type-registry.md) | `sources/factory.py` 的采集源注册表与扩展方式 |
-| [008-sqlite-backup.md](./008-sqlite-backup.md) | SQLite 一致性备份到 `funread-dat/hubs/db/bak/` |
-| [009-source-management-api.md](./009-source-management-api.md) | `funread-api` 的模块划分、异常映射与鉴权取舍 |
-| [010-web-frontend.md](./010-web-frontend.md) | `funread-web` 的结构、端口约定与同源反代 |
+| [008-sqlite-backup.md](./008-sqlite-backup.md) | SQLite 一致性备份到 `funread-pipeline/hubs/db/bak/` |
+| [009-source-management-api.md](./009-source-management-api.md) | `funread-server` 的模块划分、异常映射与鉴权取舍 |
+| [010-web-frontend.md](./010-web-frontend.md) | `funread-admin` 的结构、端口约定与同源反代 |
 | [011-funread-cache.md](./011-funread-cache.md) | `funread-cache` 的角色，以及为什么它不是 submodule |
 | [012-known-tech-debt.md](./012-known-tech-debt.md) | 已知技术债与限制 |
 | [013-reference-implementations.md](./013-reference-implementations.md) | 上游、竞品与「做 APP vs 做 Web」的定位差别 |
@@ -31,4 +31,4 @@
 `funread` 管理 [Legado 阅读 APP](https://github.com/gedoor/legado) 用的书源（booksource）和
 RSS 源（rsssource）：从第三方「源列表 URL」下载、按站点归档去重、探活校验、（可选）LLM 合并
 候选版本、写回数据库并生成快照发布。在此之上，`funread` 自带规则引擎与阅读服务层，
-`funread-api` 把能力暴露成 HTTP API，`funread-web` 提供 `/admin` 运维端与 `/web` 阅读端。
+`funread-server` 把能力暴露成 HTTP API，`funread-admin` 提供 `/admin` 运维端与 `/web` 阅读端。

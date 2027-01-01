@@ -1,27 +1,27 @@
-[submodule "apps/funread"]
-	path = apps/funread
-	url = https://github.com/farfarfun-read/funread.git
-[submodule "apps/funread-dat"]
-	path = apps/funread-dat
-	url = https://github.com/farfarfun-read/funread-dat.git
-[submodule "apps/funread-web"]
-	path = apps/funread-web
-	url = https://github.com/farfarfun-read/funread-web.git
-[submodule "apps/funread-api"]
-	path = apps/funread-api
-	url = https://github.com/farfarfun-read/funread-api.git
-[submodule "apps/funread-app"]
-	path = apps/funread-app
-	url = https://github.com/farfarfun-read/funread-app.git
+[submodule "apps/funread-core"]
+	path = apps/funread-core
+	url = https://github.com/farfarfun-read/funread-core.git
+[submodule "apps/funread-pipeline"]
+	path = apps/funread-pipeline
+	url = https://github.com/farfarfun-read/funread-pipeline.git
+[submodule "apps/funread-admin"]
+	path = apps/funread-admin
+	url = https://github.com/farfarfun-read/funread-admin.git
+[submodule "apps/funread-server"]
+	path = apps/funread-server
+	url = https://github.com/farfarfun-read/funread-server.git
+[submodule "apps/funread-android"]
+	path = apps/funread-android
+	url = https://github.com/farfarfun-read/funread-android.git
 [submodule "apps/funread-client"]
 	path = apps/funread-client
 	url = https://github.com/farfarfun-read/funread-client.git
 [submodule "apps/funread-app-core"]
 	path = apps/funread-app-core
 	url = https://github.com/farfarfun-read/funread-app-core.git
-[submodule "apps/funread-app-api"]
-	path = apps/funread-app-api
-	url = https://github.com/farfarfun-read/funread-app-api.git
+[submodule "apps/funread-app-engine"]
+	path = apps/funread-app-engine
+	url = https://github.com/farfarfun-read/funread-app-engine.git
 [submodule "apps/funread-app-flutter"]
 	path = apps/funread-app-flutter
 	url = https://github.com/farfarfun-read/funread-app-flutter.git
