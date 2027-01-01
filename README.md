@@ -49,7 +49,11 @@ git submodule update --init -- apps/funread-app-core apps/funread-app-api apps/f
 
 三个子模块位于同一级。Flutter 的 `api.rev` 固定 API，API 的 `core.rev` 固定 Core。更新时按照 Core、API、Flutter 的顺序先推送发生变更的仓库，并在上层更新对应的完整提交号。等各仓检查和 Flutter 集成验证通过后，在这里一并提交三条子模块指针。阅读器的离线功能无需启动 `funread-api`。
 
-### v1.3.1 迁移进度（2026-12-31）
+### v1.3.1 迁移进度（2027-01-01）
+
+开发分支已增加[订阅详情视频播放](docs/testing/funread-flutter/zh-CN/README.md#订阅详情视频)。正文中的视频和 RSS、Atom 视频附件可点「播放视频」，内嵌网页可点「打开嵌入页面」。这些改动尚未包含在 v.0.0.5 中。
+
+### v.0.0.5 验证记录
 
 [FunRead Flutter v.0.0.5](https://github.com/farfarfun-read/funread-app-flutter/releases/tag/v.0.0.5) 已发布。[多数 Android 手机下载 ARM64](https://github.com/farfarfun-read/funread-app-flutter/releases/download/v.0.0.5/funread-arm64-v8a.apk)。建议先备份书库。可直接覆盖安装 Flutter v.0.0.4，与原版趣读共存，书库各自独立。
 

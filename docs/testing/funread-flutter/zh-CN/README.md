@@ -2,6 +2,16 @@
 
 [GitHub Actions 设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52500128450) 在同一台 Android 15 模拟器上安装原版 v1.3.1 和 Flutter 开发版 [351ad34f](https://github.com/farfarfun-read/funread-app-flutter/commit/351ad34f)。系统语言为简体中文，屏幕为 320 × 640，密度为 mdpi。下图为两版首次安装后的日间界面，保留原始截图，系统时间和网络图标随拍摄时刻变化。
 
+## 订阅详情视频
+
+[开发分支 ce5d6c36 的 Android 回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/53079401188/job/164369021049)使用本地 HTTP 订阅。点「播放视频」后，模拟器依次显示同一段 WebM 的红、绿两帧，标题保持「内网书单」。按系统返回键回到正文，点「打开嵌入页面」，由网页脚本设置标题「脚本播放器就绪」。再次返回后可以收藏文章。
+
+| 播放前 3 秒 | 播放 3 秒后 | 嵌入页 |
+| --- | --- | --- |
+| ![红色画面](rss-video-red.png) | ![绿色画面](rss-video-green.png) | ![网页脚本更新标题](rss-script-player.png) |
+
+[完整检查](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/53079381862)通过静态分析、928 项 Flutter 测试、浏览器和 Android 设备回归。[附件解析测试](https://github.com/farfarfun-read/funread-app-api/actions/runs/53078549338)覆盖 RSS、Media RSS 和 Atom。网页仅在订阅源启用且允许 JavaScript 时运行脚本。正文中的脚本不会执行。设置了资源过滤的源仍限制直连播放。回放未覆盖需要登录、DRM 或特定解码器的站点。
+
 ## v.0.0.5 大字号回放
 
 [Flutter 2766008f 与原版 v1.3.1](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52862413049/job/163652376553) 对照日间、夜间、1.3 倍字号和 412 × 892 宽屏下的书架、发现、订阅和我的。下图使用 320 × 640 屏幕和 1.3 倍字号。书源管理等设置的标题与说明均完整可见，开关、文字和图标边缘仍有差异。
