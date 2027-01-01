@@ -34,9 +34,9 @@ funread-dev/apps/
 │       ├── scripts/command.py                        # 空壳 CLI(内容全被注释掉了,当前不可用,见第 8 节)
 │       └── web/                                       # nicegui 页面代码,pyproject 里 `web` extra 对应它,
 │                                                       # 当前没有任何地方引用/启动,是历史遗留死代码
-├── funread-web/                                # 前端(Vite + Vue3 + Naive UI)
+├── funread-admin/                                # 前端(Vite + Vue3 + Naive UI)
 │   └── src/views/SourcesView.vue               # 采集源管理页
-└── funread-dat/                                 # 数据/备份仓库,没有安装包,只有胶水脚本 + 数据文件
+└── funread-pipeline/                                 # 数据/备份仓库,没有安装包,只有胶水脚本 + 数据文件
     └── scripts/
         ├── init.py                              # 把命令行给的库地址写进 funsecret
         ├── seed_sources.py                      # 写入少量已校验的公开书源/RSS列表

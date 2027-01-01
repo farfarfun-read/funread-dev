@@ -65,10 +65,10 @@ Flutter 额外模拟正文返回 HTTP 404，脚本读取到「书源请求失败
 | 离线缓存 | ![原版缓存](original-reader-cache-range.png) | ![新版缓存](flutter-reader-cache-range.png) |
 | 长按换源 | ![原版换源](original-reader-change-source.png) | ![新版换源](flutter-reader-change-source.png) |
 
-Flutter 额外检查了「刷新之后章节」包含当前章。测试服务将第一章改成「雨停后，渡船又捎来一封信。」后，[刷新后的页面](flutter-reader-refreshed.png)显示新正文。切换图片样式后可查看[网络插图](flutter-reader-network-image.png)。替换单章后再查看 SQLite，缓存中仍是刷新后的文字，手动替换在独立的编辑记录中。书源和进度没有改变。[API 验证](https://github.com/farfarfun-read/funread-app-api/actions/runs/52480461737)覆盖了来源已变更时事务回滚和保留编辑记录。
+Flutter 额外检查了「刷新之后章节」包含当前章。测试服务将第一章改成「雨停后，渡船又捎来一封信。」后，[刷新后的页面](flutter-reader-refreshed.png)显示新正文。切换图片样式后可查看[网络插图](flutter-reader-network-image.png)。替换单章后再查看 SQLite，缓存中仍是刷新后的文字，手动替换在独立的编辑记录中。书源和进度没有改变。[API 验证](https://github.com/farfarfun-read/funread-app-engine/actions/runs/52480461737)覆盖了来源已变更时事务回滚和保留编辑记录。
 
 
-[换源数据验证](https://github.com/farfarfun-read/funread-app-api/actions/runs/52501463294)覆盖带序言的新目录、章节序号改写、作者前缀、书签重定位、跨类型提示和临时试读状态。原版参考 [BookHelp.getDurChapter](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/java/com/farfarfun/funread/help/book/BookHelp.kt)。换源后保留阅读位置。若书签在新目录中无法可靠定位，开发版中止换源并保留原书。
+[换源数据验证](https://github.com/farfarfun-read/funread-app-engine/actions/runs/52501463294)覆盖带序言的新目录、章节序号改写、作者前缀、书签重定位、跨类型提示和临时试读状态。原版参考 [BookHelp.getDurChapter](https://github.com/farfarfun-read/funread-android/blob/2c7cffd/app/src/main/java/com/farfarfun/funread/help/book/BookHelp.kt)。换源后保留阅读位置。若书签在新目录中无法可靠定位，开发版中止换源并保留原书。
 
 ## 换源偏好与备份
 

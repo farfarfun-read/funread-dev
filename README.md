@@ -6,19 +6,19 @@ funread 联合开发仓库，通过 Git 子模块固定各子项目的版本。
 
 | 目录 | 别名 | 类别 | 项目 | 说明 |
 | --- | --- | --- | --- | --- |
-| `apps/funread` | `core` | package | [funread](https://github.com/farfarfun-read/funread) | 核心领域库：规则引擎、阅读服务层、采集源数据模型与采集管线 |
-| `apps/funread-api` | `api` | service | [funread-api](https://github.com/farfarfun-read/funread-api) | 后端服务，依赖 `funread` 并对外暴露采集源管理与阅读 HTTP API |
-| `apps/funread-web` | `web` | service | [funread-web](https://github.com/farfarfun-read/funread-web) | B 端采集与管理台（Vue 3，`/admin`：采集源、候选源池、人员管理），运行时反代 `/api` 到 `funread-api` |
-| `apps/funread-dat` | `dat` | package（退化） | [funread-dat](https://github.com/farfarfun-read/funread-dat) | 数据仓库：初始化、登记采集源、备份与上传脚本 + 数据快照 |
-| `apps/funread-app` | `app` | client（独立维护） | [funread-app](https://github.com/farfarfun-read/funread-app) | 单机离线 Android 原生阅读器（Kotlin / `com.farfarfun.funread`，兼容 Legado 书源与 WebDAV，无需后端），走独立 Gradle 与 GitHub Actions 构建发布，不进入 `scripts/setup.sh` 与 `funbuild` |
+| `apps/funread-core` | `core` | package | [funread-core](https://github.com/farfarfun-read/funread-core) | 核心领域库：规则引擎、阅读服务层、采集源数据模型与采集管线 |
+| `apps/funread-server` | `api` | service | [funread-server](https://github.com/farfarfun-read/funread-server) | 后端服务，依赖 `funread` 并对外暴露采集源管理与阅读 HTTP API |
+| `apps/funread-admin` | `web` | service | [funread-admin](https://github.com/farfarfun-read/funread-admin) | B 端采集与管理台（Vue 3，`/admin`：采集源、候选源池、人员管理），运行时反代 `/api` 到 `funread-server` |
+| `apps/funread-pipeline` | `dat` | package（退化） | [funread-pipeline](https://github.com/farfarfun-read/funread-pipeline) | 数据仓库：初始化、登记采集源、备份与上传脚本 + 数据快照 |
+| `apps/funread-android` | `app` | client（独立维护） | [funread-android](https://github.com/farfarfun-read/funread-android) | 单机离线 Android 原生阅读器（Kotlin / `com.farfarfun.funread`，兼容 Legado 书源与 WebDAV，无需后端），走独立 Gradle 与 GitHub Actions 构建发布，不进入 `scripts/setup.sh` 与 `funbuild` |
 | `apps/funread-app-flutter` | — | client（独立维护） | [funread-app-flutter](https://github.com/farfarfun-read/funread-app-flutter) | 离线阅读器的 Flutter 界面、系统适配与 Android 打包 |
-| `apps/funread-app-api` | — | Rust 库（独立维护） | [funread-app-api](https://github.com/farfarfun-read/funread-app-api) | 嵌入式业务 API，负责书架、书源、事务、授权和 FFI |
+| `apps/funread-app-engine` | — | Rust 库（独立维护） | [funread-app-engine](https://github.com/farfarfun-read/funread-app-engine) | 嵌入式业务 API，负责书架、书源、事务、授权和 FFI |
 | `apps/funread-app-core` | — | Rust 库（独立维护） | [funread-app-core](https://github.com/farfarfun-read/funread-app-core) | 电子书解析、编码、文字处理、排版和图像算法 |
-| `apps/funread-client` | `client` | client（独立维护） | [funread-client](https://github.com/farfarfun-read/funread-client) | C 端统一全平台阅读客户端（Flutter：Web 浏览器阅读端 + Android / iOS / Windows / macOS / Linux），对接 `funread-api`，支持跨端同步与单本离线缓存，走独立 Flutter GitHub Actions 构建 |
+| `apps/funread-client` | `client` | client（独立维护） | [funread-client](https://github.com/farfarfun-read/funread-client) | C 端统一全平台阅读客户端（Flutter：Web 浏览器阅读端 + Android / iOS / Windows / macOS / Linux），对接 `funread-server`，支持跨端同步与单本离线缓存，走独立 Flutter GitHub Actions 构建 |
 
 标为独立维护的项目通过各自的 GitHub Actions 构建，不参与 `scripts/setup.sh` 和 `funbuild`。其余项目的「类别」决定哪些 action 对它有效，见下文「服务生命周期」与「安装 / 升级」。这一列必须与
 `scripts/setup.sh` 里的 `resolve_service_app()` / `resolve_package_app()` 一致 ——
-两处不一致是缺陷。分类依据与 `funread-dat` 为什么是「退化」见
+两处不一致是缺陷。分类依据与 `funread-pipeline` 为什么是「退化」见
 [发布与进程入口约定](docs/project/project-governance/003-release-and-entrypoint.md)。
 
 具体的安装、配置和开发方式见各子项目 README；跨仓库的开发流程见
@@ -44,16 +44,16 @@ bash scripts/init.sh
 只获取阅读器时，在当前分支的仓库根目录运行
 
 ```bash
-git submodule update --init -- apps/funread-app-core apps/funread-app-api apps/funread-app-flutter
+git submodule update --init -- apps/funread-app-core apps/funread-app-engine apps/funread-app-flutter
 ```
 
-三个子模块位于同一级。Flutter 的 `api.rev` 固定 API，API 的 `core.rev` 固定 Core。更新时按照 Core、API、Flutter 的顺序先推送发生变更的仓库，并在上层更新对应的完整提交号。等各仓检查和 Flutter 集成验证通过后，在这里一并提交三条子模块指针。阅读器的离线功能无需启动 `funread-api`。
+三个子模块位于同一级。Flutter 的 `api.rev` 固定 API，API 的 `core.rev` 固定 Core。更新时按照 Core、API、Flutter 的顺序先推送发生变更的仓库，并在上层更新对应的完整提交号。等各仓检查和 Flutter 集成验证通过后，在这里一并提交三条子模块指针。阅读器的离线功能无需启动 `funread-server`。
 
 ### v1.3.1 迁移进度（2026-12-29）
 
 [FunRead Flutter v.0.0.3](https://github.com/farfarfun-read/funread-app-flutter/releases/tag/v.0.0.3) 已发布，可覆盖安装 v.0.0.2，与原版共存。[多数 Android 手机下载 ARM64](https://github.com/farfarfun-read/funread-app-flutter/releases/download/v.0.0.3/funread-arm64-v8a.apk)。发布提交 `ea566251` 通过 [GitHub Actions 验证与生产签名](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52285189713)，包括 303 项 Flutter 测试、浏览器对照、中文设备回放与双包共存。原版与 Flutter 书库各自独立。
 
-本版修复「订阅 → FunRead 源中心 → 精选书源 → 汇总导入页 → FunRead 导入」，确认预览后可选「仅新增」。[中文回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52275760303) 验证 265 条书源入库和重启后筛选。主题设置、其它设置、TXT 目录规则、替换净化和字典规则已有独立入口。[Rust API `242e2af`](https://github.com/farfarfun-read/funread-app-api/actions/runs/52271901325) 通过 291 项测试，首次初始化规则空表时写入原版 26 条 TXT 目录规则，默认启用 12 条。
+本版修复「订阅 → FunRead 源中心 → 精选书源 → 汇总导入页 → FunRead 导入」，确认预览后可选「仅新增」。[中文回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52275760303) 验证 265 条书源入库和重启后筛选。主题设置、其它设置、TXT 目录规则、替换净化和字典规则已有独立入口。[Rust API `242e2af`](https://github.com/farfarfun-read/funread-app-engine/actions/runs/52271901325) 通过 291 项测试，首次初始化规则空表时写入原版 26 条 TXT 目录规则，默认启用 12 条。
 
 **开发版新增，未包含在 v.0.0.3 中**
 
@@ -67,7 +67,7 @@ git submodule update --init -- apps/funread-app-core apps/funread-app-api apps/f
 
 [Flutter 验证](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52437339657)通过静态分析、337 项测试和[三种显示配置回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52437338291)。[阅读回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52437948231) 核对了同一本中文 TXT 的阅读引导、正文、菜单、编码窗口、目录规则及目录，并验证了手动重分章。按原版调整了章标题、段距、点击区域遮罩和帮助页的滚动边距。移动菜单到其他格子时可暂时取消原菜单，退出时若没有菜单则恢复中心格。详见[逐页差异表](docs/testing/funread-flutter/zh-CN/differences.md)。
 
-[API `38ae62c`](https://github.com/farfarfun-read/funread-app-api/actions/runs/52427236573) 通过 296 项测试。书源搜索按请求选项指定的字符集编码查询词，覆盖 GBK、GB2312、GB18030 和默认 UTF-8。新导入 TXT 时按 UTF-16 计算章节间距和字数，优先采用间隔超过 1000 个 UTF-16 单元的匹配次数最多的目录规则。同分时按原版顺序选择。旧书不会自动重新分章。有标题的超长章节默认按 100 KiB 阈值拆分，依据解码后 UTF-8 副本计算。可在目录中按书切换，尚未选择规则时需先指定 TXT 目录规则。可在阅读菜单中选用其它 TXT 目录规则，按 UTF-16 位置迁移书签和进度。切换编码按章序和章内位置定位。新导入的 TXT 保留原始字节，非 UTF-8 编码会额外保存解码副本。早期开发版已转成 UTF-8 的文件无法还原原始字节。
+[API `38ae62c`](https://github.com/farfarfun-read/funread-app-engine/actions/runs/52427236573) 通过 296 项测试。书源搜索按请求选项指定的字符集编码查询词，覆盖 GBK、GB2312、GB18030 和默认 UTF-8。新导入 TXT 时按 UTF-16 计算章节间距和字数，优先采用间隔超过 1000 个 UTF-16 单元的匹配次数最多的目录规则。同分时按原版顺序选择。旧书不会自动重新分章。有标题的超长章节默认按 100 KiB 阈值拆分，依据解码后 UTF-8 副本计算。可在目录中按书切换，尚未选择规则时需先指定 TXT 目录规则。可在阅读菜单中选用其它 TXT 目录规则，按 UTF-16 位置迁移书签和进度。切换编码按章序和章内位置定位。新导入的 TXT 保留原始字节，非 UTF-8 编码会额外保存解码副本。早期开发版已转成 UTF-8 的文件无法还原原始字节。
 
 ### v.0.0.2 历史验证
 
@@ -76,7 +76,7 @@ git submodule update --init -- apps/funread-app-core apps/funread-app-api apps/f
 | 检查 | 结果 |
 | --- | --- |
 | [入口对照](https://github.com/farfarfun-read/funread-app-flutter/blob/1d7f97da920a9f73fd7dc9f75519fd7d0f7831bd/docs/pages.md) | 45/45 个原版 Activity 和启动别名有对应代码路径。此项不计入页面视觉和交互验收。 |
-| [API 验证](https://github.com/farfarfun-read/funread-app-api/actions/runs/52233844986) | 290 项测试通过，包括严格 GB2312 编码和 EPUB 分卷范围解析。 |
+| [API 验证](https://github.com/farfarfun-read/funread-app-engine/actions/runs/52233844986) | 290 项测试通过，包括严格 GB2312 编码和 EPUB 分卷范围解析。 |
 | [生产发布](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52242540079) | 静态分析、300 项测试、浏览器对照和 48 项 ARM64 模拟器检查通过。ARMv7、ARM64、x86_64 验包、签名并发布。 |
 | [两版共存](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52242540079/job/161558270296) | 在原版 v1.3.1 保持原签名的情况下安装 Flutter 测试签名副本。两个应用分别启动，Android UID 不同，重启原版后原有分组仍在。 |
 | [反向恢复](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52242543595) | 49 项调试设备检查通过，原版恢复 Flutter v.0.0.2 导出的 ZIP 并在重启后保留分组。 |
@@ -86,8 +86,8 @@ git submodule update --init -- apps/funread-app-core apps/funread-app-api apps/f
 ## 更新子模块
 
 ```bash
-git submodule update --remote -- apps/funread apps/funread-dat apps/funread-api apps/funread-web apps/funread-app apps/funread-client
-git add apps/funread apps/funread-dat apps/funread-api apps/funread-web apps/funread-app apps/funread-client
+git submodule update --remote -- apps/funread-core apps/funread-pipeline apps/funread-server apps/funread-admin apps/funread-android apps/funread-client
+git add apps/funread-core apps/funread-pipeline apps/funread-server apps/funread-admin apps/funread-android apps/funread-client
 ```
 
 更新后的子模块提交由当前仓库记录，需要随父仓库一起提交。
@@ -132,13 +132,13 @@ bash scripts/build.sh      # 等价于 funbuild build
 ```
 
 它递增 `scripts/funbuild.toml` 的共享版本号，用这个版本构建并发布 `apps/` 下每个可发布
-应用（跳过 `funread-dat`，它标了 `package = false`），最后统一执行一次 `funbuild push`，
+应用（跳过 `funread-pipeline`，它标了 `package = false`），最后统一执行一次 `funbuild push`，
 把更新后的子模块指针作为一次提交推送。
 
-两个 service 应用各暴露一个命名 CLI（`funread-api` / `funread-web`），形状为
+两个 service 应用各暴露一个命名 CLI（`funread-server` / `funread-admin`），形状为
 `<cli> server start|run|stop|status` 加顶级 `upgrade` / `rollback` / `uninstall`；
 `scripts/setup.sh` 的 service action 就是转发到这里。契约细节（config 解析顺序、PID
-文件位置、`funread-web` 的反代要求）见
+文件位置、`funread-admin` 的反代要求）见
 [发布与进程入口约定](docs/project/project-governance/003-release-and-entrypoint.md)。
 
 ## 文档

@@ -2,7 +2,7 @@
 
 ## 那个 10.6%
 
-对 `funread-dat/hubs/rss/source` 全量 1,344 个归档实测（`load_source` + 静态扫描）：
+对 `funread-pipeline/hubs/rss/source` 全量 1,344 个归档实测（`load_source` + 静态扫描）：
 
 | 档 | 数量 | 占比 |
 | --- | --- | --- |

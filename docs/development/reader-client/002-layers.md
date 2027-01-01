@@ -39,7 +39,7 @@ ORDER BY last_ok_at IS NULL ASC,  -- 实跑成功过的排前面
 正文。所以它只当一个很弱的排序加分项（`weight` 加 1），真正的筛选靠
 `record_source_result()` 积累出来的实跑结果。
 
-## `funread-api/v1/` —— HTTP 边界
+## `funread-server/v1/` —— HTTP 边界
 
 同步路由（funread 的存储层是同步 SQLAlchemy），pydantic v2 模型就近定义。
 

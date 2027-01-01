@@ -14,9 +14,9 @@
         ▼
 [SyncLocalSourceRecordsTask]  本地文件 ──▶ SQLite/PostgreSQL(source_detail_records / source_index_records)
         │
-        ├──▶ [backup_sqlite_database()]  ──▶  funread-dat/hubs/db/bak/*.db (本次新增)
+        ├──▶ [backup_sqlite_database()]  ──▶  funread-pipeline/hubs/db/bak/*.db (本次新增)
         │
-        ├──▶ [funread API: /api/v1/sources]  ◀──▶  [funread-web 管理页面]
+        ├──▶ [funread API: /api/v1/sources]  ◀──▶  [funread-admin 管理页面]
         │
         └──▶ [UploadSourceBatchesTask / PublishSourceReportTask]
                  通过 fundrive.GithubDrive 把最终 JSON 批次和报告页

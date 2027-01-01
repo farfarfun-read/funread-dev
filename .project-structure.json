@@ -3,25 +3,25 @@
   "profiles": ["monorepo"],
   "applications": [
     {
-      "name": "funread",
-      "path": "apps/funread",
+      "name": "funread-core",
+      "path": "apps/funread-core",
       "profiles": ["python"],
       "owner": "engineering",
       "purpose": "核心领域库（package 类）：规则引擎、阅读服务层、采集源数据模型与采集管线"
     },
     {
-      "name": "funread-api",
-      "path": "apps/funread-api",
+      "name": "funread-server",
+      "path": "apps/funread-server",
       "profiles": ["python"],
       "owner": "engineering",
       "purpose": "后端服务（service 类）：依赖 funread，对外暴露采集源管理与阅读 HTTP API"
     },
     {
-      "name": "funread-web",
-      "path": "apps/funread-web",
+      "name": "funread-admin",
+      "path": "apps/funread-admin",
       "profiles": ["node"],
       "owner": "engineering",
-      "purpose": "B 端采集与管理台（service 类）：/admin 采集源、候选源池与人员管理，运行时反代 /api 到 funread-api"
+      "purpose": "B 端采集与管理台（service 类）：/admin 采集源、候选源池与人员管理，运行时反代 /api 到 funread-server"
     }
   ],
   "additional_zones": [

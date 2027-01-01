@@ -9,7 +9,7 @@
 | ![原版导入](original-import.png) | ![开发版导入](flutter-import.png) |
 | ![原版自定义分组](original-import-group.png) | ![开发版自定义分组](flutter-import-group.png) |
 
-对照 [ImportBookSourceDialog.kt](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/java/com/farfarfun/funread/ui/association/ImportBookSourceDialog.kt)、[列表窗口](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/res/layout/dialog_recycler_view.xml)和[自定义分组布局](https://github.com/farfarfun-read/funread-app/blob/2c7cffd/app/src/main/res/layout/dialog_custom_group.xml)。分组名称留空时不更改，填写名称后默认替换分组，打开「添加分组」后才追加。开发版保留来源可信和覆盖数量提示，两版的书源弹窗已对齐宽度、右侧菜单和遮罩，输入框文字、阴影和开关仍有差异。
+对照 [ImportBookSourceDialog.kt](https://github.com/farfarfun-read/funread-android/blob/2c7cffd/app/src/main/java/com/farfarfun/funread/ui/association/ImportBookSourceDialog.kt)、[列表窗口](https://github.com/farfarfun-read/funread-android/blob/2c7cffd/app/src/main/res/layout/dialog_recycler_view.xml)和[自定义分组布局](https://github.com/farfarfun-read/funread-android/blob/2c7cffd/app/src/main/res/layout/dialog_custom_group.xml)。分组名称留空时不更改，填写名称后默认替换分组，打开「添加分组」后才追加。开发版保留来源可信和覆盖数量提示，两版的书源弹窗已对齐宽度、右侧菜单和遮罩，输入框文字、阴影和开关仍有差异。
 
 这两组弹窗没有早期基准截图，单独展示，不计入 55 组历史差异统计。
 

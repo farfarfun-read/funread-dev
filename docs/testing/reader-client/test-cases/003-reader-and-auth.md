@@ -32,7 +32,7 @@
 `test_migration_then_first_registration_hands_the_data_over` 把迁移和认领串起来测 ——
 那才是完整的升级路径。
 
-## 鉴权边界（`funread-api/tests/test_auth.py`）
+## 鉴权边界（`funread-server/tests/test_auth.py`）
 
 最值得留的是这四个，因为它们测的是**不该发生的事**：
 

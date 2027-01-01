@@ -12,17 +12,17 @@ milestones:
     owner: farfarfun
     due: 2026-10-08
     status: done
-    note: reader/{registry,service,storage}.py 四张表 + funread-api 的 reader/shelf/auth 路由与 hmac session
+    note: reader/{registry,service,storage}.py 四张表 + funread-server 的 reader/shelf/auth 路由与 hmac session
   - name: M3a 治理底座
     owner: farfarfun
     due: 2026-10-10
     status: done
-    note: .project-structure.json、docs 迁包、funbuild.toml、根与各 app 的 scripts/setup.sh；结构 checker 仅剩 funread-dat 一条 revise
+    note: .project-structure.json、docs 迁包、funbuild.toml、根与各 app 的 scripts/setup.sh；结构 checker 仅剩 funread-pipeline 一条 revise
   - name: M3b Entrypoint Contract
     owner: farfarfun
     due: 2026-10-12
     status: done
-    note: funread_api.cli 补齐 --config / PID 跟随 config / stop 走 funshell；funread-web 新增 bin/cli.js 与生产反代（Node 标准库）
+    note: funread_api.cli 补齐 --config / PID 跟随 config / stop 走 funshell；funread-admin 新增 bin/cli.js 与生产反代（Node 标准库）
   - name: M3d 账户体系与数据按人隔离
     owner: farfarfun
     due: 2026-10-15
@@ -57,7 +57,7 @@ milestones:
     owner: farfarfun
     due: 2026-10-17
     status: done
-    note: 仓库根 funbuild build 让四个包以 1.1.104 同版发布（funread-web 首次发包）；funread[reader] 的依赖死结已解，funread-api 的下界事后补抬到 1.1.104
+    note: 仓库根 funbuild build 让四个包以 1.1.104 同版发布（funread-admin 首次发包）；funread[reader] 的依赖死结已解，funread-server 的下界事后补抬到 1.1.104
   - name: M7 账号体系迁移到 funauth
     owner: farfarfun
     due: 2026-10-10
@@ -87,14 +87,14 @@ risks:
   - risk: 本机 funsecret 指向生产 PostgreSQL，本地运行可能误写生产库
     impact: 生产数据被测试数据污染，且无回滚手段
     owner: farfarfun
-    action: 把库地址写进 ~/.farfarfun/funread/config.toml 的 [database] url（机器级，一次管所有终端与子进程），或在脚本里 config.set_overrides(database_url=...)；两个应用的 tests/conftest.py 都有 autouse fixture 用进程内 override 强制隔离，funread-api 那份还把整个 funsecret 层打成 None。注意环境变量已不再被读取（M9），旧的 export 办法现在无效。**2026-10-18 补了最后一层**：resolve_database_url() 解析到的不是本地 SQLite 时打一行 warning（一个进程一次，口令打码，带 set_overrides 的提示）—— 手写脚本没人兜，这行是作者在第一次写入之前唯一能看到的东西
+    action: 把库地址写进 ~/.farfarfun/funread/config.toml 的 [database] url（机器级，一次管所有终端与子进程），或在脚本里 config.set_overrides(database_url=...)；两个应用的 tests/conftest.py 都有 autouse fixture 用进程内 override 强制隔离，funread-server 那份还把整个 funsecret 层打成 None。注意环境变量已不再被读取（M9），旧的 export 办法现在无效。**2026-10-18 补了最后一层**：resolve_database_url() 解析到的不是本地 SQLite 时打一行 warning（一个进程一次，口令打码，带 set_overrides 的提示）—— 手写脚本没人兜，这行是作者在第一次写入之前唯一能看到的东西
     due: 2026-10-16
     status: mitigated
 
   - risk: 任务入口「必须走 resolve_database_url()」这条约束只有注释守着，没有测试
     impact: 并行开发合并时容易被当成风格差异丢掉，一丢就是本地跑一次写进生产库
     owner: farfarfun
-    action: 已收口 —— apps/funread/tests/test_task_database_resolution.py 对 check/merge/sync 三个入口各一条，断言进程内 override 的地址必须出现在它建的 store 上；谁改回直读 funsecret 就立刻红。覆盖层同时从环境变量换成了 override（M9），比 export 更难误触
+    action: 已收口 —— apps/funread-core/tests/test_task_database_resolution.py 对 check/merge/sync 三个入口各一条，断言进程内 override 的地址必须出现在它建的 store 上；谁改回直读 funsecret 就立刻红。覆盖层同时从环境变量换成了 override（M9），比 export 更难误触
     due: 2026-10-16
     status: mitigated
   - risk: 真实安全区数值、手感与帧率只能实机暴露，视口走查替代不了
@@ -103,10 +103,10 @@ risks:
     action: M5 已按手机尺寸把能量的都量了（横向溢出、固定条、点击目标、输入框字号、4xx），剩下这几类明确记为未覆盖；上手机时优先过安全区与 100dvh 两项
     due: 2026-10-16
     status: accepted
-  - risk: 索引上的 funread 1.1.103 没有 reader/parse extra，funread-api 装不出能用的 CLI
+  - risk: 索引上的 funread 1.1.103 没有 reader/parse extra，funread-server 装不出能用的 CLI
     impact: setup.sh install-dev/install-prod api 装完 CLI 在 import 处就崩
     owner: farfarfun
-    action: M6 已交付 —— 1.1.104 带 reader extra 已上索引，funread-api 的下界也抬到了 1.1.104。遗留教训：发版时 latest-packages 解析到的是上一版（PyPI 索引传播有延迟），下界要发版后再确认一次
+    action: M6 已交付 —— 1.1.104 带 reader extra 已上索引，funread-server 的下界也抬到了 1.1.104。遗留教训：发版时 latest-packages 解析到的是上一版（PyPI 索引传播有延迟），下界要发版后再确认一次
     due: 2026-10-17
     status: mitigated
   - risk: Legado 订阅源纯 Python 可解析率仅 10.6%（1344 个归档中 142 个）
@@ -157,10 +157,10 @@ risks:
     action: RssArticleView 的 sanitize() 用 template.content 建游离片段再按标签与属性白名单过滤；href 与 src 只放 http 与 https，data URI 一并拦掉（data:text/html 可以执行脚本）
     due: 2026-10-30
     status: mitigated
-  - risk: apps/funread-dat 未登记进 manifest，结构 checker 停在 revise
+  - risk: apps/funread-pipeline 未登记进 manifest，结构 checker 停在 revise
     impact: 治理检查不是 allow，CI 若以 allow 为门禁会卡住
     owner: farfarfun
-    action: 先决定 funread-dat 的归属（做成真实 src-layout 包，或从 apps/ 移出去），再消除偏差；当前取舍已在 project-governance/001-overview.md 留档
+    action: 先决定 funread-pipeline 的归属（做成真实 src-layout 包，或从 apps/ 移出去），再消除偏差；当前取舍已在 project-governance/001-overview.md 留档
     due: 2026-10-31
     status: accepted
   - risk: 开发测试全跑 SQLite，「口令写在数据库 URL 里」这条路径测不到
@@ -176,10 +176,10 @@ risks:
     due: 2026-11-15
     status: mitigated
 
-  - risk: funread 与 funread-api 两个仓库没有任何 CI
+  - risk: funread 与 funread-server 两个仓库没有任何 CI
     impact: 986 个测试只在本地跑；funbuild build 从本机直接推 PyPI，坏版本一路发到索引上都没有关卡
     owner: farfarfun
-    action: 2026-10-17 两个仓库各加了 .github/workflows/ci.yml（ruff + format + pytest）。**2026-10-18 补上发版前置关卡**：scripts/build.sh 不再直接 exec funbuild build，而是先跑三个仓库的 lint 与测试（funread、funread-api 带 --fail-on-skip，funread-web 跑 vue-tsc 与单元测试），全绿才交给 funbuild；--check-only 只检不发，--skip-checks 明知故犯时用。funbuild 本身不动（构建、发布、打 tag 仍全由它做），这只是在它前面加一道门。同日 CI 的 pytest 加了 --fail-on-skip：按 extra 装的依赖缺了对应用例会 skip 而不是报错，绿得毫无意义。**仍未关的口子**：OpenAPI 契约文档（scripts/export_openapi.py）没挂进任何流程，10-18 重导时发现它落后了两天
+    action: 2026-10-17 两个仓库各加了 .github/workflows/ci.yml（ruff + format + pytest）。**2026-10-18 补上发版前置关卡**：scripts/build.sh 不再直接 exec funbuild build，而是先跑三个仓库的 lint 与测试（funread、funread-server 带 --fail-on-skip，funread-admin 跑 vue-tsc 与单元测试），全绿才交给 funbuild；--check-only 只检不发，--skip-checks 明知故犯时用。funbuild 本身不动（构建、发布、打 tag 仍全由它做），这只是在它前面加一道门。同日 CI 的 pytest 加了 --fail-on-skip：按 extra 装的依赖缺了对应用例会 skip 而不是报错，绿得毫无意义。**仍未关的口子**：OpenAPI 契约文档（scripts/export_openapi.py）没挂进任何流程，10-18 重导时发现它落后了两天
     due: 2026-11-15
     status: mitigated
 
@@ -189,9 +189,9 @@ risks:
     action: 2026-10-18 明确这一期不排 AI。三个依赖必须一起定，单独定任何一个都会返工：推理放哪（云端质量好但正文要发给第三方且按量计费，一个活跃订阅一周几千篇；本地模型不出局域网但要求机器跑得动且质量明显不如）、密钥与开关怎么进配置（按 M9 的规矩走 resolve_setting，默认关闭）、摘要落哪张表（它是「订阅不缓存正文」这条决定的第一个例外）。真做的时候第一刀是可插拔 provider 接口，不先绑死一家。社交与代币那部分是 Folo 的商业模式不是阅读功能，单人自托管没有社交图谱，一并不做。完整理由见 product/rss-subscription/004-folo-gap-and-roadmap.md
     due: 2026-12-31
     status: accepted
-  - risk: Android APK 的签名密钥是明文提交在 funread-web 仓库里的
+  - risk: Android APK 的签名密钥是明文提交在 funread-admin 仓库里的
     impact: 任何人都能用同一把密钥签出能覆盖升级官方包的 APK
     owner: farfarfun
-    action: 2026-11-29 已消除 —— funread-web 瘦身为纯 B 端管理台，已整体移除 Capacitor/Tauri 套壳工程与仓库内的明文 release.keystore；单机版 funread-app 改用固定私有签名密钥（存储于 GitHub Secrets）
+    action: 2026-11-29 已消除 —— funread-admin 瘦身为纯 B 端管理台，已整体移除 Capacitor/Tauri 套壳工程与仓库内的明文 release.keystore；单机版 funread-app 改用固定私有签名密钥（存储于 GitHub Secrets）
     due: 2026-11-29
     status: mitigated

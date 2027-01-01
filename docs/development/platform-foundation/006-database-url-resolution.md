@@ -23,7 +23,7 @@ funread 全家的**每一个**设置项都走同一条链，没有例外：
 
 ## 配置文件在哪
 
-- **共享根文件 `~/.farfarfun/funread/config.toml`** —— 三个入口(核心库管线、funread-api、funread-web)都读它,所以库地址、缓存目录这类跨进程的设置只需要写一处。路径由 `shared_config_path()` 现算,**故意不走 `XDG_CONFIG_HOME`**:同一个目录树下还放 PID、日志、会话密钥,那些都不是"配置"。
+- **共享根文件 `~/.farfarfun/funread/config.toml`** —— 三个入口(核心库管线、funread-server、funread-admin)都读它,所以库地址、缓存目录这类跨进程的设置只需要写一处。路径由 `shared_config_path()` 现算,**故意不走 `XDG_CONFIG_HOME`**:同一个目录树下还放 PID、日志、会话密钥,那些都不是"配置"。
 - **服务自己那份** `~/.farfarfun/funread/api/config.toml` / `~/.farfarfun/funread/web/config.toml` —— 由 CLI 的 `--config` 决定,启动时 `use_config_file()` 注册进来,**优先于共享根文件**。它还承担另一件事:PID 和日志挨着 config 放(`Settings.state_dir = config_path.parent`),所以这两份文件不能并进根文件里。
 
 查找顺序就是 `config_files()` 的返回顺序:注册的文件(先注册先优先),最后共享根文件。支持 `.toml` / `.json` / `.env` 三种扩展名(`.env` 只能写扁平键,没有段的概念)。
@@ -75,7 +75,7 @@ funsecret 第二层的坐标:
 
 判据是**这个值换台机器还成不成立**:库地址、口令换台机器照样对,归档目录不是。funsecret 是跨机器共享的,存一条机器本地路径进去,等于让另一台机器去读别人的路径。
 
-这条原本挂在 `funread/cache/path/root` 上,真出过事:密钥库里存着 `funread-dat` 还是独立仓库时的旧路径,而它后来成了 `funread-dev` 的子模块,那个目录早就不存在了。结果是
+这条原本挂在 `funread/cache/path/root` 上,真出过事:密钥库里存着 `funread-pipeline` 还是独立仓库时的旧路径,而它后来成了 `funread-dev` 的子模块,那个目录早就不存在了。结果是
 
 - Linux 那台解析到不存在的目录,静默兜底成空候选池 —— 表现是「搜不到书」,没有任何报错;
 - macOS 那台更直接,`/home` 在 macOS 上是 autofs 挂载点,建目录当场 `OSError: [Errno 45]`,搜索接口 500。
@@ -99,7 +99,7 @@ warning: 环境变量 FUNREAD_DATABASE_URL 已不再被读取，请改写 config
 **这台机器上的 `funsecret` 配着一个真实的生产 PostgreSQL 地址**(`funread/cache/source/db_url`,scheme 是 `postgresql+psycopg2`)。第 3 层随时可能解析到它,所以:
 
 - 任何本地调试 / 跑测试,**必须显式把库地址压到本地 sqlite**。正位是 `config.set_overrides(database_url=...)`(进程内,不受环境影响),两个 autouse fixture 已经这么做了。这不是假设性风险,是开发过程中真实遇到过的情况。
-- 起子进程的测试(`funread-api/tests/test_cli.py`)另外给子进程一个**假 HOME 加一份共享根配置** —— 子进程不继承 override,而它启动时会真的建表。假 HOME 同时让 funsecret 自己也找不到库,是第二道闸。
+- 起子进程的测试(`funread-server/tests/test_cli.py`)另外给子进程一个**假 HOME 加一份共享根配置** —— 子进程不继承 override,而它启动时会真的建表。假 HOME 同时让 funsecret 自己也找不到库,是第二道闸。
 - `funread/tests/test_config.py::test_environment_variables_are_ignored` 钉住"环境变量层已删":万一谁把 `os.environ.get` 加回来,这条立刻红 —— 因为一旦加回来,靠 override 做隔离的夹具就会变成空操作,然后一路掉到生产库上。
 
 ## SQLite 相关

@@ -15,14 +15,14 @@ FunRead 生产域名为 `funread.farfarfun.com`。发版后在该域名检查 `/
 
 | 别名 | 路径 | 类别 | 判定依据 |
 | --- | --- | --- | --- |
-| `api` | `apps/funread-api` | service | uvicorn 把它当长驻 HTTP 进程启动 |
-| `web` | `apps/funread-web` | service | 生产态有自己的 Node 服务器，既发静态资源又反代 `/api` |
-| `core` | `apps/funread` | package | 只会被 `import` / `pip install` 成依赖，没有进程 |
-| `dat` | `apps/funread-dat` | package（退化） | 没有进程，也不发布成可安装包，见下 |
-| `app` | `apps/funread-app` | client（独立维护） | 独立多端原生客户端（Gradle + KMP），不进入 `scripts/setup.sh` 与 `funbuild build`，由自身 GitHub Actions 发布 |
+| `api` | `apps/funread-server` | service | uvicorn 把它当长驻 HTTP 进程启动 |
+| `web` | `apps/funread-admin` | service | 生产态有自己的 Node 服务器，既发静态资源又反代 `/api` |
+| `core` | `apps/funread-core` | package | 只会被 `import` / `pip install` 成依赖，没有进程 |
+| `dat` | `apps/funread-pipeline` | package（退化） | 没有进程，也不发布成可安装包，见下 |
+| `app` | `apps/funread-android` | client（独立维护） | 独立多端原生客户端（Gradle + KMP），不进入 `scripts/setup.sh` 与 `funbuild build`，由自身 GitHub Actions 发布 |
 | `client` | `apps/funread-client` | client（独立维护） | 全端 Flutter 薄前端客户端（Android / iOS / Windows / macOS / Linux / Web），不进入 `scripts/setup.sh` 与 `funbuild build`，由自身 Flutter GitHub Actions 验证与构建 |
 
-`funread-dat` 是数据仓库：5 个胶水脚本 + `hubs/` 下的数据快照，`pyproject.toml` 里
+`funread-pipeline` 是数据仓库：5 个胶水脚本 + `hubs/` 下的数据快照，`pyproject.toml` 里
 标了 `[tool.uv] package = false`。它登记在 `resolve_package_app` 里（别名 `dat`），
 但只有 `install-dev` 有实际含义；`install-prod` / `upgrade` / `rollback` 依赖
 「索引上有正式包」这个前提，对它不成立，所以它自己的 `scripts/setup.sh` 对这几个
@@ -66,9 +66,9 @@ action 显式报错，而不是假装成功。`funbuild build` 也会跳过它�
 <cli> uninstall
 ```
 
-| | funread-api | funread-web |
+| | funread-server | funread-admin |
 | --- | --- | --- |
-| CLI 名 | `funread-api` | `funread-web` |
+| CLI 名 | `funread-server` | `funread-admin` |
 | 声明处 | `pyproject.toml` 的 `[project.scripts]` | `package.json` 的 `bin` |
 | 默认端口 | `18811` | `8811` |
 | 默认 config | `~/.farfarfun/funread/api/config.toml` | `~/.farfarfun/funread/web/config.toml` |
@@ -89,8 +89,8 @@ action 显式报错，而不是假装成功。`funbuild build` 也会跳过它�
   路径逻辑在后端集中于 `funread_api/paths.py`，前端在 `server/config.js`。
 - `--port` 等离散 flag 覆盖 config 文件里的同名键。
 - `status` 要报告已安装包的版本，不只是进程是否活着。
-- `stop` 内部走 `funshell port <port> --kill`。`funread-api` 是 Python，直接依赖
-  `funshell` 包在进程内调用；`funread-web` 不是 Python，shell out 到 `funshell` 命令。
+- `stop` 内部走 `funshell port <port> --kill`。`funread-server` 是 Python，直接依赖
+  `funshell` 包在进程内调用；`funread-admin` 不是 Python，shell out 到 `funshell` 命令。
 - **`start` 由 CLI 自己后台化，`run` 前台 `exec`。** Bash 脚本不 `nohup`、
   不写 PID 文件、不轮询存活 —— 那些都是 CLI 的责任。
 
@@ -98,7 +98,7 @@ action 显式报错，而不是假装成功。`funbuild build` 也会跳过它�
 
 两个 service app 的 CLI 都已落地，形状对得上契约：
 
-| | funread-api | funread-web |
+| | funread-server | funread-admin |
 | --- | --- | --- |
 | 实现 | `src/funread_api/cli.py` | `bin/cli.js`（Node 标准库，不引 express） |
 | 子命令 | `server run\|start\|restart\|stop\|status` + 顶级 `upgrade`/`rollback`/`uninstall` | 同形 |
@@ -117,28 +117,28 @@ SIGKILL —— uvicorn 需要跑完自己的 shutdown handler。
 
 ### 发布顺序约束
 
-`funread-api` 依赖 `funread[reader]`。这条依赖在 1.1.104 之前是断的（索引上的
+`funread-server` 依赖 `funread[reader]`。这条依赖在 1.1.104 之前是断的（索引上的
 funread 1.1.103 只有 `['dev', 'web']` 两个 extra，装完 CLI 在 `import` 处就崩），
 现在已经解开：1.1.104 起 `reader` / `parse` 两个 extra 都在索引上。
 
-约束本身仍然成立 ——**不要单独发 funread-api**。正确做法是从 dev 仓库根跑一次
+约束本身仍然成立 ——**不要单独发 funread-server**。正确做法是从 dev 仓库根跑一次
 `scripts/build.sh`（检查通过后即 `funbuild build`）：它用 `scripts/funbuild.toml` 里的共享
-版本号把 `apps/` 下所有应用一起发出去，两者的版本自然对齐。只要 funread-api 用到
+版本号把 `apps/` 下所有应用一起发出去，两者的版本自然对齐。只要 funread-server 用到
 了 funread 里尚未发布的新 API（这在同一轮改动里横跨两个仓库时很常见），单独发
 就会让装正式包的环境在那个新端点上崩。
 
 还有一条踩过的坑：`[tool.funbuild]` 的 `latest-packages = ["funread"]` 本意是发版时
 把 funread 的版本下界抬到最新，但它查索引的时机早于新版传播完成，解析到的是**上
-一版**。所以每次发完都要回头确认一次 `funread-api/pyproject.toml` 里的下界，必要时
+一版**。所以每次发完都要回头确认一次 `funread-server/pyproject.toml` 里的下界，必要时
 补一个 commit（1.1.104 那轮就是这么补的）。
 
-## funread-web 的反代要求
+## funread-admin 的反代要求
 
-`funread-web` 的生产态服务器做两件事，不是一件：按 base path 发构建产物，
-**并把所有面向后端的路径（`/api/**`、`/healthz`）反代到 `funread-api`**。
+`funread-admin` 的生产态服务器做两件事，不是一件：按 base path 发构建产物，
+**并把所有面向后端的路径（`/api/**`、`/healthz`）反代到 `funread-server`**。
 
-两者分开部署之后这不是可选项：没有反代，浏览器会直接打 `funread-api` 然后撞
-CORS，而 `funread-api` 刻意不挂 CORS 中间件。**不要反过来给 `funread-api` 加
+两者分开部署之后这不是可选项：没有反代，浏览器会直接打 `funread-server` 然后撞
+CORS，而 `funread-server` 刻意不挂 CORS 中间件。**不要反过来给 `funread-server` 加
 CORS** —— 那等于把后端对任意 origin 放开，而且和反代重复了同一个职责。
 
 后端地址的解析优先级和 Entrypoint Contract 其余部分一致：
@@ -166,7 +166,7 @@ CORS** —— 那等于把后端对任意 origin 放开，而且和反代重复�
 
 ```bash
 bash scripts/build.sh      # 检查通过后 exec funbuild build
-#   0. 先跑 funread / funread-api 的 ruff + pytest --fail-on-skip，funread-web 的
+#   0. 先跑 funread / funread-server 的 ruff + pytest --fail-on-skip，funread-admin 的
 #      vue-tsc + 单元测试；任一失败就在 funbuild 之前退出（它不能重跑，每次都发新版）
 #      --check-only 只检不发；--skip-checks 明知故犯时用（比如只改了文档）
 #   1. 递增 scripts/funbuild.toml 的 version
@@ -179,11 +179,11 @@ bash scripts/build.sh      # 检查通过后 exec funbuild build
 
 ### 单文件二进制（可选分发形态）
 
-`apps/funread-api/scripts/build-binary.sh` 把后端打成一个不依赖 Python 环境的
+`apps/funread-server/scripts/build-binary.sh` 把后端打成一个不依赖 Python 环境的
 可执行文件（PyInstaller `--onefile`，约 50 MB，冷启动约 1.1 秒）。
 
 ```bash
-cd apps/funread-api && ./scripts/build-binary.sh   # 产物 dist/funread-api
+cd apps/funread-server && ./scripts/build-binary.sh   # 产物 dist/funread-server
 ```
 
 这是**给自托管的人**用的，不进 funbuild 发布流程 —— PyPI 那条路仍是主线。它解决
@@ -192,13 +192,13 @@ cd apps/funread-api && ./scripts/build-binary.sh   # 产物 dist/funread-api
 
 两个一定要知道的点：
 
-- **`asyncpg` 和 `psycopg2` 不是 funread-api 的声明依赖**（要编译扩展，而本地开发
+- **`asyncpg` 和 `psycopg2` 不是 funread-server 的声明依赖**（要编译扩展，而本地开发
   只用 SQLite），所以打包脚本必须额外装它们。漏了的话二进制一切正常，直到第一次
   连 PostgreSQL 才报 `ModuleNotFoundError`。`--hidden-import` 救不了没装的包。
 - 冒烟测试里那句 `accounts list` **不是摆设**：lxml / psycopg2 / asyncpg / bcrypt
   任何一个没打进去，都只在运行到那一步才崩，`--help` 照样是正常的。
 
-前端 `funread-web` 没有对应的二进制形态：它是 Node 标准库写的反代加静态文件服务，
+前端 `funread-admin` 没有对应的二进制形态：它是 Node 标准库写的反代加静态文件服务，
 真正的产物是 `dist/`，打成单文件也省不掉那堆静态资源，价值不大。
 
 ## 子模块提交顺序

@@ -13,8 +13,8 @@
 | 应用 | 测试数 | 命令 |
 | --- | --- | --- |
 | funread | 652 | `PYTHONPATH=<abs>/src pytest tests/ -q` |
-| funread-api | 187 | `PYTHONPATH=<abs>/api/src:<abs>/funread/src pytest tests/ -q` |
-| funread-web | 38 | `pnpm test`（`node --test`，服务端那部分） |
+| funread-server | 187 | `PYTHONPATH=<abs>/api/src:<abs>/funread/src pytest tests/ -q` |
+| funread-admin | 38 | `pnpm test`（`node --test`，服务端那部分） |
 
 `PYTHONPATH` **必须写绝对路径**，理由见
 [`development/reader-client/notes/002-pitfalls.md`](../../development/reader-client/notes/002-pitfalls.md)。

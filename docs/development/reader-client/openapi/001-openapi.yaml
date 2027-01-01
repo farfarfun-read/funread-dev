@@ -2,10 +2,10 @@ openapi: 3.1.0
 info:
   title: funread 阅读端 API（账户 / 小说 / 书架 / 候选源池）
   version: 0.1.0
-  description: 由 funread-api 的 FastAPI 应用导出。所有路径经 funread-web 同源反代。/pool 是管理端动作（require_session），改一个源的启停会影响所有用户的搜索结果。
+  description: 由 funread-server 的 FastAPI 应用导出。所有路径经 funread-admin 同源反代。/pool 是管理端动作（require_session），改一个源的启停会影响所有用户的搜索结果。
 servers:
 - url: /
-  description: 经 funread-web 同源反代
+  description: 经 funread-admin 同源反代
 paths:
   /api/v1/auth/me:
     get:
@@ -57,7 +57,7 @@ paths:
 
         **Invite code** (an account exists). Requires a code issued by
 
-        ``funread-api accounts invite``, and produces a ``GUEST``. The four reasons
+        ``funread-server accounts invite``, and produces a ``GUEST``. The four reasons
 
         a code can be unusable (unknown / revoked / expired / exhausted) share one
 

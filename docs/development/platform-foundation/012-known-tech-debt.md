@@ -94,11 +94,11 @@ hectorqin/reader 给出的边界划法值得照抄：**另起一个容器**
 
 整个文件内容被注释掉了，`pyproject.toml` 也没有指向它的 `[project.scripts]` 入口。
 如果以后想要一个统一 CLI（而不是让人手写 `python -c "..."` 或者去
-`funread-dat/scripts/` 下翻脚本），这里需要重新实现。
+`funread-pipeline/scripts/` 下翻脚本），这里需要重新实现。
 
 ## 测试仍以核心数据路径为主
 
-当前规模：funread 758 个、funread-api 228 个，全部离线（注入 `StaticFetcher`）。2026-10-18 新增的主要是 OPML、播客附件、阅读历史、survey.py 的离线分类测试，以及两条钉住「引擎默认真的执行 JS」的回归用例。
+当前规模：funread 758 个、funread-server 228 个，全部离线（注入 `StaticFetcher`）。2026-10-18 新增的主要是 OPML、播客附件、阅读历史、survey.py 的离线分类测试，以及两条钉住「引擎默认真的执行 JS」的回归用例。
 
 **2026-10-17：两个仓库补上 CI 了**（各自的 `.github/workflows/ci.yml`，跑 ruff
 + format + pytest；funread 跑 3.11/3.12 两个版本，3.11 是 requires-python 的
@@ -142,8 +142,8 @@ URL 里」时才出错的代码，本地全绿、换到 PostgreSQL / MySQL 当�
 ## 已经还掉的（留个记录，别再照着旧版本找）
 
 - ~~`funread/web/` 是死代码（nicegui 页面 + `web` extra）~~ —— 目录、extra、依赖都
-  已经删掉了。现在 `funread-web` 是唯一的前端，不存在命名混淆。
-- ~~`funread-web` 没有生产进程管理方案~~ —— `bin/cli.js` 提供
+  已经删掉了。现在 `funread-admin` 是唯一的前端，不存在命名混淆。
+- ~~`funread-admin` 没有生产进程管理方案~~ —— `bin/cli.js` 提供
   `server start|run|restart|stop|status`，外加 `upgrade` / `rollback` /
   `uninstall`。PID 与日志路径跟着 config 走（`server/lifecycle.js`），`uninstall`
   会先 stop 再卸载，不会把活着的服务删掉。

@@ -4,13 +4,13 @@
 
 ## `PYTHONPATH` 必须写绝对路径
 
-`funread-api` 的 `tests/test_cli.py` 会 spawn 子进程并把 `cwd` 设成 `tmp_path`。
-相对路径的 `PYTHONPATH=src:../funread/src` 到那里就失效了，报错是
+`funread-server` 的 `tests/test_cli.py` 会 spawn 子进程并把 `cwd` 设成 `tmp_path`。
+相对路径的 `PYTHONPATH=src:../funread-core/src` 到那里就失效了，报错是
 `No module named 'funread_api'` —— 看着像代码坏了，其实只是路径写法。
 
 ```bash
 DEV=/path/to/funread-dev
-PYTHONPATH="$DEV/apps/funread-api/src:$DEV/apps/funread/src" python -m pytest tests/ -q
+PYTHONPATH="$DEV/apps/funread-server/src:$DEV/apps/funread-core/src" python -m pytest tests/ -q
 ```
 
 共享环境里 `~/opt/py312/site-packages` 还装了一份**非 editable** 的旧 funread，
@@ -86,10 +86,10 @@ naive-ui 的样式不是构建期打包进 CSS 的，是组件挂载时注入 `<
 每次调用都重跑一轮实时 fan-out，所以第二页不保证严格接着第一页。前端必须按
 `book_key` 去重，否则「加载更多」会在列表里堆出重复条目。
 
-## `funread-dat` 的 manifest 登记两难
+## `funread-pipeline` 的 manifest 登记两难
 
 `project-structure-governance` 要求 `apps/` 下每个目录都登记成 application，而每个
-profile 都强制要求应用根下存在源码区（`src/`）。`funread-dat` 只有胶水脚本 + 数据
+profile 都强制要求应用根下存在源码区（`src/`）。`funread-pipeline` 只有胶水脚本 + 数据
 快照、标了 `package = false`，没有也不该有可导入的包。
 
 登记 → `block` 级 `application.zone_missing`；建个空 `src/` → 造假。取舍是不登记、
