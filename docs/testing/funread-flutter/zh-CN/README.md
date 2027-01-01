@@ -12,6 +12,20 @@
 
 [完整检查](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/53079381862)通过静态分析、928 项 Flutter 测试、浏览器和 Android 设备回归。[附件解析测试](https://github.com/farfarfun-read/funread-app-api/actions/runs/53078549338)覆盖 RSS、Media RSS 和 Atom。网页仅在订阅源启用且允许 JavaScript 时运行脚本。正文中的脚本不会执行。设置了资源过滤的源仍限制直连播放。回放未覆盖需要登录、DRM 或特定解码器的站点。
 
+### 线上视频源抽测（2027-01-01）
+
+在「订阅 → 更多选项 → 网络导入」粘贴[三条视频订阅的 JSON 地址](https://raw.githubusercontent.com/farfarfun-read/funread-app-flutter/7226274d0a45d788f35deacbdcdaa77e21694b14/docs/rss-video.json)。导入后选择「视频实测」分组。样例来自 [FunRead 公开订阅快照](https://farfarfun-read.github.io/funread-cache/dist/rss/all/index.html)，使用迁移分支的播放器修复。v.0.0.5 仍会关闭网页脚本。
+
+| 来源 | 规则与实测 |
+| --- | --- |
+| 虎牙直播 | 旧规则读 roomName，10 个分类首页共 589 行中只有 296 行有房间名。改读 introduction 后 589 行均有标题和房间号，抽查英雄联盟第 2 页另有 120 行。点击列表项直接打开 HTTPS 播放器。 |
+| 央视网 | 从移动首页进入新闻视频详情，播放器时间正常推进。 |
+| 哔哩哔哩 | 排行和最新列表接口返回 HTTP 412。移动首页可进入视频详情并播放，复测时出现验证码，仍受站点限制。 |
+
+[迁移提交 e3678ef2](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/53087037978) 修复了直接指向数组的 JSONPath 列表规则。静态分析、930 项 Flutter 测试、Android 回放和浏览器检查通过。虎牙导入测试使用本地响应，检查空房间名、播放地址和第二页请求。
+
+网页抽测使用 Chromium，分别检查视频元素的就绪状态、画面宽度和播放时间。每站抽查一个可播放的页面，未在 Android 上逐个验证公网直播间。上面的 Android 回放使用本地测试视频。
+
 ## v.0.0.5 大字号回放
 
 [Flutter 2766008f 与原版 v1.3.1](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52862413049/job/163652376553) 对照日间、夜间、1.3 倍字号和 412 × 892 宽屏下的书架、发现、订阅和我的。下图使用 320 × 640 屏幕和 1.3 倍字号。书源管理等设置的标题与说明均完整可见，开关、文字和图标边缘仍有差异。
