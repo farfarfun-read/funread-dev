@@ -53,7 +53,7 @@ git submodule update --init -- apps/funread-app-core apps/funread-app-engine app
 
 ### v1.3.1 迁移进度（2027-01-01）
 
-开发分支已增加[订阅详情视频播放](docs/testing/funread-flutter/zh-CN/README.md#订阅详情视频)。正文中的视频和 RSS、Atom 视频附件可点「播放视频」，内嵌网页可点「打开嵌入页面」。这些改动尚未包含在 v.0.0.5 中。
+开发分支支持[原生视频详情和缓存](docs/testing/funread-flutter/zh-CN/README.md#订阅详情视频)。在「订阅 → 更多选项」选择「新建视频源」，或通过「网络导入」添加[公开短片示例](https://raw.githubusercontent.com/farfarfun-read/funread-reader/migration/book-cover/docs/video-source.json)。正文和 RSS、Atom 附件中的视频可点「播放视频」，嵌入网页仍可单独打开。v.0.0.5 尚未包含这些改动。
 
 ### v.0.0.5 验证记录
 

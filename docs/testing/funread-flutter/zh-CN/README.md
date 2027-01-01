@@ -4,13 +4,29 @@
 
 ## 订阅详情视频
 
-[开发分支 ce5d6c36 的 Android 回放](https://github.com/farfarfun-read/funread-reader/actions/runs/53079401188/job/164369021049)使用本地 HTTP 订阅。点「播放视频」后，模拟器依次显示同一段 WebM 的红、绿两帧，标题保持「内网书单」。按系统返回键回到正文，点「打开嵌入页面」，由网页脚本设置标题「脚本播放器就绪」。再次返回后可以收藏文章。
+### Flutter 专用视频源
 
-| 播放前 3 秒 | 播放 3 秒后 | 嵌入页 |
+在「订阅 → 更多选项 → 网络导入」粘贴[公开短片源地址](https://raw.githubusercontent.com/farfarfun-read/funread-reader/migration/book-cover/docs/video-source.json)。选择「视频实测 → 趣读 · 公开短片」，点「花开」或「Sintel 预告片」进入详情。示例使用 MDN 和 W3C 提供的 MP4 链接。
+
+也可从「新建视频源」录入。按[示例列表](https://github.com/farfarfun-read/funread-reader/blob/migration/book-cover/docs/video-catalog.json)填写列表规则 `$.items`、名称 `$.title`、链接 `$.url` 和可选简介 `$.description`。如果链接已经是播放地址，「播放」里的规则留空。如果还需访问详情页，填 `video@src`、`source@src` 或相应 JSON 路径。编辑器保存时会自动加上 `@video:`，普通订阅源无需修改。
+
+详情页提供暂停、拖动、全屏、收藏和分享。允许缓存的公开文件完整接收后显示「已缓存」，点旁边的删除按钮即可清除。缓存最多保留 24 小时，总量限制为 512 MiB。列表和详情页仍可能需要联网，地址变化时会重新请求视频。HLS、DASH 仅在线播放。播放器不携带来源的登录 Cookie 或授权头。
+
+### Android 设备回放
+
+[开发分支 f192013e 的 Android 回放](https://github.com/farfarfun-read/funread-reader/actions/runs/53163844648/job/164631927183)在模拟器上导入本地 HTTP 订阅「短片精选」。列表给出标题、简介和详情页链接，播放规则 `video@src` 从详情提取相对地址。连续打开两次「测试短片」，服务器收到两次详情请求，只有一次视频请求。删除后界面恢复自动缓存提示。
+
+| 首次播放 | 缓存重播 |
+| --- | --- |
+| ![视频详情与简介](video-detail.png) | ![直接读取缓存](video-replay.png) |
+
+普通订阅「内网书单」从正文点「播放视频」后依次显示红、绿两帧。进入全屏后按一次返回键回到详情，再按一次回到正文。点「打开嵌入页面」，由网页脚本设置标题「脚本播放器就绪」。再次返回后可以收藏文章。
+
+| 起始画面 | 后续画面 | 嵌入页 |
 | --- | --- | --- |
 | ![红色画面](rss-video-red.png) | ![绿色画面](rss-video-green.png) | ![网页脚本更新标题](rss-script-player.png) |
 
-[完整检查](https://github.com/farfarfun-read/funread-reader/actions/runs/53079381862)通过静态分析、928 项 Flutter 测试、浏览器和 Android 设备回归。[附件解析测试](https://github.com/farfarfun-read/funread-app-engine/actions/runs/53078549338)覆盖 RSS、Media RSS 和 Atom。网页仅在订阅源启用且允许 JavaScript 时运行脚本。正文中的脚本不会执行。设置了资源过滤的源仍限制直连播放。回放未覆盖需要登录、DRM 或特定解码器的站点。
+[静态分析和 935 项 Flutter 测试](https://github.com/farfarfun-read/funread-reader/actions/runs/53163845131/job/164630267561)、[Android 设备回归和浏览器对照](https://github.com/farfarfun-read/funread-reader/actions/runs/53163845131)均通过。[附件解析测试](https://github.com/farfarfun-read/funread-app-engine/actions/runs/53078549338)覆盖 RSS、Media RSS 和 Atom。网页仅在订阅源启用且允许 JavaScript 时运行脚本。正文中的脚本不会执行。设置了资源过滤的源仍限制直连播放。回放使用本地合成 WebM，未覆盖需要登录、DRM 或特定解码器的站点。
 
 ### 线上视频源抽测（2027-01-01）
 
