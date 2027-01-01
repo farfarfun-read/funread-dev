@@ -1,6 +1,6 @@
 # 简体中文书源搜索回放
 
-[返回两版界面对照](../README.md) · [GitHub Actions 设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52485108608)
+[返回两版界面对照](../README.md) · [GitHub Actions 设备回放](https://github.com/farfarfun-read/funread-reader/actions/runs/52485108608)
 
 ## 内网 HTTP 订阅
 
@@ -16,7 +16,7 @@
 
 ## 真实中文书源
 
-新安装的应用只导入精选包中的飞卢移动站。通过 Android 文本分享传入「青春」，确认搜索后检查输入框之外的结果，打开第一项，核对独立详情页的「放入书架」「阅读」、作者、来源、最新章节和目录，滚动后检查[简介](live-search-intro.png)没有残留的 `##展开收起`。该站使用 GB18030。结果会随站点变化，未逐站验证整个精选包。[早期回放第一次运行](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52436152597/attempts/1)曾提示「书源脚本执行失败或超出限制」，复跑成功，具体原因未确定。
+新安装的应用只导入精选包中的飞卢移动站。通过 Android 文本分享传入「青春」，确认搜索后检查输入框之外的结果，打开第一项，核对独立详情页的「放入书架」「阅读」、作者、来源、最新章节和目录，滚动后检查[简介](live-search-intro.png)没有残留的 `##展开收起`。该站使用 GB18030。结果会随站点变化，未逐站验证整个精选包。[早期回放第一次运行](https://github.com/farfarfun-read/funread-reader/actions/runs/52436152597/attempts/1)曾提示「书源脚本执行失败或超出限制」，复跑成功，具体原因未确定。
 
 | 搜索「青春」 | 第一本书的详情 |
 | --- | --- |

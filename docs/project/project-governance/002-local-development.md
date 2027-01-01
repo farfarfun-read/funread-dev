@@ -38,7 +38,7 @@ git submodule update --init --recursive
 
 每个子模块都是独立的 Git 仓库。先在子仓库提交并推送代码，再到 `funread-dev` 根目录提交对应的子模块指针。父仓库只记录各仓的提交号。
 
-离线阅读器使用三个同级目录 `apps/funread-app-flutter`、`apps/funread-app-engine` 和 `apps/funread-app-core`。检查版本与更新顺序见[离线阅读器](../../../README.md#离线阅读器)。这三个仓库独立运行 GitHub Actions。
+离线阅读器使用三个同级目录 `apps/funread-reader`、`apps/funread-app-engine` 和 `apps/funread-app-core`。检查版本与更新顺序见[离线阅读器](../../../README.md#离线阅读器)。这三个仓库独立运行 GitHub Actions。
 
 ## 2. `funread`(核心库 + CLI 管线)与 `funread-server`(后端服务)
 

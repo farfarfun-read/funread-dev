@@ -1,20 +1,20 @@
 # 趣读 Android 简体中文界面对照
 
-[GitHub Actions 设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52500128450) 在同一台 Android 15 模拟器上安装原版 v1.3.1 和 Flutter 开发版 [351ad34f](https://github.com/farfarfun-read/funread-app-flutter/commit/351ad34f)。系统语言为简体中文，屏幕为 320 × 640，密度为 mdpi。下图为两版首次安装后的日间界面，保留原始截图，系统时间和网络图标随拍摄时刻变化。
+[GitHub Actions 设备回放](https://github.com/farfarfun-read/funread-reader/actions/runs/52500128450) 在同一台 Android 15 模拟器上安装原版 v1.3.1 和 Flutter 开发版 [351ad34f](https://github.com/farfarfun-read/funread-reader/commit/351ad34f)。系统语言为简体中文，屏幕为 320 × 640，密度为 mdpi。下图为两版首次安装后的日间界面，保留原始截图，系统时间和网络图标随拍摄时刻变化。
 
 ## 订阅详情视频
 
-[开发分支 ce5d6c36 的 Android 回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/53079401188/job/164369021049)使用本地 HTTP 订阅。点「播放视频」后，模拟器依次显示同一段 WebM 的红、绿两帧，标题保持「内网书单」。按系统返回键回到正文，点「打开嵌入页面」，由网页脚本设置标题「脚本播放器就绪」。再次返回后可以收藏文章。
+[开发分支 ce5d6c36 的 Android 回放](https://github.com/farfarfun-read/funread-reader/actions/runs/53079401188/job/164369021049)使用本地 HTTP 订阅。点「播放视频」后，模拟器依次显示同一段 WebM 的红、绿两帧，标题保持「内网书单」。按系统返回键回到正文，点「打开嵌入页面」，由网页脚本设置标题「脚本播放器就绪」。再次返回后可以收藏文章。
 
 | 播放前 3 秒 | 播放 3 秒后 | 嵌入页 |
 | --- | --- | --- |
 | ![红色画面](rss-video-red.png) | ![绿色画面](rss-video-green.png) | ![网页脚本更新标题](rss-script-player.png) |
 
-[完整检查](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/53079381862)通过静态分析、928 项 Flutter 测试、浏览器和 Android 设备回归。[附件解析测试](https://github.com/farfarfun-read/funread-app-engine/actions/runs/53078549338)覆盖 RSS、Media RSS 和 Atom。网页仅在订阅源启用且允许 JavaScript 时运行脚本。正文中的脚本不会执行。设置了资源过滤的源仍限制直连播放。回放未覆盖需要登录、DRM 或特定解码器的站点。
+[完整检查](https://github.com/farfarfun-read/funread-reader/actions/runs/53079381862)通过静态分析、928 项 Flutter 测试、浏览器和 Android 设备回归。[附件解析测试](https://github.com/farfarfun-read/funread-app-engine/actions/runs/53078549338)覆盖 RSS、Media RSS 和 Atom。网页仅在订阅源启用且允许 JavaScript 时运行脚本。正文中的脚本不会执行。设置了资源过滤的源仍限制直连播放。回放未覆盖需要登录、DRM 或特定解码器的站点。
 
 ### 线上视频源抽测（2027-01-01）
 
-在「订阅 → 更多选项 → 网络导入」粘贴[三条视频订阅的 JSON 地址](https://raw.githubusercontent.com/farfarfun-read/funread-app-flutter/7226274d0a45d788f35deacbdcdaa77e21694b14/docs/rss-video.json)。导入后选择「视频实测」分组。样例来自 [FunRead 公开订阅快照](https://farfarfun-read.github.io/funread-cache/dist/rss/all/index.html)，使用迁移分支的播放器修复。v.0.0.5 仍会关闭网页脚本。
+在「订阅 → 更多选项 → 网络导入」粘贴[三条视频订阅的 JSON 地址](https://raw.githubusercontent.com/farfarfun-read/funread-reader/7226274d0a45d788f35deacbdcdaa77e21694b14/docs/rss-video.json)。导入后选择「视频实测」分组。样例来自 [FunRead 公开订阅快照](https://farfarfun-read.github.io/funread-cache/dist/rss/all/index.html)，使用迁移分支的播放器修复。v.0.0.5 仍会关闭网页脚本。
 
 | 来源 | 规则与实测 |
 | --- | --- |
@@ -22,13 +22,13 @@
 | 央视网 | 从移动首页进入新闻视频详情，播放器时间正常推进。 |
 | 哔哩哔哩 | 排行和最新列表接口返回 HTTP 412。移动首页可进入视频详情并播放，复测时出现验证码，仍受站点限制。 |
 
-[迁移提交 e3678ef2](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/53087037978) 修复了直接指向数组的 JSONPath 列表规则。静态分析、930 项 Flutter 测试、Android 回放和浏览器检查通过。虎牙导入测试使用本地响应，检查空房间名、播放地址和第二页请求。
+[迁移提交 e3678ef2](https://github.com/farfarfun-read/funread-reader/actions/runs/53087037978) 修复了直接指向数组的 JSONPath 列表规则。静态分析、930 项 Flutter 测试、Android 回放和浏览器检查通过。虎牙导入测试使用本地响应，检查空房间名、播放地址和第二页请求。
 
 网页抽测使用 Chromium，分别检查视频元素的就绪状态、画面宽度和播放时间。每站抽查一个可播放的页面，未在 Android 上逐个验证公网直播间。上面的 Android 回放使用本地测试视频。
 
 ## v.0.0.5 大字号回放
 
-[Flutter 2766008f 与原版 v1.3.1](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52862413049/job/163652376553) 对照日间、夜间、1.3 倍字号和 412 × 892 宽屏下的书架、发现、订阅和我的。下图使用 320 × 640 屏幕和 1.3 倍字号。书源管理等设置的标题与说明均完整可见，开关、文字和图标边缘仍有差异。
+[Flutter 2766008f 与原版 v1.3.1](https://github.com/farfarfun-read/funread-reader/actions/runs/52862413049/job/163652376553) 对照日间、夜间、1.3 倍字号和 412 × 892 宽屏下的书架、发现、订阅和我的。下图使用 320 × 640 屏幕和 1.3 倍字号。书源管理等设置的标题与说明均完整可见，开关、文字和图标边缘仍有差异。
 
 | 原版 v1.3.1 | Flutter v.0.0.5 |
 | --- | --- |
@@ -55,7 +55,7 @@
 
 ## 夜间、系统大字体与宽屏
 
-[简体中文显示回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52500794567) 在同一台模拟器上分别设置系统夜间模式、字体缩放和屏幕宽度，重启两版应用后逐一打开四个首页。各组分别改变一个条件，未组合测试。宽屏下两版都能完整显示「FunRead 源中心」，小屏下截断位置有差异。大字体下「我的」行距仍有偏差，夜间模式的图标和开关也有差异。
+[简体中文显示回放](https://github.com/farfarfun-read/funread-reader/actions/runs/52500794567) 在同一台模拟器上分别设置系统夜间模式、字体缩放和屏幕宽度，重启两版应用后逐一打开四个首页。各组分别改变一个条件，未组合测试。宽屏下两版都能完整显示「FunRead 源中心」，小屏下截断位置有差异。大字体下「我的」行距仍有偏差，夜间模式的图标和开关也有差异。
 
 ### 夜间 · 320 × 640
 
@@ -172,7 +172,7 @@
 
 另见[双版长按查词、Flutter 系统朗读和 WebDAV 回放](reading/README.md)，包括词典覆盖导入、自动查询、切换标签、跨页朗读和接受云端进度后的续读。
 
-[设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52545019707) 使用 Flutter [3128c707](https://github.com/farfarfun-read/funread-app-flutter/commit/3128c707) 和原版 v1.3.1。模拟器将同一个「书籍.txt」文件交给两版应用。旧版选择 Documents 保存副本，Flutter 确认导入。对照范围为首次点击区域引导、正文、菜单帮助、阅读菜单、设置编码、TXT 目录规则、目录和目录菜单。
+[设备回放](https://github.com/farfarfun-read/funread-reader/actions/runs/52545019707) 使用 Flutter [3128c707](https://github.com/farfarfun-read/funread-reader/commit/3128c707) 和原版 v1.3.1。模拟器将同一个「书籍.txt」文件交给两版应用。旧版选择 Documents 保存副本，Flutter 确认导入。对照范围为首次点击区域引导、正文、菜单帮助、阅读菜单、设置编码、TXT 目录规则、目录和目录菜单。
 
 | 原版 v1.3.1 | Flutter 开发版 |
 | --- | --- |
@@ -195,7 +195,7 @@ Flutter 回放还从目录菜单进入 TXT 目录规则，[选择「目录」](c
 
 目录菜单参考原版 [book_toc.xml](https://github.com/farfarfun-read/funread-android/blob/2c7cffd/app/src/main/res/menu/book_toc.xml) 和 [TocActivity.kt](https://github.com/farfarfun-read/funread-android/blob/2c7cffd/app/src/main/java/com/farfarfun/funread/ui/book/toc/TocActivity.kt)。文字阅读页可切换「使用替换」「加载字数」，详情页与阅读页共享这两项设置。单书和全部书签均可保存或分享 JSON 与 Markdown。
 
-[反转目录回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52545019707)使用 Flutter `3128c707`。在同一个 TXT 中先反转再恢复，选择目录规则并重新分章，再反转目录、退出、重开，点第一行。检查 SQLite 中的章节顺序、书籍配置及进度，确认首章变为「第三章 归来」。
+[反转目录回放](https://github.com/farfarfun-read/funread-reader/actions/runs/52545019707)使用 Flutter `3128c707`。在同一个 TXT 中先反转再恢复，选择目录规则并重新分章，再反转目录、退出、重开，点第一行。检查 SQLite 中的章节顺序、书籍配置及进度，确认首章变为「第三章 归来」。
 
 | 原版反转目录 | Flutter 反转目录 | Flutter 重开后点第一行 |
 | --- | --- | --- |
@@ -257,7 +257,7 @@ Flutter 回放还从目录菜单进入 TXT 目录规则，[选择「目录」](c
 
 ### 阅读操作和正文编辑
 
-[原版与 Flutter 开发版回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52545019707)使用 `3128c707`。在同一份 TXT 上核对本书翻页动画的六个选项、模拟追读开关、日期和两项章节输入，再进入编辑内容，检查「重置」和「拷贝所有」并返回。两版在 320dp 宽度下都把起始章节和日更章数放在一行，日期和控件位置仍有偏差。编辑器应用了原版的工具栏颜色和保存图标。两版都可从编辑菜单重置为原文。开发版重置后保留编辑页面，返回后仍能操作阅读菜单。正文缩进和换行仍有差异。[新版菜单回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52480146144)使用 `2ba8e412`。两版 TXT 菜单 12 项顺序一致，图片样式选择器显示 DEFAULT、FULL、TEXT、SINGLE。两版长菜单均贴右对齐并可上下滑动，勾选框和阴影仍有差异。
+[原版与 Flutter 开发版回放](https://github.com/farfarfun-read/funread-reader/actions/runs/52545019707)使用 `3128c707`。在同一份 TXT 上核对本书翻页动画的六个选项、模拟追读开关、日期和两项章节输入，再进入编辑内容，检查「重置」和「拷贝所有」并返回。两版在 320dp 宽度下都把起始章节和日更章数放在一行，日期和控件位置仍有偏差。编辑器应用了原版的工具栏颜色和保存图标。两版都可从编辑菜单重置为原文。开发版重置后保留编辑页面，返回后仍能操作阅读菜单。正文缩进和换行仍有差异。[新版菜单回放](https://github.com/farfarfun-read/funread-reader/actions/runs/52480146144)使用 `2ba8e412`。两版 TXT 菜单 12 项顺序一致，图片样式选择器显示 DEFAULT、FULL、TEXT、SINGLE。两版长菜单均贴右对齐并可上下滑动，勾选框和阴影仍有差异。
 
 | 动作 | 原版 v1.3.1 | Flutter |
 | --- | --- | --- |
@@ -271,7 +271,7 @@ Flutter 回放还从目录菜单进入 TXT 目录规则，[选择「目录」](c
 
 ### EPUB 注音和插图
 
-[Flutter 中文设备回放](https://github.com/farfarfun-read/funread-app-flutter/actions/runs/52545019707)使用 `3128c707`。通过系统分享导入同一个 EPUB，逐项去掉注音和标题，再切换行内和单图。核对 SQLite 中本书的 `delTag=6`、`imageStyle=SINGLE`、`pageAnim=0` 和空的正文编辑记录。蓝色方块是测试插图。下列四图均为新版，未对原版 EPUB 作逐像素验收。图片前的末行保留自然字距，去掉注音后仍完整显示「山路」。
+[Flutter 中文设备回放](https://github.com/farfarfun-read/funread-reader/actions/runs/52545019707)使用 `3128c707`。通过系统分享导入同一个 EPUB，逐项去掉注音和标题，再切换行内和单图。核对 SQLite 中本书的 `delTag=6`、`imageStyle=SINGLE`、`pageAnim=0` 和空的正文编辑记录。蓝色方块是测试插图。下列四图均为新版，未对原版 EPUB 作逐像素验收。图片前的末行保留自然字距，去掉注音后仍完整显示「山路」。
 
 | 初始正文 | 去掉注音和标题 | 行内插图 | 单图居中 |
 | --- | --- | --- | --- |
