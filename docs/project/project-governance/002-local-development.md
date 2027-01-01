@@ -38,23 +38,23 @@ git submodule update --init --recursive
 
 每个子模块都是独立的 Git 仓库。先在子仓库提交并推送代码，再到 `funread-dev` 根目录提交对应的子模块指针。父仓库只记录各仓的提交号。
 
-离线阅读器使用三个同级目录 `apps/funread-app-flutter`、`apps/funread-app-api` 和 `apps/funread-app-core`。检查版本与更新顺序见[离线阅读器](../../../README.md#离线阅读器)。这三个仓库独立运行 GitHub Actions。
+离线阅读器使用三个同级目录 `apps/funread-reader`、`apps/funread-app-engine` 和 `apps/funread-app-core`。检查版本与更新顺序见[离线阅读器](../../../README.md#离线阅读器)。这三个仓库独立运行 GitHub Actions。
 
-## 2. `funread`(核心库 + CLI 管线)与 `funread-api`(后端服务)
+## 2. `funread`(核心库 + CLI 管线)与 `funread-server`(后端服务)
 
 ### 2.1 Python 环境
 
 这个项目用 `uv` 管理依赖。`fundrive`、`funsecret`、`funworker` 默认从包索引安装,不依赖工作区之外的本地仓库:
 
 ```bash
-cd apps/funread
+cd apps/funread-core
 uv sync --extra dev
 ```
 
-`funread-api` 是独立仓库,依赖 `funread`(通过 `[tool.uv.sources]` 指到 `../funread`,本地联调时自动用 editable 安装):
+`funread-server` 是独立仓库,依赖 `funread`(通过 `[tool.uv.sources]` 指到 `../funread-core`,本地联调时自动用 editable 安装):
 
 ```bash
-cd apps/funread-api
+cd apps/funread-server
 uv sync --extra dev
 ```
 
@@ -65,7 +65,7 @@ uv sync --extra dev
 这是当初实现这套数据层时实际跑通过的一遍验证步骤,新 agent 接手时可以照抄一遍,确认环境没坏:
 
 ```bash
-cd apps/funread
+cd apps/funread-core
 rm -f /tmp/funread-smoketest.db*
 # 下面每段都自己 set_overrides:没有环境变量能跨进程传库地址了,共享根配置是机器级
 # 的(第 0 节),而这一遍 checklist 要用自己的临时库,不该去改机器配置。
@@ -94,10 +94,10 @@ init_source_db()
 upsert_source_list_record(url='https://example.com/a.json', source_type='rss', source_count=3)
 "
 
-# 4. 起 API(在 funread-api 自己的 venv 里,需要先 `cd ../funread-api && uv sync --extra dev`),curl 验证
+# 4. 起 API(在 funread-server 自己的 venv 里,需要先 `cd ../funread-server && uv sync --extra dev`),curl 验证
 #    API 是独立进程,拿不到上面的 override —— 要让它用同一个库,得给它一份 config:
 printf '[database]\nurl = "%s"\n' "${DB}" > /tmp/funread-smoketest.toml
-(cd ../funread-api && .venv/bin/funread-api server run --config /tmp/funread-smoketest.toml --port 18811) &
+(cd ../funread-server && .venv/bin/funread-server server run --config /tmp/funread-smoketest.toml --port 18811) &
 sleep 2
 curl -s localhost:18811/healthz                       # {"status":"ok"}
 curl -s "localhost:18811/api/v1/sources?limit=10"      # 应该能看到刚才写的那条记录
@@ -108,12 +108,12 @@ kill %1
 from funread.base import config
 config.set_overrides(database_url='${DB}')
 from funread.legado.manage.download.core.db_backup import backup_sqlite_database
-print(backup_sqlite_database(dest_dir='/tmp/funread-dat-test/hubs/db/bak'))
+print(backup_sqlite_database(dest_dir='/tmp/funread-pipeline-test/hubs/db/bak'))
 "
-sqlite3 /tmp/funread-dat-test/hubs/db/bak/*.db ".tables"   # 应该看到三张表
+sqlite3 /tmp/funread-pipeline-test/hubs/db/bak/*.db ".tables"   # 应该看到三张表
 
 # 清理
-rm -rf /tmp/funread-smoketest.db* /tmp/funread-smoketest.toml /tmp/funread-dat-test /tmp/funread-test
+rm -rf /tmp/funread-smoketest.db* /tmp/funread-smoketest.toml /tmp/funread-pipeline-test /tmp/funread-test
 ```
 
 ### 2.3 日常开发怎么起服务
@@ -121,17 +121,17 @@ rm -rf /tmp/funread-smoketest.db* /tmp/funread-smoketest.toml /tmp/funread-dat-t
 库地址来自第 0 节那份共享根配置(或者 `--config` 指的那份),这里不用再做什么:
 
 ```bash
-cd apps/funread-api
-uv run funread-api server run            # 前台;后台起用 server start
+cd apps/funread-server
+uv run funread-server server run            # 前台;后台起用 server start
 # 想临时换库/换端口:--config /path/to/dev.toml --port 18812
 ```
 
-`server run` 解析到的 config 同目录下会放 PID 和日志(`funread-api.{pid,log}`),`server status` 会把实际解析到的路径打出来。
+`server run` 解析到的 config 同目录下会放 PID 和日志(`funread-server.{pid,log}`),`server status` 会把实际解析到的路径打出来。
 
 ### 2.4 跑真实采集管线(会访问外网)
 
 ```bash
-cd apps/funread
+cd apps/funread-core
 .venv/bin/python -c "
 from funread.base import config
 config.set_overrides(database_url='sqlite:////tmp/funread-dev.db')
@@ -145,16 +145,16 @@ GenerateSourceTask().run_rss(download=True, sync=True)
 ### 2.5 跑测试
 
 ```bash
-cd apps/funread
+cd apps/funread-core
 .venv/bin/python -m pytest tests/ -v
 ```
 
 测试已覆盖 `storage.py`、`base/config.py`、`api/` 和 `core/db_backup.py`;数据库用例都使用 `tmp_path` 下的临时 SQLite,不会接触生产库。隔离由 `conftest.py` 里的 autouse fixture 用 `config.set_overrides(...)` 做,不靠调用方记得设什么 —— 外面设环境变量已经没有任何作用了。第 0 节那份共享根配置是额外一道闸:`HOME` 被夹具换掉的用例读不到它,没换掉的也只会读到本地 sqlite。
 
-## 3. `funread-web`(前端)
+## 3. `funread-admin`(前端)
 
 ```bash
-cd apps/funread-web
+cd apps/funread-admin
 pnpm install
 ```
 
@@ -178,7 +178,7 @@ pnpm install
 ```bash
 # 如果 API 没跑在默认的 18811 端口,用 .env.local 覆盖代理目标(这个文件在 .gitignore 里)
 # 这是 vite 自己的构建期变量(`vite.config.ts` 里读),**不是** funread 的运行期配置 ——
-# 它只影响 dev server 的代理目标;生产服务端(`funread-web server run`)看的是
+# 它只影响 dev server 的代理目标;生产服务端(`funread-admin server run`)看的是
 # `--backend` / config.toml 的 `[server] backend`。
 echo "FUNREAD_API_BASE_URL=http://127.0.0.1:18812" > .env.local
 
@@ -194,7 +194,7 @@ pnpm build
 pnpm preview
 ```
 
-API 默认只监听 `127.0.0.1`(`--host`/`--port`,或 config.toml 的 `[server] host/port`);`funread-web` 的生产服务端默认监听 `0.0.0.0:8811`,vite dev server 则只听本机。
+API 默认只监听 `127.0.0.1`(`--host`/`--port`,或 config.toml 的 `[server] host/port`);`funread-admin` 的生产服务端默认监听 `0.0.0.0:8811`,vite dev server 则只听本机。
 
 要从手机访问阅读端,API 得换成 `0.0.0.0`,**同时必须**配管理端口令:口令没配时所有接口都是无鉴权开放的(启动日志里会 WARN),其中 `POST /api/v1/sources` 会让服务端去拉任意 URL。两项都写进 config.toml:
 
@@ -211,12 +211,12 @@ reader_public = true
 
 session cookie 是 `secure=False`(局域网走纯 http,带 Secure 的 cookie 根本发不回来),所以这套鉴权只适用于局域网,不要直接暴露到公网。
 
-## 4. `funread-dat`(数据/备份仓库)
+## 4. `funread-pipeline`(数据/备份仓库)
 
-这个仓库没有安装包,`scripts/` 下都是直接调 `funread` 库函数的小脚本,风格是顶层直接执行(不包 `if __name__ == "__main__"`),运行方式统一是 `python scripts/xxx.py`(这几个脚本 import 的是 `funread`,所以要在装好 `funread` 的 Python 环境里跑,比如 `apps/funread/.venv/bin/python`):
+这个仓库没有安装包,`scripts/` 下都是直接调 `funread` 库函数的小脚本,风格是顶层直接执行(不包 `if __name__ == "__main__"`),运行方式统一是 `python scripts/xxx.py`(这几个脚本 import 的是 `funread`,所以要在装好 `funread` 的 Python 环境里跑,比如 `apps/funread-core/.venv/bin/python`):
 
 ```bash
-cd apps/funread-dat
+cd apps/funread-pipeline
 
 # 把某个数据库地址写进 funsecret(通常只在换生产库地址时用一次,谨慎操作)
 # 地址从命令行取,不读环境变量;日常配库地址请直接写 config.toml 的 [database] url
@@ -243,7 +243,7 @@ cd apps/funread-dat
 | 现象 | 原因 | 处理 |
 |---|---|---|
 | `pnpm install` 报 `ERR_PNPM_IGNORED_BUILDS` | pnpm 默认不跑依赖的 postinstall | `pnpm approve-builds esbuild` |
-| 前端页面“加载失败” | `pnpm dev` 下是 `FUNREAD_API_BASE_URL`(vite 的构建期变量)没指对、或者 API 没起;跑 `funread-web server run` 时是 `--backend` / `[server] backend` 没指对 | 检查 `.env.local` 或 config.toml,确认 `curl localhost:18811/healthz` 能通 |
+| 前端页面“加载失败” | `pnpm dev` 下是 `FUNREAD_API_BASE_URL`(vite 的构建期变量)没指对、或者 API 没起;跑 `funread-admin server run` 时是 `--backend` / `[server] backend` 没指对 | 检查 `.env.local` 或 config.toml,确认 `curl localhost:18811/healthz` 能通 |
 | 疑似"数据没落库"/`sync=True` 之后查不到数据 | 库地址没挡住,connect 到了 funsecret 里的生产 PostgreSQL(权限或网络问题导致静默失败,或者数据其实进了生产库) | 先 `resolve_database_url()` 打印一下实际连的是哪个库 |
 | 怀疑不小心写了生产库 | 同上 | 立刻看 `~/.farfarfun/funread/config.toml` 的 `[database] url`(**设环境变量是没用的**,1.1.116 起不读);如果确认误写了生产库,不要自己尝试回滚数据,找人确认影响范围 |
 | 启动时打 `warning: 环境变量 FUNREAD_... 已不再被读取` | 机器上还留着旧的 export(shell profile / systemd 单元) | 按警告里说的键名写进 config.toml,再把 export 删掉 |

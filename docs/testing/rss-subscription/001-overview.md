@@ -22,4 +22,4 @@
 | 标准 feed | `tests/engine/test_feed_parser.py` | 27 |
 | 两张表 | `tests/reader/test_rss_storage.py` | 28 |
 | 服务层 | `tests/reader/test_rss_service.py` | 30 |
-| API | `funread-api/tests/test_rss_api.py` | 39 |
+| API | `funread-server/tests/test_rss_api.py` | 39 |

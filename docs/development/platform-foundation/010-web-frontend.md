@@ -1,10 +1,10 @@
-# 前端(`funread-web/`)
+# 前端(`funread-admin/`)
 
 
 从空仓库(只有一个 README)搭的最小 Vite + Vue3 + TS 单页:
 
 ```
-funread-web/
+funread-admin/
 ├── package.json        # Vue、Naive UI、Ionicons 与 Vite 工具链
 ├── index.html
 ├── src/
