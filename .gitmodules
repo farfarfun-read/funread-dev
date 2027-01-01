@@ -22,6 +22,6 @@
 [submodule "apps/funread-app-engine"]
 	path = apps/funread-app-engine
 	url = https://github.com/farfarfun-read/funread-app-engine.git
-[submodule "apps/funread-app-flutter"]
-	path = apps/funread-app-flutter
-	url = https://github.com/farfarfun-read/funread-app-flutter.git
+[submodule "apps/funread-reader"]
+	path = apps/funread-reader
+	url = https://github.com/farfarfun-read/funread-reader.git
