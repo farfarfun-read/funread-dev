@@ -2,6 +2,54 @@
 
 [GitHub Actions 设备回放](https://github.com/farfarfun-read/funread-reader/actions/runs/52500128450) 在同一台 Android 15 模拟器上安装原版 v1.3.1 和 Flutter 开发版 [351ad34f](https://github.com/farfarfun-read/funread-reader/commit/351ad34f)。系统语言为简体中文，屏幕为 320 × 640，密度为 mdpi。下图为两版首次安装后的日间界面，保留原始截图，系统时间和网络图标随拍摄时刻变化。
 
+## 订阅详情视频
+
+### Flutter 专用视频源
+
+在「订阅 → 更多选项 → 网络导入」粘贴[公开短片源地址](https://raw.githubusercontent.com/farfarfun-read/funread-reader/master/docs/video-source.json)。选择「视频实测 → 趣读 · 公开短片」，点「花开」或「Sintel 预告片」进入详情。示例使用 MDN 和 W3C 提供的 MP4 链接。
+
+也可从「新建视频源」录入。按[示例列表](https://github.com/farfarfun-read/funread-reader/blob/master/docs/video-catalog.json)填写列表规则 `$.items`、名称 `$.title`、链接 `$.url` 和可选简介 `$.description`。如果链接已经是播放地址，「播放」里的规则留空。如果还需访问详情页，填 `video@src`、`source@src` 或相应 JSON 路径。编辑器保存时会自动加上 `@video:`，普通订阅源无需修改。
+
+详情页提供暂停、拖动、全屏、收藏和分享。允许缓存的公开文件完整接收后显示「已缓存」，点旁边的删除按钮即可清除。缓存最多保留 24 小时，总量限制为 512 MiB。列表和详情页仍可能需要联网，地址变化时会重新请求视频。HLS、DASH 仅在线播放。播放器不携带来源的登录 Cookie 或授权头。
+
+### Android 设备回放
+
+[开发分支 f192013e 的 Android 回放](https://github.com/farfarfun-read/funread-reader/actions/runs/53163844648/job/164631927183)在模拟器上导入本地 HTTP 订阅「短片精选」。列表给出标题、简介和详情页链接，播放规则 `video@src` 从详情提取相对地址。连续打开两次「测试短片」，服务器收到两次详情请求，只有一次视频请求。删除后界面恢复自动缓存提示。
+
+| 首次播放 | 缓存重播 |
+| --- | --- |
+| ![视频详情与简介](video-detail.png) | ![直接读取缓存](video-replay.png) |
+
+普通订阅「内网书单」从正文点「播放视频」后依次显示红、绿两帧。进入全屏后按一次返回键回到详情，再按一次回到正文。点「打开嵌入页面」，由网页脚本设置标题「脚本播放器就绪」。再次返回后可以收藏文章。
+
+| 起始画面 | 后续画面 | 嵌入页 |
+| --- | --- | --- |
+| ![红色画面](rss-video-red.png) | ![绿色画面](rss-video-green.png) | ![网页脚本更新标题](rss-script-player.png) |
+
+[静态分析和 935 项 Flutter 测试](https://github.com/farfarfun-read/funread-reader/actions/runs/53163845131/job/164630267561)、[Android 设备回归和浏览器对照](https://github.com/farfarfun-read/funread-reader/actions/runs/53163845131)均通过。[附件解析测试](https://github.com/farfarfun-read/funread-app-engine/actions/runs/53078549338)覆盖 RSS、Media RSS 和 Atom。网页仅在订阅源启用且允许 JavaScript 时运行脚本。正文中的脚本不会执行。设置了资源过滤的源仍限制直连播放。回放使用本地合成 WebM，未覆盖需要登录、DRM 或特定解码器的站点。
+
+### 线上视频源抽测（2027-01-01）
+
+在「订阅 → 更多选项 → 网络导入」粘贴[三条视频订阅的 JSON 地址](https://raw.githubusercontent.com/farfarfun-read/funread-reader/7226274d0a45d788f35deacbdcdaa77e21694b14/docs/rss-video.json)。导入后选择「视频实测」分组。样例来自 [FunRead 公开订阅快照](https://farfarfun-read.github.io/funread-cache/dist/rss/all/index.html)，使用迁移分支的播放器修复。v.0.0.5 仍会关闭网页脚本。
+
+| 来源 | 规则与实测 |
+| --- | --- |
+| 虎牙直播 | 旧规则读 roomName，10 个分类首页共 589 行中只有 296 行有房间名。改读 introduction 后 589 行均有标题和房间号，抽查英雄联盟第 2 页另有 120 行。点击列表项直接打开 HTTPS 播放器。 |
+| 央视网 | 从移动首页进入新闻视频详情，播放器时间正常推进。 |
+| 哔哩哔哩 | 排行和最新列表接口返回 HTTP 412。移动首页可进入视频详情并播放，复测时出现验证码，仍受站点限制。 |
+
+[迁移提交 e3678ef2](https://github.com/farfarfun-read/funread-reader/actions/runs/53087037978) 修复了直接指向数组的 JSONPath 列表规则。静态分析、930 项 Flutter 测试、Android 回放和浏览器检查通过。虎牙导入测试使用本地响应，检查空房间名、播放地址和第二页请求。
+
+网页抽测使用 Chromium，分别检查视频元素的就绪状态、画面宽度和播放时间。每站抽查一个可播放的页面，未在 Android 上逐个验证公网直播间。上面的 Android 回放使用本地测试视频。
+
+## v.0.0.5 大字号回放
+
+[Flutter 2766008f 与原版 v1.3.1](https://github.com/farfarfun-read/funread-reader/actions/runs/52862413049/job/163652376553) 对照日间、夜间、1.3 倍字号和 412 × 892 宽屏下的书架、发现、订阅和我的。下图使用 320 × 640 屏幕和 1.3 倍字号。书源管理等设置的标题与说明均完整可见，开关、文字和图标边缘仍有差异。
+
+| 原版 v1.3.1 | Flutter v.0.0.5 |
+| --- | --- |
+| ![原版大字号我的](original-large-my-005.png) | ![Flutter 大字号我的](flutter-large-my-005.png) |
+
 ## 首次启动
 
 | 原版 v1.3.1 | Flutter 开发版 |
@@ -72,7 +120,7 @@
 
 ## 书架和搜索
 
-[查看书源搜索回放](search/README.md)，包括中文书名、搜索范围、点击搜索和打开详情。另有[内网书源的界面对照](books/README.md)，覆盖导入、搜索、详情、分组、目录、试读、退出提示和整书换源、长按来源和单章替换。
+[查看书源搜索回放](search/README.md)，包括中文书名、搜索范围、点击搜索和打开详情。另有[内网书源的界面对照](books/README.md)，覆盖导入、搜索、详情、分组、目录、试读、退出提示和整书换源、长按来源、单章替换和夜间旧缓存缩进。
 
 | 原版 v1.3.1 | Flutter 开发版 |
 | --- | --- |
@@ -137,6 +185,8 @@
 在 Flutter 开发版中查看 [TXT 目录规则导入预览](preview-txt_toc_rule.png) 和 [字典规则导入预览](preview-dict_rule.png)。
 
 ## 同一本中文 TXT 的阅读对照
+
+另见[双版长按查词、Flutter 系统朗读和 WebDAV 回放](reading/README.md)，包括词典覆盖导入、自动查询、切换标签、跨页朗读和接受云端进度后的续读。
 
 [设备回放](https://github.com/farfarfun-read/funread-reader/actions/runs/52545019707) 使用 Flutter [3128c707](https://github.com/farfarfun-read/funread-reader/commit/3128c707) 和原版 v1.3.1。模拟器将同一个「书籍.txt」文件交给两版应用。旧版选择 Documents 保存副本，Flutter 确认导入。对照范围为首次点击区域引导、正文、菜单帮助、阅读菜单、设置编码、TXT 目录规则、目录和目录菜单。
 

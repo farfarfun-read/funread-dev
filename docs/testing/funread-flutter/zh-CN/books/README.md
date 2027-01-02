@@ -73,3 +73,25 @@ Flutter 额外检查了「刷新之后章节」包含当前章。测试服务将
 ## 换源偏好与备份
 
 [Flutter c065bd59 验证](https://github.com/farfarfun-read/funread-reader/actions/runs/52536828872)包含 404 项测试和 55 项设备检查。设备上分别做了原版备份导入 Flutter、Flutter 导出原版 ZIP 后恢复到原版。设置测试核对了「校验作者」「加载字数」「加载详情页」「加载目录」、搜索范围和换源分组的往返。搜索选中单个分组会影响换源分组，换源分组不会改写搜索范围。单个书源的地址和按书名、作者记录的赞踩不随这些偏好迁移，恢复时保留本机的评分。
+
+## 在线正文和旧缓存中的空格
+
+[Flutter 7cab7ebc 设备回放](https://github.com/farfarfun-read/funread-reader/actions/runs/52716859202/job/163152587561)从测试书源刷新三段正文。每段开头有八个 `&amp;nbsp;`。随后把旧版会留下的八个 `&nbsp;` 写入模拟器的测试缓存，停用章节地址并重启应用。两次读取的无障碍正文均为每段缩进两个全角空格、段间一个空行，重开没有再次访问章节，库中旧缓存原文未变。本次两张图的像素差异仅在状态栏。测试未使用实际用户的书源或书库。
+
+| 刷新在线正文 | 离线重开旧缓存 |
+| --- | --- |
+| ![在线刷新后的三段正文](flutter-online-spaces.png) | ![断网重开旧缓存后的三段正文](flutter-legacy-spaces.png) |
+
+### 夜间第 2 页
+
+[Flutter 6b4a952d 回放](https://github.com/farfarfun-read/funread-reader/actions/runs/52778024637/job/163366601542)分别用 `&amp;nbsp;`、`&amp;amp;amp;nbsp;`、`&amp;amp;#xA0;` 连续八次作为段首。在线刷新后读到三段文字，每段缩进两个全角空格。停用章节地址后重启，旧缓存读出的文字和画面与刷新时一致，原文仍保存在数据库中。
+
+夜间用同样三段测试文字重复组成 36 段旧缓存。离线打开，按 Page Down 到第 2 页，三种写法都恢复为正常缩进，未重新请求章节。样本来自本机测试服务，未使用读者的书源响应或私人书库。
+
+![夜间离线翻至第二页](flutter-night-legacy-spaces.png)
+
+### Android 7.0 最低版本
+
+[同一提交 beab920d 的 x86_64 Release 检查](https://github.com/farfarfun-read/funread-reader/actions/runs/52856731512/job/163634944924)在 API 24 模拟器上导入测试书源，搜索「314」并试读。第一章开头含八个 `&amp;nbsp;`。入架后强停应用，清空测试站点的所有页面，再从书架打开。请求记录中第一章只出现一次，首次试读和重开的两张 320 × 640 截图像素相同。测试忽略无障碍文本中的自动换行，仍逐字核对两个全角空格和整句话。
+
+![Android 7 离线重开正文](flutter-api24-offline.png)

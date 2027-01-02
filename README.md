@@ -51,11 +51,27 @@ git submodule update --init -- apps/funread-app-core apps/funread-app-engine app
 
 三个子模块位于同一级。Flutter 的 `api.rev` 固定 API，API 的 `core.rev` 固定 Core。更新时按照 Core、API、Flutter 的顺序先推送发生变更的仓库，并在上层更新对应的完整提交号。等各仓检查和 Flutter 集成验证通过后，在这里一并提交三条子模块指针。阅读器的离线功能无需启动 `funread-server`。
 
-### v1.3.1 迁移进度（2026-12-29）
+### v1.3.1 迁移进度（2027-01-01）
 
-[FunRead Flutter v.0.0.3](https://github.com/farfarfun-read/funread-reader/releases/tag/v.0.0.3) 已发布，可覆盖安装 v.0.0.2，与原版共存。[多数 Android 手机下载 ARM64](https://github.com/farfarfun-read/funread-reader/releases/download/v.0.0.3/funread-arm64-v8a.apk)。发布提交 `ea566251` 通过 [GitHub Actions 验证与生产签名](https://github.com/farfarfun-read/funread-reader/actions/runs/52285189713)，包括 303 项 Flutter 测试、浏览器对照、中文设备回放与双包共存。原版与 Flutter 书库各自独立。
+主分支支持[原生视频详情和缓存](docs/testing/funread-flutter/zh-CN/README.md#订阅详情视频)。在「订阅 → 更多选项」选择「新建视频源」，或通过「网络导入」添加[公开短片示例](https://raw.githubusercontent.com/farfarfun-read/funread-reader/master/docs/video-source.json)。正文和 RSS、Atom 附件中的视频可点「播放视频」，嵌入网页仍可单独打开。v.0.0.5 尚未包含这些改动。
 
-本版修复「订阅 → FunRead 源中心 → 精选书源 → 汇总导入页 → FunRead 导入」，确认预览后可选「仅新增」。[中文回放](https://github.com/farfarfun-read/funread-reader/actions/runs/52275760303) 验证 265 条书源入库和重启后筛选。主题设置、其它设置、TXT 目录规则、替换净化和字典规则已有独立入口。[Rust API `242e2af`](https://github.com/farfarfun-read/funread-app-engine/actions/runs/52271901325) 通过 291 项测试，首次初始化规则空表时写入原版 26 条 TXT 目录规则，默认启用 12 条。
+### v.0.0.5 验证记录
+
+[FunRead Flutter v.0.0.5](https://github.com/farfarfun-read/funread-reader/releases/tag/v.0.0.5) 已发布。[多数 Android 手机下载 ARM64](https://github.com/farfarfun-read/funread-reader/releases/download/v.0.0.5/funread-arm64-v8a.apk)。建议先备份书库。可直接覆盖安装 Flutter v.0.0.4，与原版趣读共存，书库各自独立。
+
+本版调整了书架、底部导航和设置列表的大字号显示，见[原版与 Flutter 对照](docs/testing/funread-flutter/zh-CN/README.md#v005-大字号回放)。在书内打开「朗读设置 → 朗读引擎」，若设备提供音色，可长按「系统默认」选择本次阅读使用的音色。[朗读引擎回放](docs/testing/funread-flutter/zh-CN/reading/README.md#v005-朗读引擎)与组件测试覆盖表单取消和临时音色选择。
+
+[发布提交 `2766008f`](https://github.com/farfarfun-read/funread-reader/actions/runs/52862340872) 通过静态分析、920 项 Flutter 测试、浏览器和 Android 15 中文设备检查。[显示回放](https://github.com/farfarfun-read/funread-reader/actions/runs/52862413049)另对照夜间、1.3 倍字号和宽屏。三份 APK 的签名与 v.0.0.4 相同，版本号均已递增，下载后的 SHA-256 与发布页一致。
+
+### v.0.0.4 验证记录
+
+[v.0.0.4](https://github.com/farfarfun-read/funread-reader/releases/tag/v.0.0.4) 修复了在线正文和旧缓存中连续显示 `&nbsp;` 的问题。退出阅读页再打开即可，无需清空缓存。[在线正文回放](docs/testing/funread-flutter/zh-CN/books/README.md#在线正文和旧缓存中的空格)覆盖多层转义、夜间第 2 页及 Android 7.0 离线重开。另修复接受时间稍快的 WebDAV 云端进度后继续翻页的保存问题，见[进度回放](docs/testing/funread-flutter/zh-CN/reading/README.md#webdav-进度与重开)。部分界面和书源行为与原版仍有差异。
+
+[发布提交 `beab920d`](https://github.com/farfarfun-read/funread-reader/actions/runs/52856727310) 通过静态分析、920 项 Flutter 测试、浏览器对照和 Android 15 中文设备回放。另有 [Android 7.0 x86_64 复验](https://github.com/farfarfun-read/funread-reader/actions/runs/52856731512)和 [Rust API `453c1d8` 验证](https://github.com/farfarfun-read/funread-app-engine/actions/runs/52776912886)。三份 APK 均使用原 Flutter 生产签名，已下载核对 SHA-256 和对应架构的版本号。
+
+### v.0.0.3 与后续开发记录（2026-12-29）
+
+[Flutter v.0.0.3 源码](https://github.com/farfarfun-read/funread-reader/tree/v.0.0.3) 对应提交 `ea566251`，通过 [303 项测试和发布验证](https://github.com/farfarfun-read/funread-reader/actions/runs/52285189713)。该版修复「订阅 → FunRead 源中心 → 精选书源 → 汇总导入页 → FunRead 导入」，确认预览后可选「仅新增」。[中文回放](https://github.com/farfarfun-read/funread-reader/actions/runs/52275760303) 验证 265 条书源入库和重启后筛选。主题设置、其它设置、TXT 目录规则、替换净化和字典规则已有独立入口。[Rust API `242e2af`](https://github.com/farfarfun-read/funread-app-engine/actions/runs/52271901325) 通过 291 项测试，首次初始化规则空表时写入原版 26 条 TXT 目录规则，默认启用 12 条。
 
 **开发版新增，未包含在 v.0.0.3 中**
 
