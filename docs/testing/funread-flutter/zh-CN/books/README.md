@@ -1,6 +1,6 @@
 # 从内网书源搜索到试读、入架和换源
 
-[中文图册](../README.md) · [中文设备回放](https://github.com/farfarfun-read/funread-reader/actions/runs/52535910825/job/162543262330) · [综合验证](https://github.com/farfarfun-read/funread-reader/actions/runs/52535910825) · [Flutter 版本](https://github.com/farfarfun-read/funread-reader/commit/f9e9d0c2)
+[中文图册](../README.md) · [中文设备回放](https://github.com/farfarfun-read/funreader/actions/runs/52535910825/job/162543262330) · [综合验证](https://github.com/farfarfun-read/funreader/actions/runs/52535910825) · [Flutter 版本](https://github.com/farfarfun-read/funreader/commit/f9e9d0c2)
 
 本轮换源回放、组件测试、Android 构建及浏览器对照均通过。组件测试还核对整书编辑只重搜已修改的来源、单章编辑返回后重搜全部候选、评分后立即重排、删除当前源时查找同类型候选及失败后继续手选。
 
@@ -54,7 +54,7 @@ Flutter 额外模拟正文返回 HTTP 404，脚本读取到「书源请求失败
 
 ## 网络书阅读菜单
 
-[同一台中文设备回放](https://github.com/farfarfun-read/funread-reader/actions/runs/52535910825/job/162543262330)使用 Flutter `f9e9d0c2`。对照旧版 `book_read_refresh.xml`、`book_read_change_source.xml` 和 `ReadBookViewModel.kt`。两版均长按刷新，查看离线缓存区间，再长按换源。两版的长按菜单均靠右，使用原版图标，阴影仍有差异。两版均有章节名、网址和来源按钮，新版网址隐藏请求选项、查询参数和片段。两版来源菜单均在工具栏下方展开。新版还检查了单章换源后点书名，进入详情再点「阅读」，仍然打开第一章的替换正文。
+[同一台中文设备回放](https://github.com/farfarfun-read/funreader/actions/runs/52535910825/job/162543262330)使用 Flutter `f9e9d0c2`。对照旧版 `book_read_refresh.xml`、`book_read_change_source.xml` 和 `ReadBookViewModel.kt`。两版均长按刷新，查看离线缓存区间，再长按换源。两版的长按菜单均靠右，使用原版图标，阴影仍有差异。两版均有章节名、网址和来源按钮，新版网址隐藏请求选项、查询参数和片段。两版来源菜单均在工具栏下方展开。新版还检查了单章换源后点书名，进入详情再点「阅读」，仍然打开第一章的替换正文。
 
 | 操作 | v1.3.1 | Flutter |
 | --- | --- | --- |
@@ -65,18 +65,18 @@ Flutter 额外模拟正文返回 HTTP 404，脚本读取到「书源请求失败
 | 离线缓存 | ![原版缓存](original-reader-cache-range.png) | ![新版缓存](flutter-reader-cache-range.png) |
 | 长按换源 | ![原版换源](original-reader-change-source.png) | ![新版换源](flutter-reader-change-source.png) |
 
-Flutter 额外检查了「刷新之后章节」包含当前章。测试服务将第一章改成「雨停后，渡船又捎来一封信。」后，[刷新后的页面](flutter-reader-refreshed.png)显示新正文。切换图片样式后可查看[网络插图](flutter-reader-network-image.png)。替换单章后再查看 SQLite，缓存中仍是刷新后的文字，手动替换在独立的编辑记录中。书源和进度没有改变。[API 验证](https://github.com/farfarfun-read/funread-app-engine/actions/runs/52480461737)覆盖了来源已变更时事务回滚和保留编辑记录。
+Flutter 额外检查了「刷新之后章节」包含当前章。测试服务将第一章改成「雨停后，渡船又捎来一封信。」后，[刷新后的页面](flutter-reader-refreshed.png)显示新正文。切换图片样式后可查看[网络插图](flutter-reader-network-image.png)。替换单章后再查看 SQLite，缓存中仍是刷新后的文字，手动替换在独立的编辑记录中。书源和进度没有改变。[API 验证](https://github.com/farfarfun-read/funreader-engine/actions/runs/52480461737)覆盖了来源已变更时事务回滚和保留编辑记录。
 
 
-[换源数据验证](https://github.com/farfarfun-read/funread-app-engine/actions/runs/52501463294)覆盖带序言的新目录、章节序号改写、作者前缀、书签重定位、跨类型提示和临时试读状态。原版参考 [BookHelp.getDurChapter](https://github.com/farfarfun-read/funread-android/blob/2c7cffd/app/src/main/java/com/farfarfun/funread/help/book/BookHelp.kt)。换源后保留阅读位置。若书签在新目录中无法可靠定位，开发版中止换源并保留原书。
+[换源数据验证](https://github.com/farfarfun-read/funreader-engine/actions/runs/52501463294)覆盖带序言的新目录、章节序号改写、作者前缀、书签重定位、跨类型提示和临时试读状态。原版参考 [BookHelp.getDurChapter](https://github.com/farfarfun-read/funread-android/blob/2c7cffd/app/src/main/java/com/farfarfun/funread/help/book/BookHelp.kt)。换源后保留阅读位置。若书签在新目录中无法可靠定位，开发版中止换源并保留原书。
 
 ## 换源偏好与备份
 
-[Flutter c065bd59 验证](https://github.com/farfarfun-read/funread-reader/actions/runs/52536828872)包含 404 项测试和 55 项设备检查。设备上分别做了原版备份导入 Flutter、Flutter 导出原版 ZIP 后恢复到原版。设置测试核对了「校验作者」「加载字数」「加载详情页」「加载目录」、搜索范围和换源分组的往返。搜索选中单个分组会影响换源分组，换源分组不会改写搜索范围。单个书源的地址和按书名、作者记录的赞踩不随这些偏好迁移，恢复时保留本机的评分。
+[Flutter c065bd59 验证](https://github.com/farfarfun-read/funreader/actions/runs/52536828872)包含 404 项测试和 55 项设备检查。设备上分别做了原版备份导入 Flutter、Flutter 导出原版 ZIP 后恢复到原版。设置测试核对了「校验作者」「加载字数」「加载详情页」「加载目录」、搜索范围和换源分组的往返。搜索选中单个分组会影响换源分组，换源分组不会改写搜索范围。单个书源的地址和按书名、作者记录的赞踩不随这些偏好迁移，恢复时保留本机的评分。
 
 ## 在线正文和旧缓存中的空格
 
-[Flutter 7cab7ebc 设备回放](https://github.com/farfarfun-read/funread-reader/actions/runs/52716859202/job/163152587561)从测试书源刷新三段正文。每段开头有八个 `&amp;nbsp;`。随后把旧版会留下的八个 `&nbsp;` 写入模拟器的测试缓存，停用章节地址并重启应用。两次读取的无障碍正文均为每段缩进两个全角空格、段间一个空行，重开没有再次访问章节，库中旧缓存原文未变。本次两张图的像素差异仅在状态栏。测试未使用实际用户的书源或书库。
+[Flutter 7cab7ebc 设备回放](https://github.com/farfarfun-read/funreader/actions/runs/52716859202/job/163152587561)从测试书源刷新三段正文。每段开头有八个 `&amp;nbsp;`。随后把旧版会留下的八个 `&nbsp;` 写入模拟器的测试缓存，停用章节地址并重启应用。两次读取的无障碍正文均为每段缩进两个全角空格、段间一个空行，重开没有再次访问章节，库中旧缓存原文未变。本次两张图的像素差异仅在状态栏。测试未使用实际用户的书源或书库。
 
 | 刷新在线正文 | 离线重开旧缓存 |
 | --- | --- |
@@ -84,7 +84,7 @@ Flutter 额外检查了「刷新之后章节」包含当前章。测试服务将
 
 ### 夜间第 2 页
 
-[Flutter 6b4a952d 回放](https://github.com/farfarfun-read/funread-reader/actions/runs/52778024637/job/163366601542)分别用 `&amp;nbsp;`、`&amp;amp;amp;nbsp;`、`&amp;amp;#xA0;` 连续八次作为段首。在线刷新后读到三段文字，每段缩进两个全角空格。停用章节地址后重启，旧缓存读出的文字和画面与刷新时一致，原文仍保存在数据库中。
+[Flutter 6b4a952d 回放](https://github.com/farfarfun-read/funreader/actions/runs/52778024637/job/163366601542)分别用 `&amp;nbsp;`、`&amp;amp;amp;nbsp;`、`&amp;amp;#xA0;` 连续八次作为段首。在线刷新后读到三段文字，每段缩进两个全角空格。停用章节地址后重启，旧缓存读出的文字和画面与刷新时一致，原文仍保存在数据库中。
 
 夜间用同样三段测试文字重复组成 36 段旧缓存。离线打开，按 Page Down 到第 2 页，三种写法都恢复为正常缩进，未重新请求章节。样本来自本机测试服务，未使用读者的书源响应或私人书库。
 
@@ -92,6 +92,6 @@ Flutter 额外检查了「刷新之后章节」包含当前章。测试服务将
 
 ### Android 7.0 最低版本
 
-[同一提交 beab920d 的 x86_64 Release 检查](https://github.com/farfarfun-read/funread-reader/actions/runs/52856731512/job/163634944924)在 API 24 模拟器上导入测试书源，搜索「314」并试读。第一章开头含八个 `&amp;nbsp;`。入架后强停应用，清空测试站点的所有页面，再从书架打开。请求记录中第一章只出现一次，首次试读和重开的两张 320 × 640 截图像素相同。测试忽略无障碍文本中的自动换行，仍逐字核对两个全角空格和整句话。
+[同一提交 beab920d 的 x86_64 Release 检查](https://github.com/farfarfun-read/funreader/actions/runs/52856731512/job/163634944924)在 API 24 模拟器上导入测试书源，搜索「314」并试读。第一章开头含八个 `&amp;nbsp;`。入架后强停应用，清空测试站点的所有页面，再从书架打开。请求记录中第一章只出现一次，首次试读和重开的两张 320 × 640 截图像素相同。测试忽略无障碍文本中的自动换行，仍逐字核对两个全角空格和整句话。
 
 ![Android 7 离线重开正文](flutter-api24-offline.png)

@@ -16,12 +16,12 @@
 [submodule "apps/funread-client"]
 	path = apps/funread-client
 	url = https://github.com/farfarfun-read/funread-client.git
-[submodule "apps/funread-app-core"]
-	path = apps/funread-app-core
-	url = https://github.com/farfarfun-read/funread-app-core.git
-[submodule "apps/funread-app-engine"]
-	path = apps/funread-app-engine
-	url = https://github.com/farfarfun-read/funread-app-engine.git
-[submodule "apps/funread-reader"]
-	path = apps/funread-reader
-	url = https://github.com/farfarfun-read/funread-reader.git
+[submodule "apps/funreader-core"]
+	path = apps/funreader-core
+	url = https://github.com/farfarfun-read/funreader-core.git
+[submodule "apps/funreader-engine"]
+	path = apps/funreader-engine
+	url = https://github.com/farfarfun-read/funreader-engine.git
+[submodule "apps/funreader"]
+	path = apps/funreader
+	url = https://github.com/farfarfun-read/funreader.git
